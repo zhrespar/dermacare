@@ -1,0 +1,79 @@
+{
+  "dataset": "ACNE04",
+  "evaluation": "reused internal development split; not independent test",
+  "train_size": 820,
+  "validation_size": 145,
+  "classes": [
+    "Mild",
+    "Moderate",
+    "Severe",
+    "Very Severe"
+  ],
+  "models": {
+    "v13": {
+      "accuracy": 0.8413793103448276,
+      "macro_f1": 0.8231578104083647,
+      "correct": 122,
+      "historical_prediction_agreement": 145,
+      "confusion_matrix": [
+        [
+          46,
+          3,
+          0,
+          0
+        ],
+        [
+          9,
+          51,
+          3,
+          0
+        ],
+        [
+          0,
+          4,
+          15,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          10
+        ]
+      ]
+    },
+    "ce": {
+      "accuracy": 0.8275862068965517,
+      "macro_f1": 0.8297644090327017,
+      "correct": 120,
+      "historical_prediction_agreement": 145,
+      "confusion_matrix": [
+        [
+          43,
+          6,
+          0,
+          0
+        ],
+        [
+          7,
+          50,
+          6,
+          0
+        ],
+        [
+          0,
+          4,
+          15,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          12
+        ]
+      ]
+    }
+  },
+  "independent_test_evaluated_in_step_195b": false
+}
