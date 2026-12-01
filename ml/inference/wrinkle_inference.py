@@ -8,16 +8,12 @@ Research prototype; not a medical diagnosis system.
 """
 
 import time
-
 from contextlib import nullcontext
 
 import numpy as np
-
-from PIL import Image
-
 import torch
-
 import torch.nn.functional as F
+from PIL import Image
 
 from .wrinkle_model import load_components
 

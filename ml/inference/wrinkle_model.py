@@ -11,18 +11,14 @@ import hashlib
 import importlib
 import subprocess
 import sys
-
 from pathlib import Path
 
 import torch
-
 from PIL import Image
-
 from transformers import (
-    SegformerImageProcessor,
     SegformerForSemanticSegmentation,
+    SegformerImageProcessor,
 )
-
 
 OFFICIAL_COMMIT = (
     "aa3c66c819c91034c72b5272caece92de545257f"
@@ -40,7 +36,23 @@ EXPECTED_STATES = {
         "58d6a8a360ec550d9aeb93ae9e97154831d8a51e82b8dc043523e7f52755a327"
 }
 
-EXPECTED_FILES = {'01_Models/UNet/stage1_unet.pth': 'd85ce197e0b2e649545a45f514593b58e497ace229951fef5aba9689aa3d6197', '01_Models/UNet/stage2_unet.pth': '883034b3e0726dcdae946c312106dfde1d354ea5455fa21cba045a73058f4a25', '01_Models/SegFormer/config.json': '5a8e34432d819bf092e7be9a62ef1696ccd66282c6ea766ee43c0840eaf957ef', '01_Models/SegFormer/model.safetensors': 'c2bec795a8c243db71bd95be538fd62559003566466c71237e45c99b920f4b62', '01_Models/SegFormer/preprocessor_config.json': '6073ac6a37530ed2a19443d6a748f5579887b3ae48f6730073954b0b38cf3fd6'}
+EXPECTED_FILES = {
+    "01_Models/UNet/stage1_unet.pth": (
+        "d85ce197e0b2e649545a45f514593b58e497ace229951fef5aba9689aa3d6197"
+    ),
+    "01_Models/UNet/stage2_unet.pth": (
+        "883034b3e0726dcdae946c312106dfde1d354ea5455fa21cba045a73058f4a25"
+    ),
+    "01_Models/SegFormer/config.json": (
+        "5a8e34432d819bf092e7be9a62ef1696ccd66282c6ea766ee43c0840eaf957ef"
+    ),
+    "01_Models/SegFormer/model.safetensors": (
+        "c2bec795a8c243db71bd95be538fd62559003566466c71237e45c99b920f4b62"
+    ),
+    "01_Models/SegFormer/preprocessor_config.json": (
+        "6073ac6a37530ed2a19443d6a748f5579887b3ae48f6730073954b0b38cf3fd6"
+    ),
+}
 
 
 def sha256_file(path):

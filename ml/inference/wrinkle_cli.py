@@ -4,19 +4,12 @@ Command-line interface for DermaCare Wrinkle V1.0.
 
 import argparse
 import json
-
 from pathlib import Path
 
 import numpy as np
-
 from PIL import Image
 
-from .wrinkle_inference import (
-
-    WrinklePredictor,
-
-    create_overlay
-)
+from .wrinkle_inference import WrinklePredictor, create_overlay
 
 
 def main():

@@ -8,12 +8,7 @@ import unittest
 
 import numpy as np
 
-from ml.inference.wrinkle_inference import (
-
-    WrinklePredictor,
-
-    create_overlay
-)
+from ml.inference.wrinkle_inference import WrinklePredictor, create_overlay
 
 
 class WrinkleUtilityTests(unittest.TestCase):
