@@ -1,0 +1,48 @@
+[
+    {
+        "step": 13,
+        "candidate": "V2",
+        "method": "Threshold and TTA",
+        "configurations": 175,
+        "selection_dice_pct": 72.15586,
+        "gain_pp": 0.20511,
+        "ci_low_pp": -0.19174,
+        "ci_high_pp": 0.57849,
+        "accepted": false
+    },
+    {
+        "step": 14,
+        "candidate": "V3",
+        "method": "U-Net and Swin logit ensemble",
+        "configurations": 725,
+        "selection_dice_pct": 72.54462,
+        "gain_pp": 0.59387,
+        "ci_low_pp": 0.33921,
+        "ci_high_pp": 0.87646,
+        "accepted": false
+    },
+    {
+        "step": 15,
+        "candidate": "V4",
+        "method": "Partial decoder fine-tuning",
+        "epochs": 4,
+        "best_epoch": 1,
+        "selection_dice_pct": 72.04434,
+        "gain_pp": 0.09359,
+        "ci_low_pp": -0.0543,
+        "ci_high_pp": 0.243,
+        "accepted": false
+    },
+    {
+        "step": 16,
+        "candidate": "V5",
+        "method": "Progressive full-resolution fine-tuning",
+        "epochs": 11,
+        "best_epoch": 0,
+        "selection_dice_pct": 71.95075,
+        "gain_pp": 0.0,
+        "ci_low_pp": 0.0,
+        "ci_high_pp": 0.0,
+        "accepted": false
+    }
+]
