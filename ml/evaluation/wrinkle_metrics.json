@@ -1,0 +1,53 @@
+{
+    "model": "DermaCare_Wrinkle_V1.0",
+    "engineer": "Parsa",
+    "task": "Binary facial wrinkle segmentation",
+    "architecture": {
+        "face_parsing": "SegFormer",
+        "texture_generation": "U-Net Stage 1",
+        "segmentation": "U-Net Stage 2"
+    },
+    "input": "RGB image",
+    "resolution": [
+        1024,
+        1024
+    ],
+    "threshold": 0.5,
+    "tta": false,
+    "ensemble": false,
+    "validation": {
+        "images": 180,
+        "macro_dice_pct": 72.12182,
+        "macro_iou_pct": 56.83068,
+        "macro_cldice_pct": 80.32902,
+        "macro_precision_pct": 72.36127,
+        "macro_recall_pct": 73.42797,
+        "pixel_accuracy_pct": 99.60913
+    },
+    "official_test": {
+        "images": 100,
+        "macro_dice_pct": 64.30913,
+        "micro_dice_pct": 65.67734,
+        "macro_iou_pct": 48.14887,
+        "micro_iou_pct": 48.8952,
+        "macro_cldice_pct": 71.62479,
+        "macro_precision_pct": 67.41846,
+        "macro_recall_pct": 65.20586,
+        "pixel_accuracy_pct": 99.56168,
+        "background_only_accuracy_pct": 99.33994,
+        "dice_bootstrap_ci95_pct": [
+            62.15,
+            66.25
+        ],
+        "mean_inference_ms": 348.64071,
+        "max_gpu_gib": 2.29682,
+        "successful_predictions": 100,
+        "inference_errors": 0,
+        "empty_predictions": 0
+    },
+    "generalization_gap_dice_pp": -7.8127,
+    "original_weights_modified": false,
+    "pretrained_independence_verified": false,
+    "clinical_validation": false,
+    "source_experiment": "STEP 012"
+}

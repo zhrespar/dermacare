@@ -1,0 +1,17 @@
+step,directory,files_archived
+1,Step001_Dataset_Discovery,8
+2,Step002_Comprehensive_Mask_EDA,22
+3,Step003_RGB_Acquisition_Preflight,4
+4,Step004_Full_RGB_Acquisition,8
+5,Step005_Literature_Benchmark,8
+6,Step006_Advanced_Dataset_Audit,20
+7,Step007_Dataset_Split_Balancing,19
+8,Step008_Official_Model_Audit,10
+9,Step009_Strict_Model_Inference,5
+10,Step010_Pretrained_Benchmark,17
+11,Step011_Automatic_Face_Parsing,12
+12,Step012_Official_Test_Benchmark,15
+13,Step013_Controlled_TTA_Optimization,16
+14,Step014_Architecture_Ensemble,18
+15,Step015_Controlled_Fine_Tuning,18
+16,Step016_Progressive_Full_Resolution,26
