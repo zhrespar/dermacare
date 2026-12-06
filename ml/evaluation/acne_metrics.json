@@ -75,5 +75,235 @@
       ]
     }
   },
-  "independent_test_evaluated_in_step_195b": false
+  "independent_test_evaluated_in_step_195b": false,
+  "final_evaluation": {
+    "status": "COMPLETED",
+    "model": "V13 Global-Local Attention",
+    "checkpoint_sha256": "d1c16ad02277a278548787eec892e3918d32cccfb3d86fe5cf700fa577e4525a",
+    "official_fold": 0,
+    "primary_evaluation": {
+      "protocol": "conservative_hash_screened_subset",
+      "label_protocol": "historical_filename_severity",
+      "metrics": {
+        "images": 275,
+        "correct": 212,
+        "accuracy": 0.7709090909090909,
+        "macro_f1": 0.7553279649344466,
+        "weighted_f1": 0.7706210619309785,
+        "macro_precision": 0.7847555987319766,
+        "macro_recall": 0.733182123655914,
+        "balanced_accuracy": 0.733182123655914,
+        "quadratic_weighted_kappa": 0.8604027170103218,
+        "mean_absolute_grade_error": 0.2290909090909091,
+        "within_one_grade_accuracy": 1.0,
+        "major_grade_errors": 0,
+        "confusion_matrix": [
+          [
+            77,
+            19,
+            0,
+            0
+          ],
+          [
+            21,
+            96,
+            3,
+            0
+          ],
+          [
+            0,
+            12,
+            18,
+            1
+          ],
+          [
+            0,
+            0,
+            7,
+            21
+          ]
+        ],
+        "class_distribution": [
+          96,
+          120,
+          31,
+          28
+        ]
+      },
+      "bootstrap_ci95": {
+        "accuracy": {
+          "lower_95": 0.72,
+          "upper_95": 0.818272727272726
+        },
+        "macro_f1": {
+          "lower_95": 0.688945603457767,
+          "upper_95": 0.8119994123518638
+        }
+      },
+      "bootstrap_unit": "image"
+    },
+    "secondary_label_evaluation": {
+      "images": 275,
+      "correct": 213,
+      "accuracy": 0.7745454545454545,
+      "macro_f1": 0.7669668673824854,
+      "weighted_f1": 0.773654237748024,
+      "macro_precision": 0.792414138167794,
+      "macro_recall": 0.7471450304259635,
+      "balanced_accuracy": 0.7471450304259635,
+      "quadratic_weighted_kappa": 0.8606661872384938,
+      "mean_absolute_grade_error": 0.22545454545454546,
+      "within_one_grade_accuracy": 1.0,
+      "major_grade_errors": 0,
+      "confusion_matrix": [
+        [
+          79,
+          21,
+          0,
+          0
+        ],
+        [
+          19,
+          94,
+          3,
+          0
+        ],
+        [
+          0,
+          12,
+          20,
+          2
+        ],
+        [
+          0,
+          0,
+          5,
+          20
+        ]
+      ],
+      "class_distribution": [
+        100,
+        116,
+        34,
+        25
+      ]
+    },
+    "official_benchmark": {
+      "contains_cross_split_overlap": true,
+      "filename_label_metrics": {
+        "images": 292,
+        "correct": 223,
+        "accuracy": 0.7636986301369864,
+        "macro_f1": 0.7440523317939258,
+        "weighted_f1": 0.763623605261659,
+        "macro_precision": 0.7697083917718559,
+        "macro_recall": 0.7246038962938146,
+        "balanced_accuracy": 0.7246038962938146,
+        "quadratic_weighted_kappa": 0.8536989166109965,
+        "mean_absolute_grade_error": 0.2363013698630137,
+        "within_one_grade_accuracy": 1.0,
+        "major_grade_errors": 0,
+        "confusion_matrix": [
+          [
+            80,
+            19,
+            0,
+            0
+          ],
+          [
+            22,
+            103,
+            6,
+            0
+          ],
+          [
+            0,
+            14,
+            18,
+            1
+          ],
+          [
+            0,
+            0,
+            7,
+            22
+          ]
+        ],
+        "class_distribution": [
+          99,
+          131,
+          33,
+          29
+        ]
+      },
+      "manifest_column_1_metrics": {
+        "images": 292,
+        "correct": 224,
+        "accuracy": 0.7671232876712328,
+        "macro_f1": 0.7555546547544731,
+        "weighted_f1": 0.7661711569687965,
+        "macro_precision": 0.7761933490086077,
+        "macro_recall": 0.7386599896633532,
+        "balanced_accuracy": 0.7386599896633532,
+        "quadratic_weighted_kappa": 0.8538990184392153,
+        "mean_absolute_grade_error": 0.2328767123287671,
+        "within_one_grade_accuracy": 1.0,
+        "major_grade_errors": 0,
+        "confusion_matrix": [
+          [
+            82,
+            21,
+            0,
+            0
+          ],
+          [
+            20,
+            101,
+            6,
+            0
+          ],
+          [
+            0,
+            14,
+            20,
+            2
+          ],
+          [
+            0,
+            0,
+            5,
+            21
+          ]
+        ],
+        "class_distribution": [
+          103,
+          127,
+          36,
+          26
+        ]
+      }
+    },
+    "integrity": {
+      "original_test_images": 292,
+      "primary_test_images": 275,
+      "quarantined_images": 17,
+      "exact_overlap_test_images": 12,
+      "exact_overlap_with_internal_train": 11,
+      "near_duplicate_candidate_pairs": 19,
+      "development_label_disagreements": 27,
+      "primary_test_label_disagreements": 9,
+      "historical_reproduction": "145/145",
+      "primary_recorded_exact_overlap": 0,
+      "all_visual_duplicates_ruled_out": false,
+      "patient_identity_overlap_verified": false,
+      "manifest_label_semantics_verified": false
+    },
+    "new_training": false,
+    "test_driven_model_selection": false,
+    "test_driven_tuning": false,
+    "model_weights_modified": false,
+    "clinical_validation": "PENDING",
+    "commercial_clearance": "NOT_CLEARED",
+    "accuracy_95_percent_target_met": false
+  }
 }

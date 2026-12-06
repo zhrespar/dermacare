@@ -1,4 +1,5 @@
 """Image-only acne grading. Research prototype, not clinical diagnosis."""
+
 import argparse
 import hashlib
 import json
@@ -7,18 +8,22 @@ from pathlib import Path
 import torch
 from PIL import Image, ImageOps
 from torchvision import transforms
-from .acne_model import OriginalCE, GlobalLocalAcneNet
+
+from .acne_model import GlobalLocalAcneNet, OriginalCE
 
 CLASSES = ["Mild", "Moderate", "Severe", "Very Severe"]
 HASHES = {
     "v13": "d1c16ad02277a278548787eec892e3918d32cccfb3d86fe5cf700fa577e4525a",
     "ce": "e47400aa2efdba0b9e0a7b8b54b54015f40791bcac60b4ac289743a71bf669a8",
 }
-PREPROCESS = transforms.Compose([
-    transforms.Resize((224, 224), interpolation=transforms.InterpolationMode.BILINEAR),
-    transforms.ToTensor(),
-    transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
-])
+PREPROCESS = transforms.Compose(
+    [
+        transforms.Resize((224, 224), interpolation=transforms.InterpolationMode.BILINEAR),
+        transforms.ToTensor(),
+        transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
+    ]
+)
+
 
 class AcnePredictor:
     def __init__(self, checkpoint, variant="v13", device=None):
@@ -46,8 +51,14 @@ class AcnePredictor:
         x = PREPROCESS(ImageOps.exif_transpose(image).convert("RGB")).unsqueeze(0).to(self.device)
         p = self.model(x).float().softmax(dim=1)[0].cpu().tolist()
         idx = max(range(4), key=p.__getitem__)
-        return {"model": self.variant, "class_id": idx, "severity": CLASSES[idx],
-                "scores": dict(zip(CLASSES, p)), "scores_calibrated": False}
+        return {
+            "model": self.variant,
+            "class_id": idx,
+            "severity": CLASSES[idx],
+            "scores": dict(zip(CLASSES, p, strict=True)),
+            "scores_calibrated": False,
+        }
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -59,6 +70,7 @@ def main():
     predictor = AcnePredictor(args.checkpoint, args.variant, args.device)
     with Image.open(args.image) as image:
         print(json.dumps(predictor.predict(image), indent=2))
+
 
 if __name__ == "__main__":
     main()
