@@ -9,6 +9,7 @@ class Routes {
   static const routine = '/routine';
   static const products = '/products';
   static const history = '/history';
+  static const assistant = '/assistant';
 
   static const flow = [welcome, auth, profile, capture, quality, results, routine, products, history];
 }

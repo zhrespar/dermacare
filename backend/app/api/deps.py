@@ -33,6 +33,31 @@ def get_retriever() -> Retriever:
     return Retriever(emb, store, s.rag_top_k, s.rag_min_score)
 
 
+_kb_loaded: set[int] = set()
+
+
+def ensure_knowledge(retriever: Retriever, db: Session) -> int:
+    """Ingest the current verified catalog into an in-memory store once per catalog version."""
+    from app.services.catalog import current_version
+    from app.services.rag.catalog_kb import catalog_documents
+
+    if not isinstance(retriever.store, InMemoryVectorStore):
+        return 0  # pgvector: filled by the ingest CLI
+    ver = current_version(db)
+    if ver is None or ver.id in _kb_loaded:
+        return 0
+    from sqlalchemy import select
+
+    from app.models import Product
+
+    n = 0
+    products = db.scalars(select(Product).where(Product.catalog_version_id == ver.id))
+    for doc, text in catalog_documents(products):
+        n += retriever.ingest(doc, text)
+    _kb_loaded.add(ver.id)
+    return n
+
+
 def get_llm_provider() -> LLMProvider:
     return build_provider(get_settings())
 

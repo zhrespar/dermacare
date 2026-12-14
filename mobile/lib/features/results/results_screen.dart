@@ -36,7 +36,11 @@ class ResultsScreen extends StatelessWidget {
         if (a.isMock) const MockBanner(),
         InfoCard(
           title: l.label(l.triageTitles, action),
-          body: l.label(l.triageTexts, action),
+          body: [
+            l.label(l.triageTexts, action),
+            for (final r in a.triage.reasons)
+              if (l.triageReasons.containsKey(r)) '• ${l.triageReasons[r]}',
+          ].join('\n'),
           tone: switch (action) {
             'proceed' => InfoTone.good,
             'refer_dermatologist' => InfoTone.stop,
@@ -46,8 +50,10 @@ class ResultsScreen extends StatelessWidget {
         if (!refer && app.photo != null) ...[
           const SizedBox(height: 8),
           _PhotoWithBoxes(bytes: app.photo!, boxes: a.acne?.lesions ?? const []),
-          const SizedBox(height: 4),
-          Text('Kutular, tespit edilen akne lezyonlarını gösterir.', style: Theme.of(context).textTheme.bodySmall),
+          if ((a.acne?.lesions ?? const []).isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Text('Kutular, tespit edilen akne lezyonlarını gösterir.', style: Theme.of(context).textTheme.bodySmall),
+          ],
         ],
         if (!refer) ..._findings(context, a),
         const Disclaimer(),
@@ -62,7 +68,10 @@ class ResultsScreen extends StatelessWidget {
         const SectionTitle('Akne'),
         _Row('Şiddet seviyesi', l.label(l.severities, a.acne!.severity)),
         _Row('Model güveni', pct(a.acne!.severityProbabilities.reduce((x, y) => x > y ? x : y))),
-        _Row('Lezyon sayısı', '${a.acne!.lesionCount}'),
+        if (a.isMock || a.acne!.lesions.isNotEmpty) _Row('Lezyon sayısı', '${a.acne!.lesionCount}'),
+        if (!a.isMock && a.acne!.lesions.isEmpty)
+          Text('Bu model sürümü tüm yüzün akne seviyesini değerlendirir; lezyon konumu göstermez.',
+              style: Theme.of(context).textTheme.bodySmall),
         for (final r in a.regions) _Row('  ${l.label(l.regions, r.region)}', '${r.lesionCount} lezyon'),
       ],
       if (a.wrinkleAreaRatio != null) ...[
@@ -78,6 +87,14 @@ class ResultsScreen extends StatelessWidget {
           'Bu bir yüz özelliği sınıflandırmasıdır; tıbbi bir değerlendirme değildir.',
           style: Theme.of(context).textTheme.bodySmall,
         ),
+      ],
+      if (!a.isMock && a.modelVersions.isNotEmpty) ...[
+        const SectionTitle('Kullanılan modeller'),
+        for (final e in a.modelVersions.entries)
+          Text('${e.key}: ${e.value}', style: Theme.of(context).textTheme.bodySmall),
+        const SizedBox(height: 4),
+        Text('Araştırma modelleri; telefon fotoğraflarında doğrulanmış performans iddia edilmez.',
+            style: Theme.of(context).textTheme.bodySmall),
       ],
     ];
   }

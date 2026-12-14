@@ -1,0 +1,40 @@
+{
+  "seed": 2209,
+  "scenarios": 30,
+  "catalog_version": "2026.12-v1",
+  "catalog_products": 100,
+  "rules_version": "0.1.0-provisional",
+  "synthetic": true,
+  "summary": {
+    "A": {
+      "mode": "profile_only",
+      "scenarios": 30,
+      "mean_products_per_routine": 6.5,
+      "constraint_violation_rate": 0.0,
+      "scenarios_with_violation": 0,
+      "mean_need_coverage": 0.857,
+      "mean_skin_type_match": 0.964,
+      "empty_routines": 0
+    },
+    "B": {
+      "mode": "image_only",
+      "scenarios": 30,
+      "mean_products_per_routine": 6.13,
+      "constraint_violation_rate": 0.4402,
+      "scenarios_with_violation": 19,
+      "mean_need_coverage": 0.975,
+      "mean_skin_type_match": 0.612,
+      "empty_routines": 0
+    },
+    "C": {
+      "mode": "multimodal",
+      "scenarios": 30,
+      "mean_products_per_routine": 7.13,
+      "constraint_violation_rate": 0.0,
+      "scenarios_with_violation": 0,
+      "mean_need_coverage": 0.891,
+      "mean_skin_type_match": 0.923,
+      "empty_routines": 0
+    }
+  }
+}

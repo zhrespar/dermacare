@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'package:go_router/go_router.dart';
+
+import '../app/routes.dart';
 import '../core/api_client.dart';
 import '../core/config.dart';
 
@@ -29,7 +32,14 @@ class PageScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(title: Text(title), actions: [
+        IconButton(
+          key: const Key('open-assistant'),
+          tooltip: 'Asistana sor',
+          icon: const Icon(Icons.chat_bubble_outline),
+          onPressed: () => context.push(Routes.assistant),
+        ),
+      ]),
       body: SafeArea(
         child: ListView(padding: const EdgeInsets.fromLTRB(20, 12, 20, 24), children: children),
       ),

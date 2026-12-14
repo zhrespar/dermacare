@@ -51,6 +51,14 @@ const triageTexts = {
       'Bu durum kozmetik bakım kapsamının dışında olabilir. Bir dermatoloğa danışmanız önerilir.',
   'retake': 'Fotoğraf analize uygun değil.',
 };
+const triageReasons = {
+  'low_confidence_acne': 'Akne modeli bu fotoğrafta yeterince emin değil',
+  'low_confidence_wrinkles': 'Kırışıklık modeli yeterince emin değil',
+  'uncertain_under_eye': 'Göz altı sonucu kararsız bölgede',
+  'severity_outside_cosmetic_scope': 'Akne seviyesi kozmetik bakım kapsamının dışında olabilir',
+  'selfie_preprocessing_not_validated': 'Telefon fotoğrafı ön işlemesi henüz doğrulanmadı',
+  'mock_backend': 'Deneme modelleri kullanıldı',
+};
 const exclusionReasons = {
   'product_not_verified': 'Ürün bilgisi doğrulanmamış',
   'not_available': 'Satışta değil',
