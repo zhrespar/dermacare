@@ -1,0 +1,127 @@
+{
+  "project": "DermaCare AI",
+  "module": "Under-Eye Detection",
+  "engineer": "Parsa",
+  "release": "V1",
+  "architecture": "ConvNeXt-Tiny",
+  "parameters": 27820897,
+  "dataset": "CelebA",
+  "dataset_protocol": "Clean V2",
+  "target": "Bags_Under_Eyes",
+  "training_images": 161750,
+  "model_selection_images": 9857,
+  "calibration_images": 9658,
+  "official_test_images": 19962,
+  "official_test_identities": 1000,
+  "final_test_metrics": {
+    "images": 19962,
+    "threshold": 0.38,
+    "accuracy": 0.8559763550746419,
+    "macro_f1": 0.7830224109816462,
+    "positive_f1": 0.6572075831644212,
+    "positive_recall": 0.6813349814585908,
+    "positive_precision": 0.6347305389221557,
+    "specificity": 0.9003581076836087,
+    "balanced_accuracy": 0.7908465445710997,
+    "roc_auc": 0.9082051491928967,
+    "average_precision": 0.6921829957357676,
+    "brier_score": 0.09623654487467276,
+    "log_loss": 0.299062985415239,
+    "ece_15_bins": 0.018517131157528198,
+    "tn": 14331,
+    "fp": 1586,
+    "fn": 1289,
+    "tp": 2756
+  },
+  "raw_test_metrics": {
+    "images": 19962,
+    "threshold": 0.5,
+    "accuracy": 0.8544734996493337,
+    "macro_f1": 0.7854750604979011,
+    "positive_f1": 0.663812058789492,
+    "positive_recall": 0.7090234857849197,
+    "positive_precision": 0.6240208877284595,
+    "specificity": 0.8914368285480933,
+    "balanced_accuracy": 0.8002301571665065,
+    "roc_auc": 0.9082051491928967,
+    "average_precision": 0.6921829957357676,
+    "brier_score": 0.0996313079869261,
+    "log_loss": 0.30823854758265684,
+    "ece_15_bins": 0.04622503426424845,
+    "tn": 14189,
+    "fp": 1728,
+    "fn": 1177,
+    "tp": 2868
+  },
+  "identity_bootstrap_ci95": {
+    "accuracy": {
+      "lower_95": 0.8476846078338851,
+      "upper_95": 0.864163914179118
+    },
+    "macro_f1": {
+      "lower_95": 0.7729600930025388,
+      "upper_95": 0.7923929946744552
+    },
+    "positive_recall": {
+      "lower_95": 0.6590279068719405,
+      "upper_95": 0.7032013241276093
+    },
+    "positive_precision": {
+      "lower_95": 0.6070482936278381,
+      "upper_95": 0.659591399195929
+    },
+    "specificity": {
+      "lower_95": 0.8912107953262306,
+      "upper_95": 0.9090771713038629
+    }
+  },
+  "exact_dedup_diagnostic_metrics": {
+    "images": 19955,
+    "threshold": 0.38,
+    "accuracy": 0.8560260586319218,
+    "macro_f1": 0.783077178221246,
+    "positive_f1": 0.6572825957294525,
+    "positive_recall": 0.6815932706580901,
+    "positive_precision": 0.6346463948398986,
+    "specificity": 0.9003330610192924,
+    "balanced_accuracy": 0.7909631658386913,
+    "roc_auc": 0.9082341534667739,
+    "average_precision": 0.6921929424652338,
+    "brier_score": 0.09619738488000278,
+    "log_loss": 0.2989631797707267,
+    "ece_15_bins": 0.018516551924482556,
+    "tn": 14327,
+    "fp": 1586,
+    "fn": 1287,
+    "tp": 2755
+  },
+  "majority_baseline": {
+    "accuracy": 0.7973649934876265,
+    "macro_f1": 0.44362997853897823,
+    "positive_recall": 0.0
+  },
+  "decision_threshold": 0.38,
+  "calibration": {
+    "method": "Platt Scaling",
+    "coefficient": 0.8422601896711568,
+    "intercept": -0.5856694418180198,
+    "threshold": 0.38,
+    "formula": "sigmoid(coefficient * raw_logit + intercept)",
+    "class_order": [
+      0,
+      1
+    ],
+    "target_attribute": "Bags_Under_Eyes",
+    "positive_class": 1,
+    "calibration_images": 9658,
+    "calibration_accepted": true,
+    "threshold_selection_metric": "Macro F1",
+    "maximum_allowed_recall_drop_pp": 2.0,
+    "official_test_used_for_calibration": false
+  },
+  "checkpoint_sha256": "541159cb84ad857249009ae8084851263d362eb0435384c35d7c502e0cd04ec7",
+  "accuracy_95_percent_target_met": false,
+  "clinical_validation": "PENDING",
+  "commercial_license": "NOT_CLEARED",
+  "standalone_selfie_preprocessing_verified": false
+}
