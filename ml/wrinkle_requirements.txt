@@ -1,0 +1,11 @@
+# Install the appropriate PyTorch build separately.
+# Use a CUDA build for official benchmark reproduction.
+# Exact standalone compatibility is pending STEP 019.
+
+numpy==2.4.6
+transformers==5.22.1
+Pillow==11.3.0
+safetensors==0.8.0
+huggingface-hub==1.33.0
+scipy==1.16.3
+scikit-image==0.25.2
