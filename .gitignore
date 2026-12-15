@@ -40,3 +40,4 @@ uploads/
 .DS_Store
 .idea/
 .vscode/
+models_local/

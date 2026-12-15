@@ -79,6 +79,9 @@ class ApiClient {
       Explanation.fromJson(
           await _post('/api/v1/explanations', {'recommendation': rec.raw, 'language': language}));
 
+  Future<AssistantAnswer> ask(String question, {String language = 'tr'}) async => AssistantAnswer.fromJson(
+      await _post('/api/v1/assistant/ask', {'question': question, 'language': language}));
+
   // ---- helpers ---------------------------------------------------------------
 
   Uri _u(String path) => Uri.parse('$_base$path');

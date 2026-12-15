@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
-from app.api.routes import account, analysis, explanations, health, recommendations, system
+from app.api.routes import account, analysis, assistant, explanations, health, recommendations, system
 from app.core.config import get_settings
 
 
@@ -21,6 +21,7 @@ def create_app() -> FastAPI:
     app.include_router(recommendations.router, prefix=s.api_v1_prefix)
     app.include_router(explanations.router, prefix=s.api_v1_prefix)
     app.include_router(system.router, prefix=s.api_v1_prefix)
+    app.include_router(assistant.router, prefix=s.api_v1_prefix)
     return app
 
 

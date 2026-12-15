@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 
 import '../features/analysis/quality_check_screen.dart';
+import '../features/assistant/assistant_screen.dart';
 import '../features/auth/auth_screen.dart';
 import '../features/capture/capture_screen.dart';
 import '../features/history/history_screen.dart';
@@ -29,5 +30,6 @@ GoRouter buildRouter(AppState state) => GoRouter(
         GoRoute(path: Routes.routine, builder: (_, __) => const RoutineScreen()),
         GoRoute(path: Routes.products, builder: (_, __) => const ProductsScreen()),
         GoRoute(path: Routes.history, builder: (_, __) => const HistoryScreen()),
+        GoRoute(path: Routes.assistant, builder: (_, __) => const AssistantScreen()),
       ],
     );

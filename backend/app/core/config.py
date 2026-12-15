@@ -17,6 +17,7 @@ class Settings(BaseSettings):
 
     # Analysis: "mock" until trained models are registered.
     analysis_backend: str = Field(default="mock", pattern="^(mock|torch)$")
+    models_dir: str = "../models_local"  # trained weights, outside git (see docs/RUNBOOK)
     max_upload_mb: int = 8
 
     # LLM explanations. Disabled by default: no external calls unless explicitly configured.

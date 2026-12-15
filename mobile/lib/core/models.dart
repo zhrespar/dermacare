@@ -66,9 +66,12 @@ class AnalysisResult {
         underEyePresent = j['under_eye'] == null
             ? null
             : (j['under_eye'] as Map)['present'] as bool,
+        modelVersions = ((j['model_versions'] as Map?) ?? const {})
+            .map((k, v) => MapEntry(k as String, '$v')),
         disclaimer = j['disclaimer'] as String;
   final String id;
   final bool isMock;
+  final Map<String, String> modelVersions;
   final String qualityStatus;
   final List<String> qualityReasons;
   final List<RegionCount> regions;
@@ -179,6 +182,24 @@ class Explanation {
   final List<Citation> citations;
   final String? fallbackReason;
   final String disclaimer;
+}
+
+class AssistantAnswer {
+  AssistantAnswer.fromJson(Map<String, dynamic> j)
+      : mode = j['mode'] as String,
+        answer = j['answer'] as String,
+        citations = (j['citations'] as List)
+            .map((e) => Citation.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        provider = j['provider'] as String,
+        fallbackReason = j['fallback_reason'] as String?;
+
+  /// llm_grounded | retrieval_only | safety_refusal
+  final String mode;
+  final String answer;
+  final List<Citation> citations;
+  final String provider;
+  final String? fallbackReason;
 }
 
 /// User-declared profile. null = not answered (never treated as "no").
