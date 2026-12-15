@@ -20,13 +20,20 @@ const categories = {
 const severities = {'mild': 'Hafif', 'moderate': 'Orta', 'severe': 'Belirgin', 'very_severe': 'Çok belirgin'};
 const regions = {
   'forehead': 'Alın',
+  'cheek_left': 'Sol yanak',
+  'cheek_right': 'Sağ yanak',
   'left_cheek': 'Sol yanak',
   'right_cheek': 'Sağ yanak',
   'nose': 'Burun',
   'chin': 'Çene',
+  'under_eye_left': 'Sol göz altı',
+  'under_eye_right': 'Sağ göz altı',
   'left_under_eye': 'Sol göz altı',
   'right_under_eye': 'Sağ göz altı',
 };
+
+/// Shared level bands of the 0-100 finding score (same for every model).
+const levels = {'low': 'Düşük', 'medium': 'Orta', 'high': 'Yüksek', 'very_high': 'Çok yüksek'};
 const qualityReasons = {
   'unsupported_format': 'Desteklenmeyen dosya biçimi (JPEG veya PNG kullanın)',
   'image_too_small': 'Görüntü çok küçük',
@@ -37,6 +44,14 @@ const qualityReasons = {
   'overexposed': 'Işık çok fazla',
   'face_too_small': 'Yüz kadrajda çok küçük',
   'regions_not_visible': 'Yüz bölgeleri görünmüyor',
+  'eyes_not_visible': 'Gözler ve göz altı net görünmüyor (kameraya düz bakın)',
+  'glasses': 'Gözlük göz çevresini kapatıyor (gözlüğü çıkarın)',
+  'hair_covers_face': 'Saç alnı veya yüzü kapatıyor (saçı geriye alın)',
+  'face_covered': 'Yüzün bir kısmı kapalı',
+  'head_not_frontal': 'Yüz kameraya tam dönük değil',
+  'head_tilted': 'Baş yana eğik (düz tutun)',
+  'uneven_lighting': 'Işık yüzün bir tarafından geliyor (eşit ışık kullanın)',
+  'image_out_of_scope': 'Görüntü analiz kapsamı dışında',
 };
 const triageTitles = {
   'proceed': 'Analiz tamamlandı',
@@ -46,16 +61,15 @@ const triageTitles = {
 };
 const triageTexts = {
   'proceed': 'Bulgular önerilerde kullanılacak.',
-  'limited': 'Model bu fotoğrafta yeterince emin değil. Öneriler yalnızca profilinize göre hazırlanacak.',
+  'limited': 'Bazı bulgular net değil; öneriler bu bulgular olmadan, profiline göre hazırlanacak.',
   'refer_dermatologist': 'Bu durum kozmetik bakım kapsamının dışında olabilir. Bir dermatoloğa danışmanız önerilir.',
-  'retake': 'Fotoğraf analize uygun değil.',
+  'retake': 'Fotoğraf analize uygun değil; boşuna analiz yapmamak için yeniden çekmen gerekiyor.',
 };
 const triageReasons = {
   'low_confidence_acne': 'Akne modeli bu fotoğrafta yeterince emin değil',
   'low_confidence_wrinkles': 'Kırışıklık modeli yeterince emin değil',
   'uncertain_under_eye': 'Göz altı sonucu kararsız bölgede',
   'severity_outside_cosmetic_scope': 'Akne seviyesi kozmetik bakım kapsamının dışında olabilir',
-  'selfie_preprocessing_not_validated': 'Telefon fotoğrafı ön işlemesi henüz doğrulanmadı',
   'mock_backend': 'Deneme modelleri kullanıldı',
 };
 const exclusionReasons = {

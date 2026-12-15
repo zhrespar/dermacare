@@ -36,6 +36,7 @@ def findings_from(a: Analysis) -> FindingsIn:
         under_eye_present=(a.under_eye or {}).get("present"),
         triage_action=(a.triage or {}).get("action"),
         is_mock=a.is_mock,
+        scores=(a.triage or {}).get("scores") or {},
     )
 
 

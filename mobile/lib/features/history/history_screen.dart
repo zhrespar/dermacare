@@ -127,6 +127,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
           style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
           child: const Text('Hesabımı ve tüm verilerimi sil'),
         ),
+        const SectionTitle('Hakkında'),
+        const Disclaimer(),
       ],
     );
   }

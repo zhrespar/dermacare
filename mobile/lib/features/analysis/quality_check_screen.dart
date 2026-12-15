@@ -87,12 +87,22 @@ class _QualityCheckScreenState extends State<QualityCheckScreen> {
           title: ok ? 'Fotoğraf uygun' : 'Fotoğraf analize uygun değil',
           body: ok
               ? 'Fotoğraf kontrolden geçti ve üç modelle analiz edildi.'
-              : a.qualityReasons.map((r) => '• ${l.label(l.qualityReasons, r)}').join('\n'),
+              : [
+                  'Boşuna analiz yapmamak için fotoğrafı yeniden çekmen gerekiyor:',
+                  ...a.qualityReasons.map((r) => '• ${l.label(l.qualityReasons, r)}'),
+                ].join('\n'),
           tone: ok ? InfoTone.good : InfoTone.warn,
         ),
         if (ok) ...[
           const SectionTitle('Kontrol edilenler'),
-          for (final c in const ['Tek bir yüz bulundu', 'Netlik yeterli', 'Işık uygun', 'Yüz bölgeleri görünüyor'])
+          for (final c in const [
+            'Tek bir yüz bulundu',
+            'Netlik yeterli',
+            'Işık yeterli ve eşit',
+            'Yüz kameraya dönük',
+            'Gözler ve göz altı görünüyor',
+            'Saç veya gözlük yüzü kapatmıyor',
+          ])
             _Step(icon: Symbols.check_circle_rounded, color: Palette.matcha, text: c, done: true),
         ],
       ],

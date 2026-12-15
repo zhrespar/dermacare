@@ -57,8 +57,11 @@ def resolve_device(device="auto"):
 
     selected = torch.device(device)
 
-    if selected.type not in {"cpu", "cuda"}:
-        raise ValueError("Only CPU and CUDA devices are supported.")
+    if selected.type not in {"cpu", "cuda", "mps"}:
+        raise ValueError("Only CPU, CUDA and Apple MPS devices are supported.")
+
+    if selected.type == "mps" and not torch.backends.mps.is_available():
+        raise RuntimeError("MPS was requested but is unavailable.")
 
     if selected.type == "cuda":
         if not torch.cuda.is_available():

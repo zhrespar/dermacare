@@ -40,7 +40,8 @@ async def create_analysis(image: UploadFile, db: DB, user: OptionalUser) -> Anal
             acne=res.acne.model_dump() if res.acne else None,
             wrinkles=res.wrinkles.model_dump() if res.wrinkles else None,
             under_eye=res.under_eye.model_dump() if res.under_eye else None,
-            triage=res.triage.model_dump(),
+            # finding scores ride along in the triage JSON column (no schema migration needed)
+            triage={**res.triage.model_dump(), "scores": {k: v.score for k, v in res.scores.items()}},
             model_versions=res.model_versions,
         )
         db.add(row)

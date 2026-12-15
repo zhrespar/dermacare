@@ -65,8 +65,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
             child: ListView(padding: const EdgeInsets.fromLTRB(20, 12, 20, 12), children: [
               const InfoCard(
                 title: 'Kaynaklı cevaplar',
-                body: 'Asistan yalnızca doğrulanmış ürün kaynaklarından cevap verir ve kaynak gösterir. '
-                    'Tıbbi tanı veya tedavi önerisi vermez.',
+                body: 'Cevaplar yalnızca doğrulanmış ürün kaynaklarına dayanır ve kaynak gösterilir.',
               ),
               if (_turns.isEmpty) ...[
                 const SectionTitle('Örnek sorular'),

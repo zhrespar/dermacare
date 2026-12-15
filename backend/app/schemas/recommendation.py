@@ -26,6 +26,10 @@ class FindingsIn(BaseModel):
         default=None, description="From the analysis; findings are used only when 'proceed'"
     )
     is_mock: bool = False
+    scores: dict[str, int] = Field(
+        default={},
+        description="Shared 0-100 finding scores used to prioritise steps",
+    )
 
 
 class ProductIn(BaseModel):
@@ -37,6 +41,9 @@ class ProductIn(BaseModel):
     routine_slot: Literal["am", "pm", "both"]
     inci: list[str]
     key_ingredients: list[str] = []
+    image_url: str | None = Field(
+        default=None, description="Manufacturer packshot URL (from the source page)"
+    )
     targets: list[Need] = []
     warnings: list[str] = []
     suitable_skin_types: list[str] = []
@@ -69,6 +76,8 @@ class RankedProduct(BaseModel):
     total_score: float
     breakdown: ScoreBreakdown
     reasons: list[str]
+    matched_needs: list[str] = []
+    key_ingredient_hits: list[str] = []
 
 
 class ExcludedProduct(BaseModel):
@@ -81,6 +90,10 @@ class RoutineStep(BaseModel):
     category: str
     product_id: str
     usage_instructions: str | None = None
+    priority: int | None = Field(default=None, description="1-3: most important steps for this user")
+    focus: list[str] = Field(default=[], description="Needs this product addresses for this user")
+    key_ingredients: list[str] = []
+    image_url: str | None = Field(default=None, description="Manufacturer packshot URL")
 
 
 class SkippedStep(BaseModel):

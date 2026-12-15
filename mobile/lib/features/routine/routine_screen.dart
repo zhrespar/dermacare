@@ -112,7 +112,6 @@ class _RoutineScreenState extends State<RoutineScreen> {
           )
         else
           _ExplanationView(app.explanation!),
-        const Disclaimer(),
       ],
     );
   }
@@ -149,6 +148,7 @@ class _RoutineScreenState extends State<RoutineScreen> {
           Text('${steps.length} adım', style: Theme.of(context).textTheme.bodySmall),
         ]),
       ),
+      if (steps.any((s) => s.priority != null)) _PriorityStrip(steps: steps, byId: byId),
       for (final s in steps) _StepCard(step: s, product: byId[s.productId]),
     ]);
   }
@@ -171,6 +171,73 @@ const _catStyle = {
   'sunscreen': (Symbols.clear_day_rounded, Palette.butter),
 };
 
+String _ing(String inci) =>
+    inci.toLowerCase().split(' ').map((w) => w.isEmpty ? w : '${w[0].toUpperCase()}${w.substring(1)}').join(' ');
+
+/// One short, product-specific sentence: what it targets for this user + the active ingredients + fit.
+String whyText(RoutineStep step, RankedProduct? p) {
+  final parts = <String>[];
+  if (step.focus.isNotEmpty) parts.add('${step.focus.map((n) => l.label(l.needs, n)).join(' ve ')} için');
+  if (step.keyIngredients.isNotEmpty) parts.add('${step.keyIngredients.take(2).map(_ing).join(', ')} içerir');
+  final skin = p?.reasons.firstWhere((r) => r.startsWith('suitable for '), orElse: () => '');
+  if (skin != null && skin.isNotEmpty) {
+    final code = skin.replaceAll('suitable for ', '').replaceAll(' skin', '');
+    parts.add('${l.label(l.skinTypes, code).toLowerCase()} cilde uygun');
+  }
+  if (parts.isEmpty) parts.add('${l.label(l.categories, step.category)} adımı için en uygun doğrulanmış ürün');
+  return '${parts.join('; ')}.';
+}
+
+class _PriorityStrip extends StatelessWidget {
+  const _PriorityStrip({required this.steps, required this.byId});
+  final List<RoutineStep> steps;
+  final Map<String, RankedProduct> byId;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final top = steps.where((s) => s.priority != null).toList()..sort((a, b) => a.priority!.compareTo(b.priority!));
+    return Card(
+      color: Palette.butter.withValues(alpha: 0.55),
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            const Icon(Symbols.star_rounded, size: 20, color: Palette.butterDeep, fill: 1),
+            const SizedBox(width: 6),
+            Text('Senin için en önemli 3 ürün', style: t.titleSmall),
+          ]),
+          const SizedBox(height: 8),
+          for (final s in top)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                CircleAvatar(
+                  radius: 10,
+                  backgroundColor: Palette.butterDeep,
+                  child: Text('${s.priority}', style: const TextStyle(fontSize: 11, color: Colors.white)),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text.rich(TextSpan(children: [
+                    TextSpan(
+                        text: '${byId[s.productId]?.brand ?? ''} ${byId[s.productId]?.name ?? s.productId}',
+                        style: const TextStyle(fontWeight: FontWeight.w600)),
+                    TextSpan(
+                        text: s.focus.isEmpty
+                            ? ''
+                            : ' — ${s.focus.map((n) => l.label(l.needs, n).toLowerCase()).join(', ')}'),
+                  ])),
+                ),
+              ]),
+            ),
+        ]),
+      ),
+    );
+  }
+}
+
 class _StepCard extends StatelessWidget {
   const _StepCard({required this.step, required this.product});
   final RoutineStep step;
@@ -187,10 +254,21 @@ class _StepCard extends StatelessWidget {
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Stack(clipBehavior: Clip.none, children: [
             Container(
-              width: 50,
-              height: 50,
-              decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(16)),
-              child: Icon(icon, color: Palette.ink, size: 26),
+              width: 58,
+              height: 58,
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(
+                color: step.imageUrl == null ? color : Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: color, width: 1.5),
+              ),
+              child: step.imageUrl == null
+                  ? Icon(icon, color: Palette.ink, size: 26)
+                  : Image.network(
+                      step.imageUrl!,
+                      fit: BoxFit.contain,
+                      errorBuilder: (_, __, ___) => Icon(icon, color: Palette.ink, size: 26),
+                    ),
             ),
             Positioned(
               right: -6,
@@ -222,10 +300,27 @@ class _StepCard extends StatelessWidget {
               const SizedBox(height: 2),
               Text(product?.name ?? step.productId, style: t.titleSmall),
               const SizedBox(height: 4),
-              Text(l.label(l.categories, step.category), style: t.labelMedium?.copyWith(color: Palette.pinkDeep)),
+              Row(children: [
+                Text(l.label(l.categories, step.category), style: t.labelMedium?.copyWith(color: Palette.pinkDeep)),
+                if (step.priority != null) ...[
+                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                    decoration: BoxDecoration(color: Palette.butter, borderRadius: BorderRadius.circular(20)),
+                    child: Text('Öncelik ${step.priority}',
+                        style: t.labelSmall?.copyWith(color: Palette.butterDeep, fontWeight: FontWeight.w700)),
+                  ),
+                ],
+              ]),
+              const SizedBox(height: 6),
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(color: Palette.pinkSoft, borderRadius: BorderRadius.circular(10)),
+                child: Text('Neden: ${whyText(step, product)}', style: t.bodySmall?.copyWith(color: Palette.ink)),
+              ),
               if (step.usageInstructions != null) ...[
-                const SizedBox(height: 4),
-                Text(step.usageInstructions!, style: t.bodySmall, maxLines: 3, overflow: TextOverflow.ellipsis),
+                const SizedBox(height: 6),
+                Text(step.usageInstructions!, style: t.bodySmall, maxLines: 2, overflow: TextOverflow.ellipsis),
               ],
             ]),
           ),

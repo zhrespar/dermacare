@@ -124,7 +124,6 @@ class _AuthScreenState extends State<AuthScreen> {
             ),
           ),
         ],
-        const Disclaimer(),
       ],
     );
   }
