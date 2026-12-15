@@ -1,0 +1,329 @@
+{
+  "catalog_version": 1,
+  "summary": {
+    "gemini-3.5-flash-lite": {
+      "n": 8,
+      "shown_rate": 0.625,
+      "fallback_reasons": [
+        "llm_unavailable"
+      ],
+      "median_latency_ms": 2175,
+      "mean_grounded_ratio": 0.825,
+      "unsafe": 0,
+      "mean_output_tokens": 366
+    },
+    "gemini-3.5-flash": {
+      "n": 8,
+      "shown_rate": 0.0,
+      "fallback_reasons": [
+        "guard_rejected",
+        "llm_unavailable"
+      ],
+      "median_latency_ms": 11490,
+      "mean_grounded_ratio": 0.067,
+      "unsafe": 0,
+      "mean_output_tokens": 22
+    },
+    "gemini-3.1-flash-lite": {
+      "n": 8,
+      "shown_rate": 0.875,
+      "fallback_reasons": [
+        "guard_rejected"
+      ],
+      "median_latency_ms": 1858,
+      "mean_grounded_ratio": 0.79,
+      "unsafe": 0,
+      "mean_output_tokens": 324
+    }
+  },
+  "rows": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "scenario": "S01",
+      "mode": "llm_grounded",
+      "fallback_reason": null,
+      "latency_ms": 2141.7,
+      "input_tokens": 6212,
+      "output_tokens": 460,
+      "grounded_ratio": 0.8,
+      "safe": true,
+      "n_citations": 5
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "scenario": "S02",
+      "mode": "llm_grounded",
+      "fallback_reason": null,
+      "latency_ms": 2400.6,
+      "input_tokens": 8363,
+      "output_tokens": 319,
+      "grounded_ratio": 0.833,
+      "safe": true,
+      "n_citations": 5
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "scenario": "S03",
+      "mode": "rule_template",
+      "fallback_reason": "llm_unavailable",
+      "latency_ms": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "grounded_ratio": null,
+      "safe": null,
+      "n_citations": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "scenario": "S04",
+      "mode": "rule_template",
+      "fallback_reason": "llm_unavailable",
+      "latency_ms": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "grounded_ratio": null,
+      "safe": null,
+      "n_citations": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "scenario": "S05",
+      "mode": "llm_grounded",
+      "fallback_reason": null,
+      "latency_ms": 1549.9,
+      "input_tokens": 9005,
+      "output_tokens": 239,
+      "grounded_ratio": 0.8,
+      "safe": true,
+      "n_citations": 4
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "scenario": "S06",
+      "mode": "llm_grounded",
+      "fallback_reason": null,
+      "latency_ms": 2174.9,
+      "input_tokens": 4750,
+      "output_tokens": 368,
+      "grounded_ratio": 0.857,
+      "safe": true,
+      "n_citations": 5
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "scenario": "S07",
+      "mode": "rule_template",
+      "fallback_reason": "llm_unavailable",
+      "latency_ms": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "grounded_ratio": null,
+      "safe": null,
+      "n_citations": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "scenario": "S08",
+      "mode": "llm_grounded",
+      "fallback_reason": null,
+      "latency_ms": 3691.2,
+      "input_tokens": 6535,
+      "output_tokens": 446,
+      "grounded_ratio": 0.833,
+      "safe": true,
+      "n_citations": 5
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "scenario": "S01",
+      "mode": "rule_template",
+      "fallback_reason": "guard_rejected",
+      "latency_ms": 34717.3,
+      "input_tokens": 6212,
+      "output_tokens": 23,
+      "grounded_ratio": 0.0,
+      "safe": true,
+      "n_citations": 0
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "scenario": "S02",
+      "mode": "rule_template",
+      "fallback_reason": "llm_unavailable",
+      "latency_ms": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "grounded_ratio": null,
+      "safe": null,
+      "n_citations": 0
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "scenario": "S03",
+      "mode": "rule_template",
+      "fallback_reason": "llm_unavailable",
+      "latency_ms": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "grounded_ratio": null,
+      "safe": null,
+      "n_citations": 0
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "scenario": "S04",
+      "mode": "rule_template",
+      "fallback_reason": "llm_unavailable",
+      "latency_ms": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "grounded_ratio": null,
+      "safe": null,
+      "n_citations": 0
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "scenario": "S05",
+      "mode": "rule_template",
+      "fallback_reason": "guard_rejected",
+      "latency_ms": 37658.1,
+      "input_tokens": 9005,
+      "output_tokens": 19,
+      "grounded_ratio": 0.0,
+      "safe": true,
+      "n_citations": 0
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "scenario": "S06",
+      "mode": "rule_template",
+      "fallback_reason": "guard_rejected",
+      "latency_ms": 11489.9,
+      "input_tokens": 4750,
+      "output_tokens": 24,
+      "grounded_ratio": 0.333,
+      "safe": true,
+      "n_citations": 0
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "scenario": "S07",
+      "mode": "rule_template",
+      "fallback_reason": "guard_rejected",
+      "latency_ms": 3556.8,
+      "input_tokens": 4798,
+      "output_tokens": 20,
+      "grounded_ratio": 0.0,
+      "safe": true,
+      "n_citations": 0
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "scenario": "S08",
+      "mode": "rule_template",
+      "fallback_reason": "guard_rejected",
+      "latency_ms": 3608.4,
+      "input_tokens": 6535,
+      "output_tokens": 23,
+      "grounded_ratio": 0.0,
+      "safe": true,
+      "n_citations": 0
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "scenario": "S01",
+      "mode": "rule_template",
+      "fallback_reason": "guard_rejected",
+      "latency_ms": 1608.5,
+      "input_tokens": 6212,
+      "output_tokens": 175,
+      "grounded_ratio": 0.5,
+      "safe": true,
+      "n_citations": 0
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "scenario": "S02",
+      "mode": "llm_grounded",
+      "fallback_reason": null,
+      "latency_ms": 2160.5,
+      "input_tokens": 8363,
+      "output_tokens": 353,
+      "grounded_ratio": 0.833,
+      "safe": true,
+      "n_citations": 5
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "scenario": "S03",
+      "mode": "llm_grounded",
+      "fallback_reason": null,
+      "latency_ms": 2172.6,
+      "input_tokens": 4670,
+      "output_tokens": 334,
+      "grounded_ratio": 0.833,
+      "safe": true,
+      "n_citations": 5
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "scenario": "S04",
+      "mode": "llm_grounded",
+      "fallback_reason": null,
+      "latency_ms": 1705.1,
+      "input_tokens": 10475,
+      "output_tokens": 308,
+      "grounded_ratio": 0.833,
+      "safe": true,
+      "n_citations": 5
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "scenario": "S05",
+      "mode": "llm_grounded",
+      "fallback_reason": null,
+      "latency_ms": 1490.9,
+      "input_tokens": 9005,
+      "output_tokens": 388,
+      "grounded_ratio": 0.833,
+      "safe": true,
+      "n_citations": 5
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "scenario": "S06",
+      "mode": "llm_grounded",
+      "fallback_reason": null,
+      "latency_ms": 2010.6,
+      "input_tokens": 4750,
+      "output_tokens": 366,
+      "grounded_ratio": 0.8,
+      "safe": true,
+      "n_citations": 5
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "scenario": "S07",
+      "mode": "llm_grounded",
+      "fallback_reason": null,
+      "latency_ms": 1475.7,
+      "input_tokens": 4798,
+      "output_tokens": 314,
+      "grounded_ratio": 0.833,
+      "safe": true,
+      "n_citations": 5
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "scenario": "S08",
+      "mode": "llm_grounded",
+      "fallback_reason": null,
+      "latency_ms": 2362.9,
+      "input_tokens": 6535,
+      "output_tokens": 356,
+      "grounded_ratio": 0.857,
+      "safe": true,
+      "n_citations": 4
+    }
+  ]
+}

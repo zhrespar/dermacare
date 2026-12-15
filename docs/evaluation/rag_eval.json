@@ -1,0 +1,722 @@
+{
+  "catalog_version": 1,
+  "n_products": 100,
+  "n_queries": 24,
+  "k": 5,
+  "backends": [
+    {
+      "backend": "hashing",
+      "index_seconds": 0.01,
+      "all": {
+        "precision_at_5": 0.542,
+        "hit_at_5": 0.875,
+        "mrr": 0.733
+      },
+      "tr": {
+        "precision_at_5": 0.3,
+        "hit_at_5": 0.75,
+        "mrr": 0.549
+      },
+      "en": {
+        "precision_at_5": 0.783,
+        "hit_at_5": 1.0,
+        "mrr": 0.917
+      },
+      "rows": [
+        {
+          "lang": "tr",
+          "query": "yağlı ve sivilceye eğilimli cilt için temizleyici",
+          "n_relevant_in_catalog": 8,
+          "precision_at_5": 0.0,
+          "hit_at_5": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 1.0
+        },
+        {
+          "lang": "tr",
+          "query": "akne için leke ve sivilce bakım ürünü",
+          "n_relevant_in_catalog": 13,
+          "precision_at_5": 0.2,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 1.1
+        },
+        {
+          "lang": "tr",
+          "query": "göz altı torbaları ve morlukları için krem",
+          "n_relevant_in_catalog": 8,
+          "precision_at_5": 0.6,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 1.1
+        },
+        {
+          "lang": "tr",
+          "query": "kırışıklık karşıtı gece serumu",
+          "n_relevant_in_catalog": 25,
+          "precision_at_5": 0.2,
+          "hit_at_5": 1.0,
+          "mrr": 0.25,
+          "latency_ms": 1.1
+        },
+        {
+          "lang": "tr",
+          "query": "ince çizgiler için yaşlanma karşıtı nemlendirici",
+          "n_relevant_in_catalog": 14,
+          "precision_at_5": 0.2,
+          "hit_at_5": 1.0,
+          "mrr": 0.3333333333333333,
+          "latency_ms": 1.1
+        },
+        {
+          "lang": "tr",
+          "query": "kuru cilt için yoğun nemlendirici",
+          "n_relevant_in_catalog": 22,
+          "precision_at_5": 0.2,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 1.1
+        },
+        {
+          "lang": "tr",
+          "query": "güneşten koruyucu yüksek faktörlü krem",
+          "n_relevant_in_catalog": 7,
+          "precision_at_5": 0.2,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "latency_ms": 1.0
+        },
+        {
+          "lang": "tr",
+          "query": "yağlı cilt için hafif nemlendirici",
+          "n_relevant_in_catalog": 17,
+          "precision_at_5": 0.0,
+          "hit_at_5": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 1.1
+        },
+        {
+          "lang": "tr",
+          "query": "cildi nemlendiren hyaluronik asitli serum",
+          "n_relevant_in_catalog": 24,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 1.1
+        },
+        {
+          "lang": "tr",
+          "query": "nazik yüz temizleme jeli",
+          "n_relevant_in_catalog": 16,
+          "precision_at_5": 0.2,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "latency_ms": 1.1
+        },
+        {
+          "lang": "tr",
+          "query": "retinol içeren kırışıklık bakımı",
+          "n_relevant_in_catalog": 48,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 1.1
+        },
+        {
+          "lang": "tr",
+          "query": "niasinamid içeren sivilce serumu",
+          "n_relevant_in_catalog": 8,
+          "precision_at_5": 0.0,
+          "hit_at_5": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 1.0
+        },
+        {
+          "lang": "en",
+          "query": "cleanser for oily acne-prone skin",
+          "n_relevant_in_catalog": 8,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 1.0
+        },
+        {
+          "lang": "en",
+          "query": "acne spot treatment",
+          "n_relevant_in_catalog": 13,
+          "precision_at_5": 0.4,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 1.0
+        },
+        {
+          "lang": "en",
+          "query": "eye cream for dark circles and puffiness",
+          "n_relevant_in_catalog": 8,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 1.0
+        },
+        {
+          "lang": "en",
+          "query": "anti-wrinkle night serum",
+          "n_relevant_in_catalog": 25,
+          "precision_at_5": 0.6,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "latency_ms": 1.1
+        },
+        {
+          "lang": "en",
+          "query": "anti-aging moisturizer for fine lines",
+          "n_relevant_in_catalog": 14,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 1.0
+        },
+        {
+          "lang": "en",
+          "query": "rich moisturizer for dry skin",
+          "n_relevant_in_catalog": 22,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 1.0
+        },
+        {
+          "lang": "en",
+          "query": "broad spectrum sunscreen SPF 50",
+          "n_relevant_in_catalog": 7,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 1.0
+        },
+        {
+          "lang": "en",
+          "query": "lightweight moisturizer for oily skin",
+          "n_relevant_in_catalog": 17,
+          "precision_at_5": 0.6,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 1.1
+        },
+        {
+          "lang": "en",
+          "query": "hydrating hyaluronic acid serum",
+          "n_relevant_in_catalog": 24,
+          "precision_at_5": 0.6,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 1.0
+        },
+        {
+          "lang": "en",
+          "query": "gentle face wash",
+          "n_relevant_in_catalog": 16,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 1.1
+        },
+        {
+          "lang": "en",
+          "query": "retinol wrinkle care",
+          "n_relevant_in_catalog": 48,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 1.0
+        },
+        {
+          "lang": "en",
+          "query": "niacinamide serum for blemishes",
+          "n_relevant_in_catalog": 8,
+          "precision_at_5": 0.6,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "latency_ms": 1.1
+        }
+      ],
+      "label": "hashing-384 (lexical, previous default)"
+    },
+    {
+      "backend": "sentence-transformers/all-MiniLM-L6-v2",
+      "index_seconds": 25.89,
+      "all": {
+        "precision_at_5": 0.525,
+        "hit_at_5": 0.833,
+        "mrr": 0.717
+      },
+      "tr": {
+        "precision_at_5": 0.267,
+        "hit_at_5": 0.667,
+        "mrr": 0.475
+      },
+      "en": {
+        "precision_at_5": 0.783,
+        "hit_at_5": 1.0,
+        "mrr": 0.958
+      },
+      "rows": [
+        {
+          "lang": "tr",
+          "query": "yağlı ve sivilceye eğilimli cilt için temizleyici",
+          "n_relevant_in_catalog": 8,
+          "precision_at_5": 0.2,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "latency_ms": 38.0
+        },
+        {
+          "lang": "tr",
+          "query": "akne için leke ve sivilce bakım ürünü",
+          "n_relevant_in_catalog": 13,
+          "precision_at_5": 0.2,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "latency_ms": 6.2
+        },
+        {
+          "lang": "tr",
+          "query": "göz altı torbaları ve morlukları için krem",
+          "n_relevant_in_catalog": 8,
+          "precision_at_5": 0.0,
+          "hit_at_5": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 6.0
+        },
+        {
+          "lang": "tr",
+          "query": "kırışıklık karşıtı gece serumu",
+          "n_relevant_in_catalog": 25,
+          "precision_at_5": 0.4,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 5.9
+        },
+        {
+          "lang": "tr",
+          "query": "ince çizgiler için yaşlanma karşıtı nemlendirici",
+          "n_relevant_in_catalog": 14,
+          "precision_at_5": 0.0,
+          "hit_at_5": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 5.4
+        },
+        {
+          "lang": "tr",
+          "query": "kuru cilt için yoğun nemlendirici",
+          "n_relevant_in_catalog": 22,
+          "precision_at_5": 0.2,
+          "hit_at_5": 1.0,
+          "mrr": 0.2,
+          "latency_ms": 125.9
+        },
+        {
+          "lang": "tr",
+          "query": "güneşten koruyucu yüksek faktörlü krem",
+          "n_relevant_in_catalog": 7,
+          "precision_at_5": 0.0,
+          "hit_at_5": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 5.9
+        },
+        {
+          "lang": "tr",
+          "query": "yağlı cilt için hafif nemlendirici",
+          "n_relevant_in_catalog": 17,
+          "precision_at_5": 0.2,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "latency_ms": 5.5
+        },
+        {
+          "lang": "tr",
+          "query": "cildi nemlendiren hyaluronik asitli serum",
+          "n_relevant_in_catalog": 24,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 5.5
+        },
+        {
+          "lang": "tr",
+          "query": "nazik yüz temizleme jeli",
+          "n_relevant_in_catalog": 16,
+          "precision_at_5": 0.0,
+          "hit_at_5": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 116.2
+        },
+        {
+          "lang": "tr",
+          "query": "retinol içeren kırışıklık bakımı",
+          "n_relevant_in_catalog": 48,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 5.7
+        },
+        {
+          "lang": "tr",
+          "query": "niasinamid içeren sivilce serumu",
+          "n_relevant_in_catalog": 8,
+          "precision_at_5": 0.2,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 110.6
+        },
+        {
+          "lang": "en",
+          "query": "cleanser for oily acne-prone skin",
+          "n_relevant_in_catalog": 8,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 6.3
+        },
+        {
+          "lang": "en",
+          "query": "acne spot treatment",
+          "n_relevant_in_catalog": 13,
+          "precision_at_5": 0.6,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 724.2
+        },
+        {
+          "lang": "en",
+          "query": "eye cream for dark circles and puffiness",
+          "n_relevant_in_catalog": 8,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 116.4
+        },
+        {
+          "lang": "en",
+          "query": "anti-wrinkle night serum",
+          "n_relevant_in_catalog": 25,
+          "precision_at_5": 0.2,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "latency_ms": 107.2
+        },
+        {
+          "lang": "en",
+          "query": "anti-aging moisturizer for fine lines",
+          "n_relevant_in_catalog": 14,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 108.1
+        },
+        {
+          "lang": "en",
+          "query": "rich moisturizer for dry skin",
+          "n_relevant_in_catalog": 22,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 6.2
+        },
+        {
+          "lang": "en",
+          "query": "broad spectrum sunscreen SPF 50",
+          "n_relevant_in_catalog": 7,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 5.9
+        },
+        {
+          "lang": "en",
+          "query": "lightweight moisturizer for oily skin",
+          "n_relevant_in_catalog": 17,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 5.6
+        },
+        {
+          "lang": "en",
+          "query": "hydrating hyaluronic acid serum",
+          "n_relevant_in_catalog": 24,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 5.8
+        },
+        {
+          "lang": "en",
+          "query": "gentle face wash",
+          "n_relevant_in_catalog": 16,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 284.5
+        },
+        {
+          "lang": "en",
+          "query": "retinol wrinkle care",
+          "n_relevant_in_catalog": 48,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 8.8
+        },
+        {
+          "lang": "en",
+          "query": "niacinamide serum for blemishes",
+          "n_relevant_in_catalog": 8,
+          "precision_at_5": 0.6,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 8.7
+        }
+      ],
+      "label": "all-MiniLM-L6-v2 (English)"
+    },
+    {
+      "backend": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "index_seconds": 70.61,
+      "all": {
+        "precision_at_5": 0.667,
+        "hit_at_5": 0.875,
+        "mrr": 0.795
+      },
+      "tr": {
+        "precision_at_5": 0.567,
+        "hit_at_5": 0.75,
+        "mrr": 0.653
+      },
+      "en": {
+        "precision_at_5": 0.767,
+        "hit_at_5": 1.0,
+        "mrr": 0.938
+      },
+      "rows": [
+        {
+          "lang": "tr",
+          "query": "yağlı ve sivilceye eğilimli cilt için temizleyici",
+          "n_relevant_in_catalog": 8,
+          "precision_at_5": 0.4,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 163.2
+        },
+        {
+          "lang": "tr",
+          "query": "akne için leke ve sivilce bakım ürünü",
+          "n_relevant_in_catalog": 13,
+          "precision_at_5": 0.0,
+          "hit_at_5": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 13.7
+        },
+        {
+          "lang": "tr",
+          "query": "göz altı torbaları ve morlukları için krem",
+          "n_relevant_in_catalog": 8,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 9.5
+        },
+        {
+          "lang": "tr",
+          "query": "kırışıklık karşıtı gece serumu",
+          "n_relevant_in_catalog": 25,
+          "precision_at_5": 0.0,
+          "hit_at_5": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 9.3
+        },
+        {
+          "lang": "tr",
+          "query": "ince çizgiler için yaşlanma karşıtı nemlendirici",
+          "n_relevant_in_catalog": 14,
+          "precision_at_5": 0.0,
+          "hit_at_5": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 9.3
+        },
+        {
+          "lang": "tr",
+          "query": "kuru cilt için yoğun nemlendirici",
+          "n_relevant_in_catalog": 22,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 8.7
+        },
+        {
+          "lang": "tr",
+          "query": "güneşten koruyucu yüksek faktörlü krem",
+          "n_relevant_in_catalog": 7,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 9.4
+        },
+        {
+          "lang": "tr",
+          "query": "yağlı cilt için hafif nemlendirici",
+          "n_relevant_in_catalog": 17,
+          "precision_at_5": 0.6,
+          "hit_at_5": 1.0,
+          "mrr": 0.3333333333333333,
+          "latency_ms": 8.8
+        },
+        {
+          "lang": "tr",
+          "query": "cildi nemlendiren hyaluronik asitli serum",
+          "n_relevant_in_catalog": 24,
+          "precision_at_5": 0.4,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "latency_ms": 9.8
+        },
+        {
+          "lang": "tr",
+          "query": "nazik yüz temizleme jeli",
+          "n_relevant_in_catalog": 16,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 8.9
+        },
+        {
+          "lang": "tr",
+          "query": "retinol içeren kırışıklık bakımı",
+          "n_relevant_in_catalog": 48,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 9.1
+        },
+        {
+          "lang": "tr",
+          "query": "niasinamid içeren sivilce serumu",
+          "n_relevant_in_catalog": 8,
+          "precision_at_5": 0.4,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 9.1
+        },
+        {
+          "lang": "en",
+          "query": "cleanser for oily acne-prone skin",
+          "n_relevant_in_catalog": 8,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 9.3
+        },
+        {
+          "lang": "en",
+          "query": "acne spot treatment",
+          "n_relevant_in_catalog": 13,
+          "precision_at_5": 0.4,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 53.2
+        },
+        {
+          "lang": "en",
+          "query": "eye cream for dark circles and puffiness",
+          "n_relevant_in_catalog": 8,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 15.9
+        },
+        {
+          "lang": "en",
+          "query": "anti-wrinkle night serum",
+          "n_relevant_in_catalog": 25,
+          "precision_at_5": 0.4,
+          "hit_at_5": 1.0,
+          "mrr": 0.25,
+          "latency_ms": 9.8
+        },
+        {
+          "lang": "en",
+          "query": "anti-aging moisturizer for fine lines",
+          "n_relevant_in_catalog": 14,
+          "precision_at_5": 0.6,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 10.0
+        },
+        {
+          "lang": "en",
+          "query": "rich moisturizer for dry skin",
+          "n_relevant_in_catalog": 22,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 9.5
+        },
+        {
+          "lang": "en",
+          "query": "broad spectrum sunscreen SPF 50",
+          "n_relevant_in_catalog": 7,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 370.1
+        },
+        {
+          "lang": "en",
+          "query": "lightweight moisturizer for oily skin",
+          "n_relevant_in_catalog": 17,
+          "precision_at_5": 0.6,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 9.4
+        },
+        {
+          "lang": "en",
+          "query": "hydrating hyaluronic acid serum",
+          "n_relevant_in_catalog": 24,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 8.5
+        },
+        {
+          "lang": "en",
+          "query": "gentle face wash",
+          "n_relevant_in_catalog": 16,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 321.8
+        },
+        {
+          "lang": "en",
+          "query": "retinol wrinkle care",
+          "n_relevant_in_catalog": 48,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 11.0
+        },
+        {
+          "lang": "en",
+          "query": "niacinamide serum for blemishes",
+          "n_relevant_in_catalog": 8,
+          "precision_at_5": 0.4,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 14.9
+        }
+      ],
+      "label": "multilingual MiniLM-L12-v2"
+    }
+  ]
+}

@@ -24,14 +24,14 @@ T = {
      "Text 17": "Akne: 1.457 görüntü hash taraması → 12 kesin çakışma, 17 görüntü çıkarıldı\nKatalog: 100 kabul / 0 ret (16 temizleyici, 34 serum, 30 nemlendirici, 8 göz, 7 SPF, 5 bakım)"},
  4: {"Text 1": "Fotoğraf → kalite → 3 model → triyaj → kural motoru → RAG + LLM açıklama.",
      "Text 5": "Otorite sırası: güvenlik/triyaj > kural motoru > doğrulanmış kaynak > LLM (yalnız ifade).",
-     "Text 9": "Akne: V13 Global-Local ConvNeXt-T\nGöz altı: ConvNeXt-T + Platt (eşik 0,38)\nKırışıklık: 2 aşamalı U-Net + SegFormer\nKural motoru: sert filtre + 50/25/15/10\nRAG: üretici kaynakları, [S#] atıf",
+     "Text 9": "Akne: V13 Global-Local ConvNeXt-T\nGöz altı: ConvNeXt-T + Platt (eşik 0,38)\nKırışıklık: 2 aşamalı U-Net + SegFormer\nKural motoru: sert filtre + 50/25/15/10\nRAG: çok dilli MiniLM, [S#] atıf (TR P@5 0,30→0,57)",
      "Text 13": "Akne: CE ConvNeXt-T alternatifi\nGöz altı: çoğunluk baseline'ı, DINOv2, topluluk\nKırışıklık: V2–V5 adayları (kabul kapısı)\nAynı bölünme, aynı metrik\nÖneri: A/B/C aynı katalog + kural sürümü",
-     "Text 17": "PyTorch, timm, transformers, OpenCV\nFastAPI + PostgreSQL/pgvector\nFlutter mobil (Türkçe arayüz)\nEğitim: Tesla T4 · Çıkarım: CPU\nLLM: Gemini/OpenAI/Claude değiştirilebilir",
+     "Text 17": "PyTorch, timm, transformers, OpenCV\nFastAPI + PostgreSQL/pgvector\nFlutter mobil (Türkçe arayüz)\nEğitim: Tesla T4 · Çıkarım: CPU\nLLM: Gemini Flash-Lite (ücretsiz, ölçülerek seçildi)",
      "Text 19": "LLM ürün ekleyemez/çıkaramaz; atıfsız veya tıbbi ifade içeren çıktı kural metnine düşer."},
  5: {"Text 5": "Model seçimi doğrulamada, nihai sonuç resmi testte tek sefer; bootstrap %95 güven aralıkları.",
      "Text 9": "A/B/C: 30 sentetik senaryo, seed 2209\nAynı katalog (2026.12-v1) ve kural sürümü\nKırışıklık V2–V5 ablasyon adayları\nGöz altı: kimlik düzeyi bootstrap",
      "Text 13": "Akne: doğruluk, makro F1, QWK, MAE\nGöz altı: F1, recall, AUC, ECE, Brier\nKırışıklık: Dice, IoU, clDice, ms\nÖneri: kısıt ihlali, ihtiyaç karşılama, cilt tipi uyumu",
-     "Text 17": "Geliştirme iş paketleri tamamlandı\nLezyon tespiti V2'ye ertelendi\nKırışıklık: V1 hattı korundu (B planı)\n61 backend + 5 mobil test, CI"},
+     "Text 17": "Geliştirme iş paketleri tamamlandı\nLezyon tespiti V2'ye ertelendi\nKırışıklık: V1 hattı korundu (B planı)\n63 backend + 5 mobil test, CI"},
  6: {"Text 5": "Baseline ile karşılaştırma ve güven aralıklarıyla; hiçbir modelde %95 hedefine ulaşılmadı.",
      "Text 11": f"Akne test: doğruluk %77,1 (GA %72,0–81,8), QWK 0,860, tüm hatalar ±1 derece\nGöz altı: makro F1 %78,3 vs baseline %44,4; AUC %90,8\nKırışıklık: Dice %64,3 (doğrulama %72,1)\nA/B/C: yalnız görüntü {p(B['constraint_violation_rate'])} ihlal → çok modlu {p(C['constraint_violation_rate'])}; ihtiyaç karşılama {p(A['mean_need_coverage'])} → {p(C['mean_need_coverage'])}"},
  7: {"Text 5": "Demo: iOS simülatöründe gerçek modeller, 100 ürünlük katalog ve Gemini ile uçtan uca test (15.12.2026).",
@@ -46,7 +46,7 @@ T = {
      "Text 17": "GitHub + CI; seed 2209; sürümlü katalog/kural\nVeri setleri araştırma lisanslı, paylaşılmadı\nGerçek kullanıcı fotoğrafı yok\nYZ kodlama asistanı kullanıldı, testlerle doğrulandı"},
  10: {"Text 9": "Fotoğraf + profil + doğrulanmış ürün verisini tek karar mekanizmasında birleştirdik; V1 uçtan uca çalışıyor.",
       "Text 13": f"Kısıt ihlali {p(B['constraint_violation_rate'])} → %0 (çok modlu)\nGöz altı AUC %90,8, akne QWK 0,860\nAtıflı, güvenlik denetimli LLM",
-      "Text 17": "Test aşaması: ≥2 uzman kör değerlendirme + ANSE saha testi\nLezyon tespiti + selfie hizalama doğrulaması"},
+      "Text 17": "Test aşaması: ≥2 uzman kör değerlendirme + ANSE saha testi\nTÜBİTAK 2209-B ile V2: zengin RAG + ücretli LLM karşılaştırması\nLezyon tespiti + selfie hizalama doğrulaması"},
 }
 
 def put(shape, text):

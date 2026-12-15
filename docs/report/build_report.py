@@ -141,8 +141,16 @@ SECTIONS = {
         "aksi halde 'proceed'. Öneri motoru: zorunlu filtreler → ihtiyaç/içerik (50), profil/hedef (25), rutin "
         "kategorisi (15), tercih (10) puanı → deterministik sıralama → sabah/akşam rutini (güneş koruyucu yalnız "
         "sabah). RAG: her doğrulanmış ürün kaydı bir kaynak belgesine dönüştürülür, cümle sınırlarında parçalanır, "
-        "384 boyutlu vektörlerle indekslenir. LLM sağlayıcıdan bağımsız bir arayüzle (Gemini, OpenAI, Anthropic) "
-        "çağrılır; gecikme, token, maliyet, atıf oranı ve güvenlik bayrağı kaydedilir.",
+        "çok dilli bir cümle gömme modeliyle (paraphrase-multilingual-MiniLM-L12-v2, 384 boyut) [11], [12] "
+        "indekslenir; kullanıcı Türkçe sorsa da İngilizce ürün kayıtları anlamca eşleşir. LLM sağlayıcıdan bağımsız "
+        "bir arayüzle (Gemini, OpenAI, Anthropic) çağrılır; gecikme, token, maliyet, atıf oranı ve güvenlik bayrağı "
+        "kaydedilir.",
+        "LLM seçim ölçütleri: (1) maliyet – proje kuralı gereği ücretli servis kullanılmamış, Google AI Studio "
+        "ücretsiz anahtarıyla erişilebilen Gemini ailesi seçilmiştir; OpenAI ve Anthropic ücretli anahtar "
+        "gerektirdiğinden aynı arayüzle desteklenip çalıştırılmamıştır; (2) gecikme – mobil kullanım için birkaç "
+        "saniyenin altı; (3) Türkçe üretim ve atıf kuralına uyum; (4) güvenlik denetimini geçme oranı. Aday "
+        "Gemini modelleri aynı senaryo ve kaynaklarla ölçülmüş (Bölüm sonuçlar), seçim bu ölçüme dayandırılmıştır. "
+        "LLM yalnızca ifade üretir: ürün seçimi, sıralama ve güvenlik kararları kural motorundadır.",
         "Kütüphaneler: PyTorch, torchvision, timm 1.0.31, transformers, OpenCV, FastAPI, SQLAlchemy 2, Alembic, "
         "pgvector, Flutter 3. Model eğitimleri GPU ortamında (NVIDIA Tesla T4) yapılmıştır; çıkarım sunucuda CPU "
         "üzerinde de çalışmaktadır.",
@@ -230,6 +238,18 @@ SECTIONS = {
         "serum) kaynak atıflı olarak cevaplanmış, cümlelerin tamamı atıflı (atıf oranı 1,0) ve güvenlik bayrağı "
         "olmadan üretilmiştir; gecikme 0,6–2,3 s, istek başına yaklaşık 1.000 giriş ve 120–180 çıkış tokenı. "
         "Tıbbi soru (enfeksiyon/ilaç) LLM'e gönderilmeden güvenlik reddiyle karşılanmıştır.",
+        "RAG arama değerlendirmesi (eval/rag_eval.py): 100 ürünlük katalog üzerinde ekipçe yazılmış 24 sorgu "
+        "(12 Türkçe, 12 İngilizce); doğru cevap modelden değil katalogdaki kategori/hedef/cilt tipi alanlarından "
+        "tanımlanmıştır. Önceki varsayılan sözcüksel hashing yöntemi Türkçe sorgularda P@5 0,30, MRR 0,55; İngilizce "
+        "MiniLM-L6 P@5 0,27, MRR 0,48; çok dilli MiniLM-L12 P@5 0,57, MRR 0,65 vermiştir. İngilizce sorgularda üç "
+        "yöntem benzerdir (P@5 0,77–0,78, ilk 5'te isabet %100). Bu nedenle çok dilli model varsayılan yapılmıştır.",
+        "LLM model karşılaştırması (eval/llm_eval.py, 8 sentetik senaryo × 3 model, aynı kaynaklar ve 600 token "
+        "sınırı): gemini-3.1-flash-lite açıklamaların %87,5'ini denetimden geçirerek göstermiş (medyan 1,9 s, "
+        "ortalama atıf oranı 0,79); gemini-3.5-flash-lite %62,5 (medyan 2,2 s, atıf oranı 0,83; 3 çağrı servis "
+        "hatası nedeniyle yedek metne düşmüş); gemini-3.5-flash ise aynı token sınırında yalnızca ~20 token "
+        "döndürmüş ve hiçbir açıklama gösterilmemiştir. Hiçbir modelde güvenlik ihlali olmamıştır; denetimi "
+        "geçemeyen her durumda kullanıcıya kural tabanlı metin gösterilmiştir. 8 senaryo küçük bir örneklemdir; "
+        "sonuçlar yön göstericidir. Bu ölçüme göre uygulamanın varsayılan modeli gemini-3.1-flash-lite yapılmıştır.",
         "Mobil uçtan uca test (iOS simülatörü, iPhone 17 Pro Max, 15.12.2026): Flutter uygulaması yerel API'ye "
         "bağlanarak kayıt/giriş, cilt profili, galeriden fotoğraf seçimi, kalite kontrolü, üç görüntü modeliyle "
         "analiz, rutin oluşturma ve kaynaklı açıklama adımlarıyla çalıştırılmıştır. Test görüntüsü olarak GAN ile "
@@ -240,7 +260,7 @@ SECTIONS = {
         "LLM açıklamasının rutin dışındaki katalog ürünlerine atıf yapabildiği görülmüş ve kaynak seçimi yalnızca "
         "kural motorunun seçtiği ürünlerle sınırlandırılmıştır. Model, birleşik "
         "atıfları ([S2, S3]) ilk denemede denetimden geçemediği için atıf normalizasyonu eklenmiştir. Bu küçük "
-        "bir işlevsellik testidir; sistematik LLM değerlendirmesi test aşamasına planlanmıştır.",
+        "bir işlevsellik testidir; daha geniş LLM değerlendirmesi test aşamasına planlanmıştır.",
     ],
     "[Sonuçlar ne anlama geliyor? Hangi yöntem neden daha iyi/kötü? Beklenmeyen bulgular var mı?]": [
         "Akne modelinde iç doğrulamadan (%84,1) bağımsız teste (%77,1) düşüş, doğrulama kümesinin geliştirme "
@@ -258,6 +278,13 @@ SECTIONS = {
         "artırmıştır. Beklenmeyen bulgu, C'nin ihtiyaç karşılamasının B'den düşük olmasıdır; bunun nedeni zorunlu "
         "filtrelerin bazı ihtiyaçları karşılayan ürünleri elemesidir. Bu, güvenliğin kapsama karşı bilinçli "
         "olarak önceliklendirildiğini gösteren bir ödünleşimdir.",
+        "RAG tarafında asıl kazanç Türkçe sorgulardadır: sözcüksel yöntem Türkçe soruyu İngilizce ürün kaydıyla "
+        "eşleyemediği için ilgisiz ürünler getirmektedir; çok dilli model ise anlamsal eşleştirmeyle isabeti yaklaşık "
+        "iki katına çıkarmıştır. LLM tarafında daha büyük modelin daha iyi olacağı beklentisi doğrulanmamıştır: "
+        "gemini-3.5-flash muhtemelen çıktı bütçesini iç akıl yürütmeye harcadığından kısa ve atıfsız cevap üretmiş, "
+        "denetimden geçememiştir (bu yorum doğrulanmamıştır; adil bir karşılaştırma için model başına ayar "
+        "gerekir). Hafif modeller hem daha hızlı hem de atıf kuralına daha uyumludur. Denetim katmanı her durumda "
+        "güvenli yedeğe döndüğü için model hataları kullanıcıya ulaşmamıştır.",
     ],
     "[Veri, yöntem, genellenebilirlik, performans veya uygulama sınırlılıklarını açıkça belirtiniz.]": [
         "Veri: üç veri seti birbirinden bağımsızdır ve aynı kişilere ait eşleştirilmiş kayıt içermez; A/B/C deneyi "
@@ -269,6 +296,9 @@ SECTIONS = {
         "(yüz kutusu tabanlı) araştırma ön işlemesinin (CelebA/FFHQ hizalama) birebir karşılığı değildir; bu nedenle "
         "her gerçek analizde 'ön işleme doğrulanmadı' gerekçesi kullanıcıya gösterilir. Demografik/cilt tonu "
         "bazında performans analizi yapılmamıştır [10].",
+        "RAG/LLM: arama ve model karşılaştırmaları küçük, ekipçe yazılmış sorgu ve sentetik senaryolarla yapılmıştır; "
+        "bilgi tabanı yalnız ürün kayıtlarından oluşur (bilimsel kılavuz içermez); ücretli sağlayıcılar "
+        "çalıştırılmamıştır.",
         "Yöntem: akne modeli olasılıkları kalibre değildir; triyaj eşikleri geçicidir (v0.1.0-provisional). "
         "İhtiyaç → içerik kural tablosu sanayi danışmanı onayı beklemektedir. Uzman ve sanayi değerlendirmesi "
         "test ve doğrulama aşamasına planlandığından bu raporda yalnız otomatik metrikler yer almaktadır. Hesaplama: kırışıklık modeli 1024×1024 çözünürlükte CPU'da birkaç saniye sürebilir.",
@@ -281,12 +311,28 @@ SECTIONS = {
         "Projenin geliştirme aşaması bu raporla tamamlanmıştır. Bir sonraki aşama test ve doğrulama sürecidir: "
         "hazırlanan kör değerlendirme formu ile en az iki uzmanın puanlaması, sanayi kuruluşu (ANSE) ile saha "
         "değerlendirmesi ve bu bulgulara göre model ve kuralların iyileştirilmesi.",
+        "TÜBİTAK 2209-B desteği ile V2 planı (RAG/LLM): Destek alınması hâlinde test aşamasıyla birlikte RAG "
+        "ve LLM katmanı üç adımda güncellenecektir. (a) Bilgi tabanının zenginleştirilmesi: ürün kayıtlarına ek "
+        "olarak INCI içerik açıklamaları, üretici güvenlik/kullanım belgeleri ve lisansı uygun dermatoloji "
+        "kılavuzları kaynak olarak eklenecek; her kaynak sürüm, erişim tarihi ve doğrulama durumuyla tutulacak, "
+        "doğrulanmamış kaynak indekslenmeyecektir. (b) Arama kalitesi: sözcüksel + anlamsal hibrit arama, yeniden "
+        "sıralayıcı ve uzman/ANSE ile doğrulanmış Türkçe soru seti üzerinde recall@k ve atıf doğruluğu ölçümü. "
+        "(c) Ücretli LLM karşılaştırması: OpenAI ve Anthropic modelleri, mevcut sağlayıcıdan bağımsız arayüz ve "
+        "eval/llm_eval.py ile aynı senaryolarda; gösterilme oranı, atıf oranı, güvenlik, gecikme ve istek başı "
+        "maliyet ölçütleriyle karşılaştırılacak, uzman kör değerlendirmesine LLM açıklamalarının anlaşılırlığı ve "
+        "doğruluğu da eklenecektir. Ücretli API kullanımı yalnız bütçe onayından sonra, kişisel veri "
+        "gönderilmeden (yalnız ürün kaynakları ve anonim bulgular) yapılacaktır. Bu adımlar henüz "
+        "gerçekleştirilmemiştir.",
         "Sonraki adımlar (V2): (1) akne lezyon tespit modelinin eklenmesi; (2) MediaPipe tabanlı hizalama ile "
         "selfie ön işlemesinin doğrulanması ve etik izinli küçük bir dış doğrulama kümesi; (3) uzman kör "
         "değerlendirmesinin (≥2 uzman, 90 çıktı) tamamlanması ve değerlendiriciler arası uyumun raporlanması; "
         "(4) sanayi danışmanıyla ihtiyaç–içerik ve uyumsuz içerik çifti kurallarının dondurulması; (5) bilimsel "
         "kaynaklardan (kılavuzlar, içerik veri tabanları) doğrulanmış bilgi tabanının genişletilmesi; (6) kırışıklık "
-        "modelinin hafifletilmesi ve mobil cihazda çıkarım.",
+        "modelinin hafifletilmesi ve mobil cihazda çıkarım; (7) RAG/LLM güçlendirme: test aşamasında uzman ve ANSE "
+        "ile doğrulanmış soru seti, sözcüksel + anlamsal hibrit arama ve yeniden sıralayıcı (reranker), içerik "
+        "(INCI) ve kılavuz belgelerinin bilgi tabanına eklenmesi, model başına ayarlanmış daha geniş LLM "
+        "karşılaştırması ve LLM-hakem ile otomatik atıf doğruluğu ölçümü; V2'de bütçe onayıyla OpenAI/Anthropic "
+        "karşılaştırması ve veri gizliliği için yerel açık kaynak model değerlendirmesi.",
     ],
     "[Sanayi probleminin ne ölçüde çözüldüğü, prototip/ürün/süreç çıktısı, kuruluşa olası katkı ve "
     "uygulanabilirlik. 2209-A için bu başlığı siliniz.]": [
@@ -330,6 +376,10 @@ SECTIONS = {
         "[10] R. Daneshjou, K. Vodrahalli, R. A. Novoa ve diğ., “Disparities in dermatology AI performance on a "
         "diverse, curated clinical image set,” Science Advances, c. 8, s. 32, eabq6147, 2022, "
         "doi: 10.1126/sciadv.abq6147.",
+        "[11] N. Reimers ve I. Gurevych, “Sentence-BERT: Sentence embeddings using Siamese BERT-networks,” "
+        "Proc. EMNLP-IJCNLP, 2019, s. 3982–3992.",
+        "[12] N. Reimers ve I. Gurevych, “Making monolingual sentence embeddings multilingual using knowledge "
+        "distillation,” Proc. EMNLP, 2020, s. 4512–4525.",
     ],
 }
 
