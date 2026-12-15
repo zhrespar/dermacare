@@ -11,6 +11,7 @@ for _k, _v in {
     "LLM_MODEL": "",
     "OPENAI_API_KEY": "",
     "ANTHROPIC_API_KEY": "",
+    "RAG_EMBEDDING_BACKEND": "hashing",
 }.items():
     os.environ[_k] = _v
 
