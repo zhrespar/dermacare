@@ -27,12 +27,20 @@ class _CaptureScreenState extends State<CaptureScreen> {
       );
       if (f == null) return;
       app.setPhoto(await f.readAsBytes(), f.name);
-    } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Kameraya veya galeriye erişilemedi. İzinleri kontrol edin.')),
-        );
-      }
+    } catch (e) {
+      if (!mounted) return;
+      final noCamera = src == ImageSource.camera && '$e'.toLowerCase().contains('camera');
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            noCamera
+                ? 'Bu cihazda kamera bulunamadı (iOS simülatöründe kamera yoktur). Galeri ile devam edin; '
+                    'gerçek telefonda kamera çalışır.'
+                : 'Kameraya veya galeriye erişilemedi. Ayarlar > DermaCare bölümünden izin verin.',
+          ),
+          action: noCamera ? SnackBarAction(label: 'Galeri', onPressed: () => _pick(ImageSource.gallery)) : null,
+        ),
+      );
     }
   }
 
