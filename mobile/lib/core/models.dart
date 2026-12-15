@@ -19,12 +19,9 @@ class LesionBox {
 class AcneFinding {
   AcneFinding.fromJson(Map<String, dynamic> j)
       : lesionCount = j['lesion_count'] as int,
-        lesions = (j['lesions'] as List)
-            .map((e) => LesionBox.fromJson(e as Map<String, dynamic>))
-            .toList(),
+        lesions = (j['lesions'] as List).map((e) => LesionBox.fromJson(e as Map<String, dynamic>)).toList(),
         severity = j['severity'] as String,
-        severityProbabilities =
-            (j['severity_probabilities'] as List).map(_d).toList();
+        severityProbabilities = (j['severity_probabilities'] as List).map(_d).toList();
   final int lesionCount;
   final List<LesionBox> lesions;
   final String severity;
@@ -47,27 +44,15 @@ class AnalysisResult {
         isMock = j['is_mock'] as bool,
         qualityStatus = (j['quality'] as Map<String, dynamic>)['status'] as String,
         qualityReasons = _strs((j['quality'] as Map<String, dynamic>)['reasons']),
-        regions = (j['regions'] as List? ?? const [])
-            .map((e) => RegionCount.fromJson(e as Map<String, dynamic>))
-            .toList(),
-        wrinkleConfidence = j['wrinkles'] == null
-            ? null
-            : _d((j['wrinkles'] as Map)['mean_confidence']),
-        underEyeProbability = j['under_eye'] == null
-            ? null
-            : _d((j['under_eye'] as Map)['probability']),
+        regions =
+            (j['regions'] as List? ?? const []).map((e) => RegionCount.fromJson(e as Map<String, dynamic>)).toList(),
+        wrinkleConfidence = j['wrinkles'] == null ? null : _d((j['wrinkles'] as Map)['mean_confidence']),
+        underEyeProbability = j['under_eye'] == null ? null : _d((j['under_eye'] as Map)['probability']),
         triage = Triage.fromJson(j['triage'] as Map<String, dynamic>),
-        acne = j['acne'] == null
-            ? null
-            : AcneFinding.fromJson(j['acne'] as Map<String, dynamic>),
-        wrinkleAreaRatio = j['wrinkles'] == null
-            ? null
-            : _d((j['wrinkles'] as Map)['affected_area_ratio']),
-        underEyePresent = j['under_eye'] == null
-            ? null
-            : (j['under_eye'] as Map)['present'] as bool,
-        modelVersions = ((j['model_versions'] as Map?) ?? const {})
-            .map((k, v) => MapEntry(k as String, '$v')),
+        acne = j['acne'] == null ? null : AcneFinding.fromJson(j['acne'] as Map<String, dynamic>),
+        wrinkleAreaRatio = j['wrinkles'] == null ? null : _d((j['wrinkles'] as Map)['affected_area_ratio']),
+        underEyePresent = j['under_eye'] == null ? null : (j['under_eye'] as Map)['present'] as bool,
+        modelVersions = ((j['model_versions'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, '$v')),
         disclaimer = j['disclaimer'] as String;
   final String id;
   final bool isMock;
@@ -109,8 +94,7 @@ class RankedProduct {
         brand = j['brand'] as String,
         name = j['name'] as String,
         totalScore = _d(j['total_score']),
-        breakdown = (j['breakdown'] as Map<String, dynamic>)
-            .map((k, v) => MapEntry(k, _d(v))),
+        breakdown = (j['breakdown'] as Map<String, dynamic>).map((k, v) => MapEntry(k, _d(v))),
         reasons = _strs(j['reasons']);
   final String productId, brand, name;
   final double totalScore;
@@ -170,9 +154,7 @@ class Explanation {
   Explanation.fromJson(Map<String, dynamic> j)
       : mode = j['mode'] as String,
         text = j['text'] as String,
-        citations = (j['citations'] as List)
-            .map((e) => Citation.fromJson(e as Map<String, dynamic>))
-            .toList(),
+        citations = (j['citations'] as List).map((e) => Citation.fromJson(e as Map<String, dynamic>)).toList(),
         fallbackReason = j['fallback_reason'] as String?,
         disclaimer = j['disclaimer'] as String;
 
@@ -188,9 +170,7 @@ class AssistantAnswer {
   AssistantAnswer.fromJson(Map<String, dynamic> j)
       : mode = j['mode'] as String,
         answer = j['answer'] as String,
-        citations = (j['citations'] as List)
-            .map((e) => Citation.fromJson(e as Map<String, dynamic>))
-            .toList(),
+        citations = (j['citations'] as List).map((e) => Citation.fromJson(e as Map<String, dynamic>)).toList(),
         provider = j['provider'] as String,
         fallbackReason = j['fallback_reason'] as String?;
 

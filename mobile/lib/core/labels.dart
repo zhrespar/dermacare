@@ -47,8 +47,7 @@ const triageTitles = {
 const triageTexts = {
   'proceed': 'Bulgular önerilerde kullanılacak.',
   'limited': 'Model bu fotoğrafta yeterince emin değil. Öneriler yalnızca profilinize göre hazırlanacak.',
-  'refer_dermatologist':
-      'Bu durum kozmetik bakım kapsamının dışında olabilir. Bir dermatoloğa danışmanız önerilir.',
+  'refer_dermatologist': 'Bu durum kozmetik bakım kapsamının dışında olabilir. Bir dermatoloğa danışmanız önerilir.',
   'retake': 'Fotoğraf analize uygun değil.',
 };
 const triageReasons = {

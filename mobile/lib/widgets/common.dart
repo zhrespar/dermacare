@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 
 import '../app/routes.dart';
+import '../app/theme.dart';
 import '../core/api_client.dart';
 import '../core/config.dart';
 
@@ -36,7 +38,7 @@ class PageScaffold extends StatelessWidget {
         IconButton(
           key: const Key('open-assistant'),
           tooltip: 'Asistana sor',
-          icon: const Icon(Icons.chat_bubble_outline),
+          icon: const Icon(Symbols.chat_bubble_rounded, color: Palette.pinkDeep),
           onPressed: () => context.push(Routes.assistant),
         ),
       ]),
@@ -80,24 +82,32 @@ class InfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = Theme.of(context).colorScheme;
-    final bg = switch (tone) {
-      InfoTone.good => c.primaryContainer,
-      InfoTone.warn => c.tertiaryContainer,
-      InfoTone.stop => c.errorContainer,
-      InfoTone.neutral => c.surfaceContainerHighest,
+    final (bg, fg, icon) = switch (tone) {
+      InfoTone.good => (Palette.matcha, Palette.matchaDeep, Symbols.check_circle_rounded),
+      InfoTone.warn => (Palette.butter, Palette.butterDeep, Symbols.lightbulb_rounded),
+      InfoTone.stop => (const Color(0xFFFADADD), const Color(0xFFB4464F), Symbols.front_hand_rounded),
+      InfoTone.neutral => (Palette.babyBlue, Palette.blueDeep, Symbols.info_rounded),
     };
-    return Card(
-      color: bg,
+    return Container(
       margin: const EdgeInsets.symmetric(vertical: 6),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(title, style: Theme.of(context).textTheme.titleSmall),
-          const SizedBox(height: 4),
-          Text(body),
-        ]),
-      ),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(20)),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Container(
+          width: 36,
+          height: 36,
+          decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+          child: Icon(icon, size: 20, color: fg, fill: 1),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(title, style: Theme.of(context).textTheme.titleSmall),
+            const SizedBox(height: 4),
+            Text(body),
+          ]),
+        ),
+      ]),
     );
   }
 }

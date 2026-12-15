@@ -102,3 +102,9 @@ def test_llm_failure_falls_back():
 def test_medical_question_is_refused_before_retrieval():
     out = ask("Bu leke kanser mi, hangi ilacı kullanayım?", _retriever(), FakeLLM("x [S1]."))
     assert out.mode == "safety_refusal" and not out.citations
+
+
+def test_grouped_citations_are_normalized():
+    from app.services.llm.guard import normalize_citations
+
+    assert normalize_citations("A ve B [S2, S3]. C [S1;S4].") == "A ve B [S2][S3]. C [S1][S4]."

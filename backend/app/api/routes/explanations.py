@@ -4,7 +4,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends
 from sqlalchemy.exc import SQLAlchemyError
 
-from app.api.deps import DB, get_llm_provider, get_retriever
+from app.api.deps import DB, ensure_knowledge, get_llm_provider, get_retriever
 from app.core.config import get_settings
 from app.models import LLMCallLog
 from app.schemas.explanation import ExplanationRequest, ExplanationResponse
@@ -49,6 +49,7 @@ def create_explanation(
     provider: Annotated[LLMProvider, Depends(get_llm_provider)],
 ) -> ExplanationResponse:
     """Explain an engine result. Falls back to rule text when no verified sources / LLM disabled."""
+    ensure_knowledge(retriever, db)
     s = get_settings()
     e = explain(
         req.recommendation, retriever, provider, req.language, s.llm_max_output_tokens, s.llm_temperature

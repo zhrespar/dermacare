@@ -43,7 +43,13 @@ def ensure_knowledge(retriever: Retriever, db: Session) -> int:
 
     if not isinstance(retriever.store, InMemoryVectorStore):
         return 0  # pgvector: filled by the ingest CLI
-    ver = current_version(db)
+    from sqlalchemy.exc import SQLAlchemyError
+
+    try:
+        ver = current_version(db)
+    except SQLAlchemyError:  # no catalog DB (e.g. unit tests): answer from whatever is indexed
+        db.rollback()
+        return 0
     if ver is None or ver.id in _kb_loaded:
         return 0
     from sqlalchemy import select

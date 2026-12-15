@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
 import '../../app/state.dart';
+import '../../app/theme.dart';
 import '../../core/labels.dart' as l;
 import '../../core/models.dart';
 import '../../widgets/common.dart';
@@ -29,10 +31,12 @@ class _HistoryScreenState extends State<HistoryScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: const Text('Hesabımı sil'),
-        content: const Text('Profiliniz, analizleriniz ve önerileriniz kalıcı olarak silinecek. Bu işlem geri alınamaz.'),
+        content:
+            const Text('Profiliniz, analizleriniz ve önerileriniz kalıcı olarak silinecek. Bu işlem geri alınamaz.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Vazgeç')),
-          FilledButton(key: const Key('confirm-delete'), onPressed: () => Navigator.pop(c, true), child: const Text('Sil')),
+          FilledButton(
+              key: const Key('confirm-delete'), onPressed: () => Navigator.pop(c, true), child: const Text('Sil')),
         ],
       ),
     );
@@ -70,19 +74,32 @@ class _HistoryScreenState extends State<HistoryScreen> {
             if (snap.data!.isEmpty) return const Text('Henüz kayıtlı analiz yok.');
             return Column(children: [
               for (final a in snap.data!)
-                ListTile(
-                  leading: const Icon(Icons.history),
-                  title: Text(
-                    '${a.createdAt.toLocal().day.toString().padLeft(2, '0')}.'
-                    '${a.createdAt.toLocal().month.toString().padLeft(2, '0')}.${a.createdAt.toLocal().year}',
+                Card(
+                  margin: const EdgeInsets.only(bottom: 10),
+                  child: ListTile(
+                    leading: Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(color: Palette.pinkSoft, borderRadius: BorderRadius.circular(14)),
+                      child: const Icon(Symbols.face_retouching_natural_rounded, color: Palette.pinkDeep),
+                    ),
+                    title: Text(
+                      '${a.createdAt.toLocal().day.toString().padLeft(2, '0')}.'
+                      '${a.createdAt.toLocal().month.toString().padLeft(2, '0')}.${a.createdAt.toLocal().year}',
+                    ),
+                    subtitle: Text(l.label(l.triageTitles, a.triageAction) + (a.isMock ? ' · deneme verisi' : '')),
+                    trailing: const Icon(Symbols.chevron_right_rounded, color: Palette.inkSoft),
                   ),
-                  subtitle: Text(l.label(l.triageTitles, a.triageAction) + (a.isMock ? ' · deneme verisi' : '')),
                 ),
             ]);
           },
         ),
         const SectionTitle('Hesap'),
-        OutlinedButton(onPressed: () => context.push(Routes.profile), child: const Text('Profilimi düzenle')),
+        OutlinedButton.icon(
+          onPressed: () => context.push(Routes.profile),
+          icon: const Icon(Symbols.person_edit_rounded),
+          label: const Text('Profilimi düzenle'),
+        ),
         const SizedBox(height: 8),
         TextButton(
           key: const Key('delete-account'),

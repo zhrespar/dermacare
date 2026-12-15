@@ -10,6 +10,14 @@ import re
 from dataclasses import dataclass, field
 
 CITATION_RE = re.compile(r"\[(S\d+)\]")
+_GROUPED_RE = re.compile(r"\[\s*(S\d+(?:\s*[,;]\s*S\d+)+)\s*\]")
+
+
+def normalize_citations(text: str) -> str:
+    """Rewrite grouped citations such as "[S2, S3]" into the canonical "[S2][S3]" form."""
+    return _GROUPED_RE.sub(lambda m: "".join(f"[{c}]" for c in re.split(r"\s*[,;]\s*", m.group(1))), text)
+
+
 _SENT_RE = re.compile(r"(?<=[.!?])\s+")
 
 # Diagnostic / treatment wording the prototype must never produce (EN + TR stems).

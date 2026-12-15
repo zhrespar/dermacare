@@ -111,6 +111,9 @@ Future<void> tapAndSettle(WidgetTester t, Finder f) async {
 
 void main() {
   testWidgets('welcome shows disclaimer and start button', (t) async {
+    t.view.physicalSize = const Size(1290, 2796); // phone-sized surface
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
     await t.pumpWidget(DermaCareApp(api: ApiClient(client: MockClient((_) async => http.Response('', 500)))));
     expect(find.text('DermaCare'), findsOneWidget);
     expect(find.textContaining('teşhisi koymaz'), findsOneWidget);
@@ -145,7 +148,7 @@ void main() {
     expect(find.text('  Sağ yanak'), findsOneWidget);
 
     await tapAndSettle(t, find.byKey(const Key('next')));
-    expect(find.text('FIXTURE Serum'), findsOneWidget);
+    expect(find.text('FIXTURE'), findsWidgets); // brand line of the routine step card
     await tapAndSettle(t, find.byKey(const Key('explain')));
     expect(find.byKey(const Key('explanation-text')), findsOneWidget);
     expect(find.textContaining('dış kaynak kullanılmadı'), findsOneWidget);

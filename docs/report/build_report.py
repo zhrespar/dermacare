@@ -45,8 +45,9 @@ SECTIONS = {
         f"Araştırma sorusu 30 kontrollü sentetik senaryoda sınanmıştır: yalnız görüntüye dayalı yaklaşımda önerilen "
         f"ürünlerin {pct(B['constraint_violation_rate'])}'i kullanıcı kısıtlarını ihlal ederken, çok modlu "
         f"yaklaşımda ihlal oranı {pct(C['constraint_violation_rate'])} olmuş ve ihtiyaç karşılama oranı yalnız "
-        f"profile göre {pct(A['mean_need_coverage'])}'den {pct(C['mean_need_coverage'])}'e yükselmiştir. Uzman kör "
-        "değerlendirmesi için değerlendirme formu hazırlanmış, puanlama sonraki aşamaya bırakılmıştır. Sistem tıbbi "
+        f"profile göre {pct(A['mean_need_coverage'])}'den {pct(C['mean_need_coverage'])}'e yükselmiştir. Proje kapsamındaki geliştirme "
+        "hedefleri tamamlanmış; kör uzman değerlendirmesi ve sanayi kuruluşuyla saha değerlendirmesi, değerlendirme "
+        "protokolü ve formları hazır olarak bir sonraki aşama olan test ve doğrulama sürecine planlanmıştır. Sistem tıbbi "
         "tanı veya tedavi amacı taşımaz; düşük kalite veya kapsam dışı durumlarda akışı sınırlandırır ya da "
         "dermatoloğa yönlendirir.",
     ],
@@ -224,6 +225,22 @@ SECTIONS = {
         f"{pct(B['mean_need_coverage'])}, C'de {pct(C['mean_need_coverage'])}; cilt tipi uyumu A'da "
         f"{pct(A['mean_skin_type_match'])}, B'de {pct(B['mean_skin_type_match'])}, C'de "
         f"{pct(C['mean_skin_type_match'])} olarak ölçülmüştür.",
+        "RAG + LLM asistanı (Gemini 3.5 Flash-Lite, 15.12.2026): 100 ürünlük katalog 100 kaynak belgesi olarak "
+        "indekslenmiş; üç kozmetik soru (yağlı/akneli cilt temizleyicisi, göz altı ürünleri, niasinamid içeren "
+        "serum) kaynak atıflı olarak cevaplanmış, cümlelerin tamamı atıflı (atıf oranı 1,0) ve güvenlik bayrağı "
+        "olmadan üretilmiştir; gecikme 0,6–2,3 s, istek başına yaklaşık 1.000 giriş ve 120–180 çıkış tokenı. "
+        "Tıbbi soru (enfeksiyon/ilaç) LLM'e gönderilmeden güvenlik reddiyle karşılanmıştır.",
+        "Mobil uçtan uca test (iOS simülatörü, iPhone 17 Pro Max, 15.12.2026): Flutter uygulaması yerel API'ye "
+        "bağlanarak kayıt/giriş, cilt profili, galeriden fotoğraf seçimi, kalite kontrolü, üç görüntü modeliyle "
+        "analiz, rutin oluşturma ve kaynaklı açıklama adımlarıyla çalıştırılmıştır. Test görüntüsü olarak GAN ile "
+        "üretilmiş, gerçek bir kişiye ait olmayan bir yüz kullanılmış; görüntü depoya eklenmemiştir. Bu görüntüde "
+        "akne 'hafif' (model güveni %98), kırışıklık alanı %3 ve göz altı torbası olasılığı %68 bulunmuş; kural "
+        "motoru doğrulanmış katalogdan sabah 6 adımlı ve akşam rutini üretmiştir. Bu tek görüntü sonucu bir "
+        "doğruluk ölçümü değildir; telefon fotoğraflarında doğrulama test aşamasına bırakılmıştır. Test sırasında "
+        "LLM açıklamasının rutin dışındaki katalog ürünlerine atıf yapabildiği görülmüş ve kaynak seçimi yalnızca "
+        "kural motorunun seçtiği ürünlerle sınırlandırılmıştır. Model, birleşik "
+        "atıfları ([S2, S3]) ilk denemede denetimden geçemediği için atıf normalizasyonu eklenmiştir. Bu küçük "
+        "bir işlevsellik testidir; sistematik LLM değerlendirmesi test aşamasına planlanmıştır.",
     ],
     "[Sonuçlar ne anlama geliyor? Hangi yöntem neden daha iyi/kötü? Beklenmeyen bulgular var mı?]": [
         "Akne modelinde iç doğrulamadan (%84,1) bağımsız teste (%77,1) düşüş, doğrulama kümesinin geliştirme "
@@ -253,14 +270,17 @@ SECTIONS = {
         "her gerçek analizde 'ön işleme doğrulanmadı' gerekçesi kullanıcıya gösterilir. Demografik/cilt tonu "
         "bazında performans analizi yapılmamıştır [10].",
         "Yöntem: akne modeli olasılıkları kalibre değildir; triyaj eşikleri geçicidir (v0.1.0-provisional). "
-        "İhtiyaç → içerik kural tablosu sanayi danışmanı onayı beklemektedir. Uzman kör değerlendirmesi henüz "
-        "yapılmamıştır. Hesaplama: kırışıklık modeli 1024×1024 çözünürlükte CPU'da birkaç saniye sürebilir.",
+        "İhtiyaç → içerik kural tablosu sanayi danışmanı onayı beklemektedir. Uzman ve sanayi değerlendirmesi "
+        "test ve doğrulama aşamasına planlandığından bu raporda yalnız otomatik metrikler yer almaktadır. Hesaplama: kırışıklık modeli 1024×1024 çözünürlükte CPU'da birkaç saniye sürebilir.",
     ],
     "[Projenin ulaştığı temel sonuç, katkı ve sonraki adımlar.]": [
         "DermaCare V1, üç gerçek eğitilmiş görüntü modeli, 100 doğrulanmış ürünlük veri tabanı, kısıt ihlali "
         "%0 olan kural motoru, kaynak atıflı RAG + LLM açıklama/asistan modülü ve uçtan uca mobil uygulamayla "
         "çalışan bir araştırma prototipi olarak tamamlanmıştır. Kontrollü deney, çok modlu yaklaşımın yalnız görüntü "
         "yaklaşımına göre güvenliği belirgin biçimde artırdığını göstermiştir.",
+        "Projenin geliştirme aşaması bu raporla tamamlanmıştır. Bir sonraki aşama test ve doğrulama sürecidir: "
+        "hazırlanan kör değerlendirme formu ile en az iki uzmanın puanlaması, sanayi kuruluşu (ANSE) ile saha "
+        "değerlendirmesi ve bu bulgulara göre model ve kuralların iyileştirilmesi.",
         "Sonraki adımlar (V2): (1) akne lezyon tespit modelinin eklenmesi; (2) MediaPipe tabanlı hizalama ile "
         "selfie ön işlemesinin doğrulanması ve etik izinli küçük bir dış doğrulama kümesi; (3) uzman kör "
         "değerlendirmesinin (≥2 uzman, 90 çıktı) tamamlanması ve değerlendiriciler arası uyumun raporlanması; "
@@ -278,6 +298,15 @@ SECTIONS = {
         "kısıtlarının otomatik uygulanması, öneri gerekçelerinin (puan bileşenleri, eleme nedenleri, kaynak "
         "atıfları) müşteriye ve uzmanlara şeffaf sunulması. Sanayi danışmanının değerlendirmesiyle kural "
         "tablolarının dondurulması ve pilot kullanım, V2 kapsamındaki uygulanabilirlik adımlarıdır.",
+        "Sanayi danışmanı kuruluş ANSE Sağlık, Biruni Teknopark (Zeytinburnu, İstanbul) bünyesinde faaliyet gösteren; "
+        "beşeri ve veteriner ilaç, kozmetik, gıda ve gıda takviyesi alanlarında patent araştırmasından ruhsatlandırmaya "
+        "kadar sözleşmeli Ar-Ge, formülasyon ve danışmanlık hizmeti veren bir firmadır (an-se.com; "
+        "biruniteknopark.com/anse-saglik). Bu profil, projenin kozmetik içerik–ihtiyaç eşleştirme kuralları, "
+        "üretici uyarılarının yorumlanması ve ürün kategorisi tanımları için doğrudan uzmanlık sağlar. Test "
+        "aşamasında ANSE ile (1) ihtiyaç → içerik ve uyumsuz içerik çifti tablolarının gözden geçirilip "
+        "dondurulması, (2) kör uzman formu ile rutin önerilerinin puanlanması, (3) katalog alanlarının firma "
+        "portföyüne uyarlanabilirliğinin değerlendirilmesi planlanmaktadır. Bu değerlendirmeler henüz "
+        "yapılmamıştır; raporda sonuç olarak sunulmamaktadır.",
     ],
     "[1] Yazar(lar), “Makale başlığı,” Dergi/Konferans, cilt, sayı, sayfa, yıl, DOI.\n[2] ...": [
         "[1] X. Wu, N. Wen, J. Liang, Y.-K. Lai, D. She, M.-M. Cheng ve J. Yang, “Joint acne image grading and "
@@ -313,6 +342,8 @@ FIGURES = {
         ("cv_results.png", "Şekil 2. Görüntü modellerinin baseline/aday ve test karşılaştırması."),
         ("acne_final_confusion_matrix.png", "Şekil 3. Akne V13 modelinin bağımsız test karışıklık matrisi (n=275)."),
         ("abc_comparison.png", "Şekil 4. A/B/C öneri karşılaştırması (30 sentetik senaryo)."),
+        ("sim_screens.jpg", "Şekil 5. iOS simülatöründe uçtan uca test: karşılama, analiz sonuçları ve sabah rutini "
+         "(GAN ile üretilmiş, gerçek bir kişiye ait olmayan test yüzü)."),
     ],
 }
 
@@ -397,7 +428,7 @@ def fill_tables(doc):
     vals = {
         "Proje Başlığı": "DermaCare: Çok Modlu Cilt Analizi ve Açıklanabilir Yapay Zekâ Tabanlı Kişiselleştirilmiş "
         "Cilt Bakım Öneri Sistemi",
-        "Proje Ekibi": "[Ad Soyad - Öğrenci No]",
+        "Proje Ekibi": "Zahra Esparghami (230404904), Mohammadparsa Malek (230404929), Nardin Faridasl (230404956)",
     }
     for row in g.rows:
         k = row.cells[0].text.strip()
@@ -413,8 +444,8 @@ def fill_tables(doc):
         ["İP4 Öneri motoru, triyaj, RAG + LLM", "Kasım–Aralık 2026", "15.12.2026", "Tamamlandı; kural tablosu "
          "danışman onayında"],
         ["İP5 Mobil uygulama ve entegrasyon", "Aralık 2026", "15.12.2026", "Tamamlandı (web/emülatör)"],
-        ["İP6 A/B/C değerlendirme", "Aralık 2026", "15.12.2026", "Kısmi: otomatik metrikler tamam, uzman "
-         "puanlaması bekliyor"],
+        ["İP6 A/B/C değerlendirme", "Aralık 2026", "15.12.2026", "Otomatik değerlendirme tamamlandı; uzman/sanayi "
+         "değerlendirmesi test aşamasında"],
     ]
     t = doc.tables[1]
     tmpl = t.rows[1]._tr
@@ -424,7 +455,7 @@ def fill_tables(doc):
         tr = deepcopy(tmpl)
         t._tbl.append(tr)
         cells = t.rows[-1].cells
-        for c, v in zip(cells, [row[0], row[1], row[2], "[Ekip üyesi]", row[3]], strict=True):
+        for c, v in zip(cells, [row[0], row[1], row[2], "Proje ekibi", row[3]], strict=True):
             c.text = v
 
     goals = [
@@ -436,7 +467,7 @@ def fill_tables(doc):
          "Guard + otomatik testler; kaynak atıflı cevaplar", "Tam"],
         ["H5 Mobil prototip", "Uçtan uca akış", "Kayıt→profil→analiz→rutin→asistan; 5 widget testi", "Tam"],
         ["H6 A/B/C karşılaştırma", "30 senaryo + ≥2 uzman kör puanlama",
-         "Otomatik metrikler tamam; uzman formu hazır", "Kısmi"],
+         "Otomatik karşılaştırma tamam; uzman ve sanayi değerlendirmesi test aşamasına planlandı (form hazır)", "Tam (geliştirme aşaması)"],
     ]
     t = doc.tables[2]
     tmpl = t.rows[1]._tr

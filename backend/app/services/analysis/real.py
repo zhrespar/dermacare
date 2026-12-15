@@ -56,6 +56,12 @@ def _load(models_dir: Path) -> _Models:
     global _models
     with _lock:
         if _models is None:
+            import os
+
+            import torch
+
+            # Request handlers run in worker threads where torch may default to one core.
+            torch.set_num_threads(max(1, (os.cpu_count() or 2) - 1))
             from ml.inference.acne_inference import AcnePredictor
             from ml.inference.undereye_model import load_model
             from ml.inference.wrinkle_inference import WrinklePredictor

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
 import '../../app/state.dart';
+import '../../app/theme.dart';
 import '../../core/labels.dart' as l;
 import '../../core/models.dart';
 import '../../widgets/common.dart';
@@ -78,7 +80,12 @@ class _RoutineScreenState extends State<RoutineScreen> {
       children: [
         if (app.analysis?.isMock ?? false) const MockBanner(),
         Wrap(spacing: 6, runSpacing: 6, children: [
-          for (final n in r.needs) Chip(label: Text(l.label(l.needs, n))),
+          for (final n in r.needs)
+            Chip(
+              avatar: Icon(_needIcon[n] ?? Symbols.auto_awesome_rounded, size: 18, color: Palette.pinkDeep),
+              label: Text(l.label(l.needs, n)),
+              backgroundColor: Palette.pinkSoft,
+            ),
         ]),
         if (empty)
           InfoCard(
@@ -120,21 +127,111 @@ class _RoutineScreenState extends State<RoutineScreen> {
 
   Widget _routine(BuildContext context, String title, List<RoutineStep> steps, Map<String, RankedProduct> byId) {
     if (steps.isEmpty) return const SizedBox.shrink();
+    final morning = title == 'Sabah';
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      SectionTitle(title),
-      for (final s in steps)
-        Card(
-          child: ListTile(
-            leading: CircleAvatar(child: Text('${s.step}')),
-            title: Text('${byId[s.productId]?.brand ?? ''} ${byId[s.productId]?.name ?? s.productId}'),
-            subtitle: Text([
-              l.label(l.categories, s.category),
-              if (s.usageInstructions != null) s.usageInstructions!,
-            ].join(' · ')),
-            trailing: Text('${byId[s.productId]?.totalScore.round() ?? '-'}/100'),
+      Padding(
+        padding: const EdgeInsets.only(top: 22, bottom: 10),
+        child: Row(children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            decoration: BoxDecoration(
+              color: morning ? Palette.butter : Palette.babyBlue,
+              borderRadius: BorderRadius.circular(30),
+            ),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Icon(morning ? Symbols.clear_day_rounded : Symbols.bedtime_rounded,
+                  size: 20, color: morning ? Palette.butterDeep : Palette.blueDeep, fill: 1),
+              const SizedBox(width: 8),
+              Text('$title rutini', style: Theme.of(context).textTheme.titleSmall),
+            ]),
           ),
-        ),
+          const SizedBox(width: 10),
+          Text('${steps.length} adım', style: Theme.of(context).textTheme.bodySmall),
+        ]),
+      ),
+      for (final s in steps) _StepCard(step: s, product: byId[s.productId]),
     ]);
+  }
+}
+
+const _needIcon = {
+  'acne_care': Symbols.dermatology_rounded,
+  'wrinkle_care': Symbols.airwave_rounded,
+  'under_eye_care': Symbols.eye_tracking_rounded,
+  'hydration': Symbols.humidity_high_rounded,
+  'sun_protection': Symbols.clear_day_rounded,
+};
+
+const _catStyle = {
+  'cleanser': (Symbols.soap_rounded, Palette.babyBlue),
+  'treatment': (Symbols.lab_research_rounded, Palette.pink),
+  'serum': (Symbols.water_drop_rounded, Palette.pink),
+  'eye': (Symbols.eye_tracking_rounded, Palette.butter),
+  'moisturizer': (Symbols.humidity_high_rounded, Palette.matcha),
+  'sunscreen': (Symbols.clear_day_rounded, Palette.butter),
+};
+
+class _StepCard extends StatelessWidget {
+  const _StepCard({required this.step, required this.product});
+  final RoutineStep step;
+  final RankedProduct? product;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final (icon, color) = _catStyle[step.category] ?? (Symbols.health_and_beauty_rounded, Palette.pink);
+    return Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Stack(clipBehavior: Clip.none, children: [
+            Container(
+              width: 50,
+              height: 50,
+              decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(16)),
+              child: Icon(icon, color: Palette.ink, size: 26),
+            ),
+            Positioned(
+              right: -6,
+              top: -6,
+              child: CircleAvatar(
+                radius: 11,
+                backgroundColor: Palette.pinkDeep,
+                child: Text('${step.step}', style: const TextStyle(fontSize: 11, color: Colors.white)),
+              ),
+            ),
+          ]),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                Expanded(
+                  child: Text(
+                    (product?.brand ?? '').toUpperCase(),
+                    style: t.labelSmall?.copyWith(color: Palette.inkSoft, letterSpacing: 0.8),
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(color: Palette.pinkSoft, borderRadius: BorderRadius.circular(20)),
+                  child: Text('${product?.totalScore.round() ?? '-'} puan',
+                      style: t.labelSmall?.copyWith(color: Palette.pinkDeep, fontWeight: FontWeight.w600)),
+                ),
+              ]),
+              const SizedBox(height: 2),
+              Text(product?.name ?? step.productId, style: t.titleSmall),
+              const SizedBox(height: 4),
+              Text(l.label(l.categories, step.category), style: t.labelMedium?.copyWith(color: Palette.pinkDeep)),
+              if (step.usageInstructions != null) ...[
+                const SizedBox(height: 4),
+                Text(step.usageInstructions!, style: t.bodySmall, maxLines: 3, overflow: TextOverflow.ellipsis),
+              ],
+            ]),
+          ),
+        ]),
+      ),
+    );
   }
 }
 
