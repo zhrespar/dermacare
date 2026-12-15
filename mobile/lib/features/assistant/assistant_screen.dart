@@ -57,7 +57,6 @@ class _AssistantScreenState extends State<AssistantScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final c = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(title: const Text('Cilt bakım asistanı')),
       body: SafeArea(

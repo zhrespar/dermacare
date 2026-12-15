@@ -20,7 +20,6 @@ DECISION_THRESHOLD = 0.38
 
 @torch.inference_mode()
 def predict_batch(model, tensors, use_amp=True):
-
     if tensors.ndim != 4:
         raise ValueError("Expected [N, 3, 224, 224] input.")
 

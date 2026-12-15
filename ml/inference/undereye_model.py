@@ -17,7 +17,6 @@ PARAMETERS = 27820897
 
 
 def file_sha256(path):
-
     h = hashlib.sha256()
 
     with open(path, "rb") as f:
@@ -28,7 +27,6 @@ def file_sha256(path):
 
 
 def build_model():
-
     model = convnext_tiny(weights=None)
 
     n = model.classifier[-1].in_features
@@ -42,7 +40,6 @@ def build_model():
 
 
 def load_model(checkpoint, device="cpu"):
-
     checkpoint = Path(checkpoint)
 
     if file_sha256(checkpoint) != CHECKPOINT_SHA256:
