@@ -235,7 +235,7 @@ SECTIONS = {
         "analiz, rutin oluşturma ve kaynaklı açıklama adımlarıyla çalıştırılmıştır. Test görüntüsü olarak GAN ile "
         "üretilmiş, gerçek bir kişiye ait olmayan bir yüz kullanılmış; görüntü depoya eklenmemiştir. Bu görüntüde "
         "akne 'hafif' (model güveni %98), kırışıklık alanı %3 ve göz altı torbası olasılığı %68 bulunmuş; kural "
-        "motoru doğrulanmış katalogdan sabah 6 ve akşam 5 adımlı rutin üretmiştir. Bu tek görüntü sonucu bir "
+        "motoru doğrulanmış katalogdan sabah 6 adımlı ve akşam rutini üretmiştir. Bu tek görüntü sonucu bir "
         "doğruluk ölçümü değildir; telefon fotoğraflarında doğrulama test aşamasına bırakılmıştır. Test sırasında "
         "LLM açıklamasının rutin dışındaki katalog ürünlerine atıf yapabildiği görülmüş ve kaynak seçimi yalnızca "
         "kural motorunun seçtiği ürünlerle sınırlandırılmıştır. Model, birleşik "

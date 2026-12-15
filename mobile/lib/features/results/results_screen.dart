@@ -2,6 +2,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
@@ -71,8 +72,8 @@ class ResultsScreen extends StatelessWidget {
       if (a.acne != null)
         _FindingCard(
           title: 'Akne',
-          icon: Icons.bubble_chart_outlined,
-          color: Palette.blush,
+          icon: Symbols.dermatology_rounded,
+          color: Palette.pink,
           headline: l.label(l.severities, a.acne!.severity),
           children: [
             _Row('Model güveni', pct(a.acne!.severityProbabilities.reduce((x, y) => x > y ? x : y))),
@@ -85,8 +86,8 @@ class ResultsScreen extends StatelessWidget {
       if (a.wrinkleAreaRatio != null)
         _FindingCard(
           title: 'Kırışıklık ve ince çizgiler',
-          icon: Icons.gesture,
-          color: Palette.lavender,
+          icon: Symbols.airwave_rounded,
+          color: Palette.babyBlue,
           headline: '${pct(a.wrinkleAreaRatio!)} alan',
           progress: (a.wrinkleAreaRatio! * 5).clamp(0.0, 1.0),
           children: [
@@ -96,8 +97,8 @@ class ResultsScreen extends StatelessWidget {
       if (a.underEyePresent != null)
         _FindingCard(
           title: 'Göz altı torbası',
-          icon: Icons.visibility_outlined,
-          color: Palette.peach,
+          icon: Symbols.eye_tracking_rounded,
+          color: Palette.butter,
           headline: a.underEyePresent! ? 'Belirgin' : 'Belirgin değil',
           progress: a.underEyeProbability,
           children: [
@@ -151,11 +152,11 @@ class _FindingCard extends StatelessWidget {
               width: 44,
               height: 44,
               decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(14)),
-              child: Icon(icon, color: Palette.ink),
+              child: Icon(icon, color: Palette.ink, size: 26),
             ),
             const SizedBox(width: 12),
             Expanded(child: Text(title, style: t.titleSmall)),
-            Text(headline, style: t.titleMedium?.copyWith(color: Palette.sageDeep)),
+            Text(headline, style: t.titleMedium?.copyWith(color: Palette.pinkDeep)),
           ]),
           if (progress != null) ...[
             const SizedBox(height: 12),
@@ -165,7 +166,7 @@ class _FindingCard extends StatelessWidget {
                 value: progress,
                 minHeight: 8,
                 backgroundColor: color.withValues(alpha: 0.45),
-                color: Palette.sageDeep,
+                color: Palette.pinkDeep,
               ),
             ),
           ],

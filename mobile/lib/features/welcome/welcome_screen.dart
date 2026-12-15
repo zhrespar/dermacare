@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
@@ -29,22 +30,22 @@ class WelcomeScreen extends StatelessWidget {
                 const SizedBox(height: 28),
                 const _Step(
                   n: '1',
-                  color: Palette.mint,
-                  icon: Icons.face_retouching_natural,
+                  color: Palette.pink,
+                  icon: Symbols.face_4_rounded,
                   title: 'Cilt profilin',
                   body: 'Cilt tipin, hassasiyetin, alerjilerin ve hedeflerin.',
                 ),
                 const _Step(
                   n: '2',
-                  color: Palette.lavender,
-                  icon: Icons.photo_camera_outlined,
+                  color: Palette.babyBlue,
+                  icon: Symbols.photo_camera_front_rounded,
                   title: 'Tek bir yüz fotoğrafı',
                   body: 'Akne, ince çizgi ve göz altı yapay zekâ ile incelenir.',
                 ),
                 const _Step(
                   n: '3',
-                  color: Palette.peach,
-                  icon: Icons.wb_twilight,
+                  color: Palette.matcha,
+                  icon: Symbols.routine_rounded,
                   title: 'Sabah & akşam rutinin',
                   body: 'Doğrulanmış ürünlerden, her seçimin gerekçesiyle.',
                 ),
@@ -56,7 +57,7 @@ class WelcomeScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    const Icon(Icons.shield_outlined, size: 18, color: Palette.sageDeep),
+                    const Icon(Symbols.shield_with_heart_rounded, size: 20, color: Palette.pinkDeep),
                     const SizedBox(width: 10),
                     Expanded(child: Text(disclaimer, style: text.bodySmall)),
                   ]),
@@ -89,12 +90,12 @@ class _Logo extends StatelessWidget {
           height: 76,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            gradient: const LinearGradient(colors: [Palette.blush, Palette.lavender, Palette.mint]),
+            gradient: const LinearGradient(colors: [Palette.pink, Palette.butter]),
             boxShadow: [
-              BoxShadow(color: Palette.lavender.withValues(alpha: 0.8), blurRadius: 24, offset: const Offset(0, 8))
+              BoxShadow(color: Palette.pink.withValues(alpha: 0.9), blurRadius: 24, offset: const Offset(0, 8))
             ],
           ),
-          child: const Icon(Icons.spa_outlined, color: Palette.sageDeep, size: 38),
+          child: const Icon(Symbols.spa_rounded, color: Palette.pinkDeep, size: 40, fill: 1),
         ),
       );
 }
@@ -119,7 +120,7 @@ class _Step extends StatelessWidget {
             width: 48,
             height: 48,
             decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(14)),
-            child: Icon(icon, color: Palette.ink),
+            child: Icon(icon, color: Palette.ink, size: 26),
           ),
           const SizedBox(width: 14),
           Expanded(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -62,7 +63,7 @@ class _CaptureScreenState extends State<CaptureScreen> {
                   gradient: const LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [Palette.blush, Palette.lavender, Palette.mint],
+                    colors: [Palette.pink, Palette.butter, Palette.babyBlue],
                   ),
                   borderRadius: BorderRadius.circular(28),
                 ),
@@ -73,7 +74,7 @@ class _CaptureScreenState extends State<CaptureScreen> {
                       ? Container(
                           color: Colors.white.withValues(alpha: 0.85),
                           child: const Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                            Icon(Icons.face_retouching_natural, size: 72, color: Palette.sageDeep),
+                            Icon(Symbols.face_retouching_natural_rounded, size: 76, color: Palette.pinkDeep),
                             SizedBox(height: 10),
                             Text('Yüzün bu çerçevede olsun', style: TextStyle(color: Palette.inkSoft)),
                           ]),
@@ -90,7 +91,7 @@ class _CaptureScreenState extends State<CaptureScreen> {
             child: OutlinedButton.icon(
               key: const Key('camera'),
               onPressed: () => _pick(ImageSource.camera),
-              icon: const Icon(Icons.photo_camera_outlined),
+              icon: const Icon(Symbols.photo_camera_front_rounded),
               label: const Text('Kamera'),
             ),
           ),
@@ -99,7 +100,7 @@ class _CaptureScreenState extends State<CaptureScreen> {
             child: OutlinedButton.icon(
               key: const Key('gallery'),
               onPressed: () => _pick(ImageSource.gallery),
-              icon: const Icon(Icons.photo_library_outlined),
+              icon: const Icon(Symbols.photo_library_rounded),
               label: const Text('Galeri'),
             ),
           ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
@@ -81,9 +82,9 @@ class _RoutineScreenState extends State<RoutineScreen> {
         Wrap(spacing: 6, runSpacing: 6, children: [
           for (final n in r.needs)
             Chip(
-              avatar: const Icon(Icons.auto_awesome, size: 16, color: Palette.sageDeep),
+              avatar: Icon(_needIcon[n] ?? Symbols.auto_awesome_rounded, size: 18, color: Palette.pinkDeep),
               label: Text(l.label(l.needs, n)),
-              backgroundColor: Palette.mint,
+              backgroundColor: Palette.pinkSoft,
             ),
         ]),
         if (empty)
@@ -134,11 +135,12 @@ class _RoutineScreenState extends State<RoutineScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             decoration: BoxDecoration(
-              color: morning ? Palette.peach : Palette.lavender,
+              color: morning ? Palette.butter : Palette.babyBlue,
               borderRadius: BorderRadius.circular(30),
             ),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(morning ? Icons.wb_sunny_outlined : Icons.nightlight_outlined, size: 18, color: Palette.ink),
+              Icon(morning ? Symbols.clear_day_rounded : Symbols.bedtime_rounded,
+                  size: 20, color: morning ? Palette.butterDeep : Palette.blueDeep, fill: 1),
               const SizedBox(width: 8),
               Text('$title rutini', style: Theme.of(context).textTheme.titleSmall),
             ]),
@@ -152,13 +154,21 @@ class _RoutineScreenState extends State<RoutineScreen> {
   }
 }
 
+const _needIcon = {
+  'acne_care': Symbols.dermatology_rounded,
+  'wrinkle_care': Symbols.airwave_rounded,
+  'under_eye_care': Symbols.eye_tracking_rounded,
+  'hydration': Symbols.humidity_high_rounded,
+  'sun_protection': Symbols.clear_day_rounded,
+};
+
 const _catStyle = {
-  'cleanser': (Icons.water_drop_outlined, Palette.mint),
-  'treatment': (Icons.science_outlined, Palette.blush),
-  'serum': (Icons.opacity, Palette.lavender),
-  'eye': (Icons.visibility_outlined, Palette.peach),
-  'moisturizer': (Icons.spa_outlined, Palette.mint),
-  'sunscreen': (Icons.wb_sunny_outlined, Palette.peach),
+  'cleanser': (Symbols.soap_rounded, Palette.babyBlue),
+  'treatment': (Symbols.lab_research_rounded, Palette.pink),
+  'serum': (Symbols.water_drop_rounded, Palette.pink),
+  'eye': (Symbols.eye_tracking_rounded, Palette.butter),
+  'moisturizer': (Symbols.humidity_high_rounded, Palette.matcha),
+  'sunscreen': (Symbols.clear_day_rounded, Palette.butter),
 };
 
 class _StepCard extends StatelessWidget {
@@ -169,7 +179,7 @@ class _StepCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
-    final (icon, color) = _catStyle[step.category] ?? (Icons.circle_outlined, Palette.mint);
+    final (icon, color) = _catStyle[step.category] ?? (Symbols.health_and_beauty_rounded, Palette.pink);
     return Card(
       margin: const EdgeInsets.only(bottom: 10),
       child: Padding(
@@ -180,14 +190,14 @@ class _StepCard extends StatelessWidget {
               width: 50,
               height: 50,
               decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(16)),
-              child: Icon(icon, color: Palette.ink),
+              child: Icon(icon, color: Palette.ink, size: 26),
             ),
             Positioned(
               right: -6,
               top: -6,
               child: CircleAvatar(
                 radius: 11,
-                backgroundColor: Palette.sageDeep,
+                backgroundColor: Palette.pinkDeep,
                 child: Text('${step.step}', style: const TextStyle(fontSize: 11, color: Colors.white)),
               ),
             ),
@@ -204,15 +214,15 @@ class _StepCard extends StatelessWidget {
                 ),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(color: Palette.mint, borderRadius: BorderRadius.circular(20)),
+                  decoration: BoxDecoration(color: Palette.pinkSoft, borderRadius: BorderRadius.circular(20)),
                   child: Text('${product?.totalScore.round() ?? '-'} puan',
-                      style: t.labelSmall?.copyWith(color: Palette.sageDeep, fontWeight: FontWeight.w600)),
+                      style: t.labelSmall?.copyWith(color: Palette.pinkDeep, fontWeight: FontWeight.w600)),
                 ),
               ]),
               const SizedBox(height: 2),
               Text(product?.name ?? step.productId, style: t.titleSmall),
               const SizedBox(height: 4),
-              Text(l.label(l.categories, step.category), style: t.labelMedium?.copyWith(color: Palette.sageDeep)),
+              Text(l.label(l.categories, step.category), style: t.labelMedium?.copyWith(color: Palette.pinkDeep)),
               if (step.usageInstructions != null) ...[
                 const SizedBox(height: 4),
                 Text(step.usageInstructions!, style: t.bodySmall, maxLines: 3, overflow: TextOverflow.ellipsis),

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 
 import '../../app/state.dart';
 import '../../core/models.dart';
+import '../../app/theme.dart';
 import '../../widgets/common.dart';
 
 /// Cosmetic Q&A. Answers come only from verified catalog sources (RAG) and carry citations.
@@ -72,7 +74,12 @@ class _AssistantScreenState extends State<AssistantScreen> {
                 for (final e in _examples)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
-                    child: ActionChip(label: Text(e), onPressed: () => _send(e)),
+                    child: ActionChip(
+                      avatar: const Icon(Symbols.forum_rounded, size: 18, color: Palette.pinkDeep),
+                      backgroundColor: Palette.surface,
+                      label: Text(e),
+                      onPressed: () => _send(e),
+                    ),
                   ),
               ],
               for (final t in _turns) ...[
@@ -81,7 +88,15 @@ class _AssistantScreenState extends State<AssistantScreen> {
                   child: Container(
                     margin: const EdgeInsets.only(top: 12, left: 40),
                     padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(color: c.secondaryContainer, borderRadius: BorderRadius.circular(16)),
+                    decoration: const BoxDecoration(
+                      color: Palette.pink,
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(20),
+                        topRight: Radius.circular(20),
+                        bottomLeft: Radius.circular(20),
+                        bottomRight: Radius.circular(6),
+                      ),
+                    ),
                     child: Text(t.question),
                   ),
                 ),
@@ -104,7 +119,10 @@ class _AssistantScreenState extends State<AssistantScreen> {
               ),
               const SizedBox(width: 8),
               IconButton.filled(
-                  key: const Key('assistant-send'), onPressed: _busy ? null : _send, icon: const Icon(Icons.send)),
+                  style: IconButton.styleFrom(backgroundColor: Palette.pinkDeep, fixedSize: const Size(52, 52)),
+                  key: const Key('assistant-send'),
+                  onPressed: _busy ? null : _send,
+                  icon: const Icon(Symbols.send_rounded)),
             ]),
           ),
         ]),
@@ -132,9 +150,26 @@ class _AnswerBubble extends StatelessWidget {
       margin: const EdgeInsets.only(top: 8, right: 24),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-          color: c.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: c.outline)),
+        color: a.mode == 'safety_refusal' ? Palette.butter : Palette.surface,
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+          bottomRight: Radius.circular(20),
+          bottomLeft: Radius.circular(6),
+        ),
+        border: Border.all(color: c.outline),
+      ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(badge, key: const Key('assistant-mode'), style: Theme.of(context).textTheme.labelSmall),
+        Row(children: [
+          Icon(
+            a.mode == 'safety_refusal' ? Symbols.front_hand_rounded : Symbols.verified_rounded,
+            size: 16,
+            color: a.mode == 'safety_refusal' ? Palette.butterDeep : Palette.matchaDeep,
+            fill: 1,
+          ),
+          const SizedBox(width: 6),
+          Expanded(child: Text(badge, key: const Key('assistant-mode'), style: Theme.of(context).textTheme.labelSmall)),
+        ]),
         const SizedBox(height: 6),
         Text(a.answer, key: const Key('assistant-answer')),
         if (a.citations.isNotEmpty) ...[
