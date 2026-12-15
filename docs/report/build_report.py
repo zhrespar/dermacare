@@ -311,6 +311,18 @@ SECTIONS = {
         "Projenin geliştirme aşaması bu raporla tamamlanmıştır. Bir sonraki aşama test ve doğrulama sürecidir: "
         "hazırlanan kör değerlendirme formu ile en az iki uzmanın puanlaması, sanayi kuruluşu (ANSE) ile saha "
         "değerlendirmesi ve bu bulgulara göre model ve kuralların iyileştirilmesi.",
+        "TÜBİTAK 2209-B desteği ile V2 planı (RAG/LLM): Destek alınması hâlinde test aşamasıyla birlikte RAG "
+        "ve LLM katmanı üç adımda güncellenecektir. (a) Bilgi tabanının zenginleştirilmesi: ürün kayıtlarına ek "
+        "olarak INCI içerik açıklamaları, üretici güvenlik/kullanım belgeleri ve lisansı uygun dermatoloji "
+        "kılavuzları kaynak olarak eklenecek; her kaynak sürüm, erişim tarihi ve doğrulama durumuyla tutulacak, "
+        "doğrulanmamış kaynak indekslenmeyecektir. (b) Arama kalitesi: sözcüksel + anlamsal hibrit arama, yeniden "
+        "sıralayıcı ve uzman/ANSE ile doğrulanmış Türkçe soru seti üzerinde recall@k ve atıf doğruluğu ölçümü. "
+        "(c) Ücretli LLM karşılaştırması: OpenAI ve Anthropic modelleri, mevcut sağlayıcıdan bağımsız arayüz ve "
+        "eval/llm_eval.py ile aynı senaryolarda; gösterilme oranı, atıf oranı, güvenlik, gecikme ve istek başı "
+        "maliyet ölçütleriyle karşılaştırılacak, uzman kör değerlendirmesine LLM açıklamalarının anlaşılırlığı ve "
+        "doğruluğu da eklenecektir. Ücretli API kullanımı yalnız bütçe onayından sonra, kişisel veri "
+        "gönderilmeden (yalnız ürün kaynakları ve anonim bulgular) yapılacaktır. Bu adımlar henüz "
+        "gerçekleştirilmemiştir.",
         "Sonraki adımlar (V2): (1) akne lezyon tespit modelinin eklenmesi; (2) MediaPipe tabanlı hizalama ile "
         "selfie ön işlemesinin doğrulanması ve etik izinli küçük bir dış doğrulama kümesi; (3) uzman kör "
         "değerlendirmesinin (≥2 uzman, 90 çıktı) tamamlanması ve değerlendiriciler arası uyumun raporlanması; "
