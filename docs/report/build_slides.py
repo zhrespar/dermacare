@@ -34,9 +34,10 @@ T = {
      "Text 17": "Geliştirme iş paketleri tamamlandı\nLezyon tespiti V2'ye ertelendi\nKırışıklık: V1 hattı korundu (B planı)\n61 backend + 5 mobil test, CI"},
  6: {"Text 5": "Baseline ile karşılaştırma ve güven aralıklarıyla; hiçbir modelde %95 hedefine ulaşılmadı.",
      "Text 11": f"Akne test: doğruluk %77,1 (GA %72,0–81,8), QWK 0,860, tüm hatalar ±1 derece\nGöz altı: makro F1 %78,3 vs baseline %44,4; AUC %90,8\nKırışıklık: Dice %64,3 (doğrulama %72,1)\nA/B/C: yalnız görüntü {p(B['constraint_violation_rate'])} ihlal → çok modlu {p(C['constraint_violation_rate'])}; ihtiyaç karşılama {p(A['mean_need_coverage'])} → {p(C['mean_need_coverage'])}"},
- 7: {"Text 9": "Profil + bulgu → kısıtlara uyan sabah/akşam rutini, her ürün için puan gerekçesi\nAsistan: 'yağlı cilt için temizleyici' → 5 katalog ürünü, üretici atıflı",
+ 7: {"Text 5": "Demo: Flutter uygulaması gerçek API, 100 ürünlük katalog ve Gemini ile çalıştırıldı (15.12.2026).",
+     "Text 9": "Profil + bulgu → kısıtlara uyan sabah/akşam rutini, her ürün için puan gerekçesi\nAsistan: 'yağlı cilt için temizleyici' → 5 katalog ürünü, üretici atıflı",
      "Text 13": "Akne 'Severe' sınıfı: recall %58,1 (az örnek)\nKırışıklık: ince çizgiler, val→test −7,8 puan\nSelfie ön işleme araştırma hizalamasıyla birebir değil → uyarı gösterilir",
-     "Text 17": "Flutter: kayıt → profil → fotoğraf → analiz → rutin → asistan\ngithub.com/zhrespar/dermacare\nTıbbi soru → güvenlik reddi; düşük kalite → yeniden çekim"},
+     "Text 17": "Asistan (Gemini, kaynaklı) · tıbbi soru reddi"},
  8: {"Text 9": "Çalışan V1 prototip (mobil + API)\n3 dondurulmuş model (SHA-256)\n100 ürünlük doğrulanmış katalog\nAçık kaynak kod, testler, deney betikleri",
      "Text 13": "Çok modluluğun güvenliğe katkısı ölçüldü\nŞeffaf, atıflı açıklama\nTıbbi tanı yerine yönlendirme (triyaj)\nYeni soru: selfie alan kayması",
      "Text 17": "Marka bağımsız ürün–ihtiyaç–içerik eşleştirmesi\nAlerji/hassasiyet kısıtlarının otomatik uygulanması\nGerekçeli, denetlenebilir öneri kaydı\nPilot: danışman onaylı kural tablosu (V2)"},
@@ -79,6 +80,11 @@ def main(src, dst):
         for sh in list(slide.shapes):
             if sh.name in T.get(i, {}):
                 put(sh, T[i][sh.name])
+            if i == 7 and sh.name == "Text 17":
+                sh.height = Inches(0.45)
+                for k, img in enumerate(["demo_assistant.jpg", "demo_refusal.jpg"]):
+                    slide.shapes.add_picture(str(FIG / img), sh.left + Inches(0.05 + k * 1.62), Inches(3.15),
+                                             height=Inches(2.95))
             if i == 6 and sh.name == "Text 7":
                 l, t, w, h = sh.left, sh.top, sh.width, sh.height
                 sh._element.getparent().remove(sh._element)
