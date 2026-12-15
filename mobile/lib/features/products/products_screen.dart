@@ -20,8 +20,14 @@ class ProductsScreen extends StatelessWidget {
       ..sort((a, b) => b.totalScore.compareTo(a.totalScore));
     return PageScaffold(
       title: 'Ürün ayrıntıları',
-      action: () => context.push(Routes.history),
-      actionLabel: 'Geçmişim',
+      action: () {
+        final app = AppScope.of(context);
+        app.onboarding = false;
+        app.tab = 0;
+        app.update();
+        context.go(Routes.home);
+      },
+      actionLabel: 'Ana sayfaya dön',
       children: [
         if (r == null) const Text('Henüz öneri yok.'),
         if (r != null) ...[

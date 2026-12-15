@@ -5,7 +5,8 @@ testpaths = ["backend/tests", "tests"]
 [tool.ruff]
 line-length = 110
 target-version = "py310"
-extend-exclude = ["mobile", "database/migrations/versions", "docs/report"]
+# ml/inference/acne_wbf: standalone research API maintained by its module owner (own deps/style).
+extend-exclude = ["mobile", "database/migrations/versions", "docs/report", "ml/inference/acne_wbf"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]

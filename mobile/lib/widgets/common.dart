@@ -139,3 +139,57 @@ String errorText(Object e) {
 
 void showError(BuildContext context, Object e) =>
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(errorText(e))));
+
+/// Renders LLM text that may contain light Markdown: "**bold**" spans and "* " / "- " bullets.
+/// Display only — the text itself (and its [S#] citations) is unchanged.
+class LlmText extends StatelessWidget {
+  const LlmText(this.text, {super.key});
+  final String text;
+
+  static final _bold = RegExp(r'\*\*(.+?)\*\*');
+
+  List<InlineSpan> _inline(String line, TextStyle base) {
+    final spans = <InlineSpan>[];
+    var i = 0;
+    for (final m in _bold.allMatches(line)) {
+      if (m.start > i) spans.add(TextSpan(text: line.substring(i, m.start).replaceAll('*', '')));
+      spans.add(TextSpan(text: m.group(1), style: base.copyWith(fontWeight: FontWeight.w700)));
+      i = m.end;
+    }
+    if (i < line.length) spans.add(TextSpan(text: line.substring(i).replaceAll('*', '')));
+    return spans;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final base = DefaultTextStyle.of(context).style;
+    final lines = text.replaceAll('\r', '').split('\n');
+    final children = <Widget>[];
+    var lastBlank = false;
+    for (final raw in lines) {
+      final t = raw.trimRight();
+      if (t.trim().isEmpty) {
+        if (!lastBlank && children.isNotEmpty) children.add(const SizedBox(height: 6));
+        lastBlank = true;
+        continue;
+      }
+      lastBlank = false;
+      final bullet = RegExp(r'^\s*[\*\-•]\s+').firstMatch(t);
+      final body = bullet == null ? t : t.substring(bullet.end);
+      final rich = Text.rich(TextSpan(style: base, children: _inline(body, base)));
+      children.add(bullet == null
+          ? Padding(padding: const EdgeInsets.only(bottom: 2), child: rich)
+          : Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 1, right: 8),
+                  child: Text('•', style: base.copyWith(color: Palette.pinkDeep, fontWeight: FontWeight.w700)),
+                ),
+                Expanded(child: rich),
+              ]),
+            ));
+    }
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: children);
+  }
+}

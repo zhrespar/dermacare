@@ -58,7 +58,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
     try {
       app.profile = await app.api.putProfile(_p);
       app.update();
-      if (mounted) context.push(Routes.capture);
+      if (!mounted) return;
+      if (app.onboarding) {
+        context.push(Routes.capture);
+      } else if (context.canPop()) {
+        context.pop();
+      } else {
+        context.go(Routes.home);
+      }
     } catch (e) {
       if (mounted) showError(context, e);
     } finally {
@@ -82,7 +89,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return PageScaffold(
       title: 'Cilt profili',
       action: _save,
-      actionLabel: 'Kaydet ve devam et',
+      actionLabel: AppScope.of(context).onboarding ? 'Kaydet ve devam et' : 'Kaydet',
       busy: _busy,
       children: [
         const Text('Bilmediğiniz soruları boş bırakabilirsiniz; "bilinmiyor" olarak kaydedilir.'),

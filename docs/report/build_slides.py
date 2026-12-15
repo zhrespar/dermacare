@@ -37,7 +37,7 @@ T = {
  7: {"Text 5": "Demo: iOS simülatöründe gerçek modeller, 100 ürünlük katalog ve Gemini ile uçtan uca test (15.12.2026).",
      "Text 9": "Profil + bulgu → kısıtlara uyan sabah/akşam rutini, her ürün için puan gerekçesi\nAsistan: 'yağlı cilt için temizleyici' → 5 katalog ürünü, üretici atıflı",
      "Text 13": "Akne 'Severe' sınıfı: recall %58,1 (az örnek)\nKırışıklık: ince çizgiler, val→test −7,8 puan\nSelfie ön işleme araştırma hizalamasıyla birebir değil → uyarı gösterilir",
-     "Text 17": "iOS: analiz sonucu · sabah rutini (katalogdan)"},
+     "Text 17": "iOS: ana sayfa · kaynaklı açıklama (Gemini)"},
  8: {"Text 9": "Çalışan V1 prototip (mobil + API)\n3 dondurulmuş model (SHA-256)\n100 ürünlük doğrulanmış katalog\nAçık kaynak kod, testler, deney betikleri",
      "Text 13": "Çok modluluğun güvenliğe katkısı ölçüldü\nŞeffaf, atıflı açıklama\nTıbbi tanı yerine yönlendirme (triyaj)\nYeni soru: selfie alan kayması",
      "Text 17": "Marka bağımsız ürün–ihtiyaç–içerik eşleştirmesi\nAlerji/hassasiyet kısıtlarının otomatik uygulanması\nGerekçeli, denetlenebilir öneri kaydı\nPilot: danışman onaylı kural tablosu (V2)"},
@@ -82,7 +82,7 @@ def main(src, dst):
                 put(sh, T[i][sh.name])
             if i == 7 and sh.name == "Text 17":
                 sh.height = Inches(0.45)
-                for k, img in enumerate(["sim_results.png", "sim_routine.png"]):
+                for k, img in enumerate(["sim2_home.png", "sim2_explain.png"]):
                     slide.shapes.add_picture(str(FIG / img), sh.left + Inches(0.15 + k * 1.55), Inches(3.15),
                                              height=Inches(2.95))
             if i == 6 and sh.name == "Text 7":

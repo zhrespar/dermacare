@@ -3,13 +3,17 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
 import '../../app/state.dart';
+import 'package:material_symbols_icons/symbols.dart';
+
+import '../../app/theme.dart';
 import '../../widgets/common.dart';
 
 /// Privacy-notice version the user accepts at registration (stored server-side).
 const consentVersion = '2026-11';
 
 class AuthScreen extends StatefulWidget {
-  const AuthScreen({super.key});
+  const AuthScreen({super.key, this.startWithLogin = false});
+  final bool startWithLogin;
 
   @override
   State<AuthScreen> createState() => _AuthScreenState();
@@ -18,7 +22,7 @@ class AuthScreen extends StatefulWidget {
 class _AuthScreenState extends State<AuthScreen> {
   final _email = TextEditingController();
   final _password = TextEditingController();
-  bool _register = true;
+  late bool _register = !widget.startWithLogin;
   bool _consent = false;
   bool _busy = false;
 
@@ -32,8 +36,11 @@ class _AuthScreenState extends State<AuthScreen> {
         await app.api.login(_email.text.trim(), _password.text);
       }
       app.profile = await app.api.getProfile();
+      app.email = _email.text.trim();
+      app.onboarding = _register || app.profile.skinType == null;
+      app.tab = 0;
       app.update();
-      if (mounted) context.go(Routes.profile);
+      if (mounted) context.go(app.onboarding ? Routes.profile : Routes.home);
     } catch (e) {
       if (mounted) showError(context, e);
     } finally {
@@ -52,6 +59,29 @@ class _AuthScreenState extends State<AuthScreen> {
       busy: _busy,
       showDisabledAction: true,
       children: [
+        Center(
+          child: Container(
+            width: 72,
+            height: 72,
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: LinearGradient(colors: [Palette.pink, Palette.butter]),
+            ),
+            child: const Icon(Symbols.spa_rounded, color: Palette.pinkDeep, size: 38, fill: 1),
+          ),
+        ),
+        const SizedBox(height: 14),
+        Text(_register ? 'DermaCare\'a hoş geldin' : 'Tekrar hoş geldin',
+            textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall),
+        const SizedBox(height: 6),
+        Text(
+          _register
+              ? 'Hesabını oluştur; profilin ve analizlerin yalnızca sende kalsın.'
+              : 'Kaldığın yerden devam etmek için giriş yap.',
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Palette.inkSoft),
+        ),
+        const SizedBox(height: 22),
         SegmentedButton<bool>(
           segments: const [
             ButtonSegment(value: true, label: Text('Kayıt ol')),
@@ -66,7 +96,7 @@ class _AuthScreenState extends State<AuthScreen> {
           controller: _email,
           keyboardType: TextInputType.emailAddress,
           autofillHints: const [AutofillHints.email],
-          decoration: const InputDecoration(labelText: 'E-posta'),
+          decoration: const InputDecoration(labelText: 'E-posta', prefixIcon: Icon(Symbols.mail_rounded)),
           onChanged: (_) => setState(() {}),
         ),
         const SizedBox(height: 12),
@@ -76,6 +106,7 @@ class _AuthScreenState extends State<AuthScreen> {
           obscureText: true,
           decoration: InputDecoration(
             labelText: 'Şifre',
+            prefixIcon: const Icon(Symbols.lock_rounded),
             helperText: _register ? 'En az 10 karakter' : null,
           ),
           onChanged: (_) => setState(() {}),

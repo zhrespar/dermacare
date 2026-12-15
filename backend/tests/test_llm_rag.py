@@ -243,3 +243,26 @@ def test_explanation_sources_exclude_products_outside_the_routine():
     docs = {h.chunk.doc.doc_id for h in _retrieve(_rec(), r)}
     assert "product:OTHER" not in docs
     assert "product:FIXTURE-A" in docs
+
+
+class SequenceProvider(FakeProvider):
+    """Returns the given drafts in order; counts calls."""
+
+    def __init__(self, *texts):
+        self.texts, self.calls = list(texts), 0
+
+    def generate(self, req: LLMRequest) -> LLMResponse:
+        self.calls += 1
+        return LLMResponse(self.texts.pop(0), self.name, self.model, 12.0, 100, 20, None)
+
+
+def test_one_retry_after_guard_rejection_then_accepts():
+    p = SequenceProvider("This diagnosis shows acne [S1].", "{P:FIXTURE-A} fits your routine [S1].")
+    e = explain(_rec(), _retriever(), p, "en")
+    assert p.calls == 2 and e.mode == "llm_grounded"
+
+
+def test_retry_is_bounded_and_guard_is_not_relaxed():
+    p = SequenceProvider("{P:FIXTURE-A} fits [S7].", "This diagnosis shows acne [S1].", "unused [S1].")
+    e = explain(_rec(), _retriever(), p, "en")
+    assert p.calls == 2 and e.mode == "rule_template" and e.fallback_reason == "guard_rejected"

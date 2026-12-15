@@ -170,7 +170,7 @@ class _AnswerBubble extends StatelessWidget {
           Expanded(child: Text(badge, key: const Key('assistant-mode'), style: Theme.of(context).textTheme.labelSmall)),
         ]),
         const SizedBox(height: 6),
-        Text(a.answer, key: const Key('assistant-answer')),
+        LlmText(a.answer, key: const Key('assistant-answer')),
         if (a.citations.isNotEmpty) ...[
           const SizedBox(height: 8),
           for (final s in a.citations)

@@ -33,8 +33,9 @@ class ResultsScreen extends StatelessWidget {
     final refer = action == 'refer_dermatologist';
     return PageScaffold(
       title: 'Sonuçlar',
-      action: refer ? () => context.go(Routes.history) : () => context.push(Routes.routine),
-      actionLabel: refer ? 'Geçmişe git' : (action == 'proceed' ? 'Rutinimi oluştur' : 'Profile göre rutin oluştur'),
+      action: refer ? () => context.go(Routes.home) : () => context.push(Routes.routine),
+      actionLabel:
+          refer ? 'Ana sayfaya dön' : (action == 'proceed' ? 'Rutinimi oluştur' : 'Profile göre rutin oluştur'),
       children: [
         if (a.isMock) const MockBanner(),
         InfoCard(
@@ -52,7 +53,12 @@ class ResultsScreen extends StatelessWidget {
         ),
         if (!refer && app.photo != null) ...[
           const SizedBox(height: 8),
-          _PhotoWithBoxes(bytes: app.photo!, boxes: a.acne?.lesions ?? const []),
+          Center(
+            child: SizedBox(
+              width: 220,
+              child: _PhotoWithBoxes(bytes: app.photo!, boxes: a.acne?.lesions ?? const []),
+            ),
+          ),
           if ((a.acne?.lesions ?? const []).isNotEmpty) ...[
             const SizedBox(height: 4),
             Text('Kutular, tespit edilen akne lezyonlarını gösterir.', style: Theme.of(context).textTheme.bodySmall),

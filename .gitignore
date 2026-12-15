@@ -42,3 +42,4 @@ uploads/
 .vscode/
 models_local/
 docs/report/figures/sim_*.png
+docs/report/figures/sim2_*.png

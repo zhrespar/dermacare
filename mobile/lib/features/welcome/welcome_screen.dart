@@ -17,39 +17,42 @@ class WelcomeScreen extends StatelessWidget {
         child: Column(children: [
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(24, 28, 24, 12),
+              padding: const EdgeInsets.fromLTRB(24, 20, 24, 12),
               children: [
-                const _Logo(),
+                Row(children: [
+                  const _Logo(size: 44),
+                  const SizedBox(width: 10),
+                  Expanded(child: Text('DermaCare', style: text.titleLarge?.copyWith(letterSpacing: -0.3))),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.8), borderRadius: BorderRadius.circular(20)),
+                    child: Text('Prototip', style: text.labelSmall?.copyWith(color: Palette.inkSoft)),
+                  ),
+                ]),
                 const SizedBox(height: 28),
-                Text('DermaCare', style: text.displaySmall?.copyWith(letterSpacing: -0.5)),
+                const _Hero(),
+                const SizedBox(height: 26),
+                Text('Kişisel cilt bakımın,\nnedenleriyle birlikte.',
+                    style: text.headlineMedium?.copyWith(fontWeight: FontWeight.w700, height: 1.2)),
                 const SizedBox(height: 10),
                 Text(
-                  'Cildini tanı, sana uygun bakım rutinini nedenleriyle keşfet.',
-                  style: text.titleMedium?.copyWith(color: Palette.inkSoft, fontWeight: FontWeight.w500, height: 1.4),
+                  'Fotoğrafın, cilt profilin ve doğrulanmış ürün bilgisi birlikte değerlendirilir; '
+                  'her öneri gerekçesiyle gösterilir.',
+                  style: text.bodyLarge?.copyWith(color: Palette.inkSoft, height: 1.45),
                 ),
-                const SizedBox(height: 28),
-                const _Step(
-                  n: '1',
-                  color: Palette.pink,
-                  icon: Symbols.face_4_rounded,
-                  title: 'Cilt profilin',
-                  body: 'Cilt tipin, hassasiyetin, alerjilerin ve hedeflerin.',
-                ),
-                const _Step(
-                  n: '2',
-                  color: Palette.babyBlue,
-                  icon: Symbols.photo_camera_front_rounded,
-                  title: 'Tek bir yüz fotoğrafı',
-                  body: 'Akne, ince çizgi ve göz altı yapay zekâ ile incelenir.',
-                ),
-                const _Step(
-                  n: '3',
-                  color: Palette.matcha,
-                  icon: Symbols.routine_rounded,
-                  title: 'Sabah & akşam rutinin',
-                  body: 'Doğrulanmış ürünlerden, her seçimin gerekçesiyle.',
-                ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 22),
+                const Row(children: [
+                  _Feature(
+                      icon: Symbols.face_retouching_natural_rounded,
+                      color: Palette.pink,
+                      label: '3 yapay zekâ\nmodeli'),
+                  SizedBox(width: 10),
+                  _Feature(icon: Symbols.verified_rounded, color: Palette.matcha, label: '100 doğrulanmış\nürün'),
+                  SizedBox(width: 10),
+                  _Feature(icon: Symbols.routine_rounded, color: Palette.babyBlue, label: 'Sabah & akşam\nrutini'),
+                ]),
+                const SizedBox(height: 22),
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
@@ -66,11 +69,19 @@ class WelcomeScreen extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
+            padding: const EdgeInsets.fromLTRB(24, 8, 24, 4),
             child: FilledButton(
               key: const Key('get-started'),
               onPressed: () => context.push(Routes.auth),
-              child: const Text('Başlayalım'),
+              child: const Text('Hesap oluştur'),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 12),
+            child: TextButton(
+              key: const Key('have-account'),
+              onPressed: () => context.push('${Routes.auth}?mode=login'),
+              child: const Text('Zaten hesabım var · Giriş yap'),
             ),
           ),
         ]),
@@ -79,59 +90,104 @@ class WelcomeScreen extends StatelessWidget {
   }
 }
 
-class _Logo extends StatelessWidget {
-  const _Logo();
+class _Hero extends StatelessWidget {
+  const _Hero();
 
   @override
-  Widget build(BuildContext context) => Align(
-        alignment: Alignment.centerLeft,
-        child: Container(
-          width: 76,
-          height: 76,
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 190,
+      child: Stack(alignment: Alignment.center, children: [
+        Container(
+          height: 190,
           decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(32),
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFFF7C6D7), Color(0xFFFDE4EC), Color(0xFFFFF1CC), Color(0xFFDDEBC8)],
+            ),
+          ),
+        ),
+        const Positioned(left: 22, top: 22, child: _Bubble(icon: Symbols.dermatology_rounded, color: Palette.pinkSoft)),
+        const Positioned(right: 24, top: 30, child: _Bubble(icon: Symbols.airwave_rounded, color: Palette.babyBlue)),
+        const Positioned(
+            left: 40, bottom: 22, child: _Bubble(icon: Symbols.eye_tracking_rounded, color: Palette.butter)),
+        const Positioned(
+            right: 36, bottom: 20, child: _Bubble(icon: Symbols.water_drop_rounded, color: Palette.matcha)),
+        Container(
+          width: 112,
+          height: 112,
+          decoration: BoxDecoration(
+            color: Colors.white,
             shape: BoxShape.circle,
-            gradient: const LinearGradient(colors: [Palette.pink, Palette.butter]),
             boxShadow: [
-              BoxShadow(color: Palette.pink.withValues(alpha: 0.9), blurRadius: 24, offset: const Offset(0, 8))
+              BoxShadow(color: Palette.pinkDeep.withValues(alpha: 0.18), blurRadius: 30, offset: const Offset(0, 12))
             ],
           ),
-          child: const Icon(Symbols.spa_rounded, color: Palette.pinkDeep, size: 40, fill: 1),
+          child: const Icon(Symbols.face_4_rounded, size: 62, color: Palette.pinkDeep),
+        ),
+      ]),
+    );
+  }
+}
+
+class _Bubble extends StatelessWidget {
+  const _Bubble({required this.icon, required this.color});
+  final IconData icon;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: 48,
+        height: 48,
+        decoration: BoxDecoration(
+          color: color,
+          shape: BoxShape.circle,
+          border: Border.all(color: Colors.white, width: 3),
+        ),
+        child: Icon(icon, size: 24, color: Palette.ink),
+      );
+}
+
+class _Feature extends StatelessWidget {
+  const _Feature({required this.icon, required this.color, required this.label});
+  final IconData icon;
+  final Color color;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Expanded(
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
+          decoration: BoxDecoration(
+              color: Colors.white, borderRadius: BorderRadius.circular(18), border: Border.all(color: Palette.line)),
+          child: Column(children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(12)),
+              child: Icon(icon, size: 22, color: Palette.ink),
+            ),
+            const SizedBox(height: 8),
+            Text(label, textAlign: TextAlign.center, style: Theme.of(context).textTheme.labelMedium),
+          ]),
         ),
       );
 }
 
-class _Step extends StatelessWidget {
-  const _Step({required this.n, required this.color, required this.icon, required this.title, required this.body});
-  final String n;
-  final Color color;
-  final IconData icon;
-  final String title;
-  final String body;
+class _Logo extends StatelessWidget {
+  const _Logo({this.size = 76});
+  final double size;
 
   @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    return Card(
-      margin: const EdgeInsets.only(bottom: 10),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Row(children: [
-          Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(14)),
-            child: Icon(icon, color: Palette.ink, size: 26),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('$n · $title', style: text.titleSmall),
-              const SizedBox(height: 2),
-              Text(body, style: text.bodySmall),
-            ]),
-          ),
-        ]),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Container(
+        width: size,
+        height: size,
+        decoration: const BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: LinearGradient(colors: [Palette.pink, Palette.butter]),
+        ),
+        child: Icon(Symbols.spa_rounded, color: Palette.pinkDeep, size: size * 0.55, fill: 1),
+      );
 }
