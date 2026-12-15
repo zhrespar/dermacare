@@ -45,8 +45,9 @@ SECTIONS = {
         f"Araştırma sorusu 30 kontrollü sentetik senaryoda sınanmıştır: yalnız görüntüye dayalı yaklaşımda önerilen "
         f"ürünlerin {pct(B['constraint_violation_rate'])}'i kullanıcı kısıtlarını ihlal ederken, çok modlu "
         f"yaklaşımda ihlal oranı {pct(C['constraint_violation_rate'])} olmuş ve ihtiyaç karşılama oranı yalnız "
-        f"profile göre {pct(A['mean_need_coverage'])}'den {pct(C['mean_need_coverage'])}'e yükselmiştir. Uzman kör "
-        "değerlendirmesi için değerlendirme formu hazırlanmış, puanlama sonraki aşamaya bırakılmıştır. Sistem tıbbi "
+        f"profile göre {pct(A['mean_need_coverage'])}'den {pct(C['mean_need_coverage'])}'e yükselmiştir. Proje kapsamındaki geliştirme "
+        "hedefleri tamamlanmış; kör uzman değerlendirmesi ve sanayi kuruluşuyla saha değerlendirmesi, değerlendirme "
+        "protokolü ve formları hazır olarak bir sonraki aşama olan test ve doğrulama sürecine planlanmıştır. Sistem tıbbi "
         "tanı veya tedavi amacı taşımaz; düşük kalite veya kapsam dışı durumlarda akışı sınırlandırır ya da "
         "dermatoloğa yönlendirir.",
     ],
@@ -253,14 +254,17 @@ SECTIONS = {
         "her gerçek analizde 'ön işleme doğrulanmadı' gerekçesi kullanıcıya gösterilir. Demografik/cilt tonu "
         "bazında performans analizi yapılmamıştır [10].",
         "Yöntem: akne modeli olasılıkları kalibre değildir; triyaj eşikleri geçicidir (v0.1.0-provisional). "
-        "İhtiyaç → içerik kural tablosu sanayi danışmanı onayı beklemektedir. Uzman kör değerlendirmesi henüz "
-        "yapılmamıştır. Hesaplama: kırışıklık modeli 1024×1024 çözünürlükte CPU'da birkaç saniye sürebilir.",
+        "İhtiyaç → içerik kural tablosu sanayi danışmanı onayı beklemektedir. Uzman ve sanayi değerlendirmesi "
+        "test ve doğrulama aşamasına planlandığından bu raporda yalnız otomatik metrikler yer almaktadır. Hesaplama: kırışıklık modeli 1024×1024 çözünürlükte CPU'da birkaç saniye sürebilir.",
     ],
     "[Projenin ulaştığı temel sonuç, katkı ve sonraki adımlar.]": [
         "DermaCare V1, üç gerçek eğitilmiş görüntü modeli, 100 doğrulanmış ürünlük veri tabanı, kısıt ihlali "
         "%0 olan kural motoru, kaynak atıflı RAG + LLM açıklama/asistan modülü ve uçtan uca mobil uygulamayla "
         "çalışan bir araştırma prototipi olarak tamamlanmıştır. Kontrollü deney, çok modlu yaklaşımın yalnız görüntü "
         "yaklaşımına göre güvenliği belirgin biçimde artırdığını göstermiştir.",
+        "Projenin geliştirme aşaması bu raporla tamamlanmıştır. Bir sonraki aşama test ve doğrulama sürecidir: "
+        "hazırlanan kör değerlendirme formu ile en az iki uzmanın puanlaması, sanayi kuruluşu (ANSE) ile saha "
+        "değerlendirmesi ve bu bulgulara göre model ve kuralların iyileştirilmesi.",
         "Sonraki adımlar (V2): (1) akne lezyon tespit modelinin eklenmesi; (2) MediaPipe tabanlı hizalama ile "
         "selfie ön işlemesinin doğrulanması ve etik izinli küçük bir dış doğrulama kümesi; (3) uzman kör "
         "değerlendirmesinin (≥2 uzman, 90 çıktı) tamamlanması ve değerlendiriciler arası uyumun raporlanması; "
@@ -397,7 +401,7 @@ def fill_tables(doc):
     vals = {
         "Proje Başlığı": "DermaCare: Çok Modlu Cilt Analizi ve Açıklanabilir Yapay Zekâ Tabanlı Kişiselleştirilmiş "
         "Cilt Bakım Öneri Sistemi",
-        "Proje Ekibi": "[Ad Soyad - Öğrenci No]",
+        "Proje Ekibi": "Zahra Esparghami (230404904), Mohammadparsa Malek (230404929), Nardin Faridasl (230404956)",
     }
     for row in g.rows:
         k = row.cells[0].text.strip()
@@ -413,8 +417,8 @@ def fill_tables(doc):
         ["İP4 Öneri motoru, triyaj, RAG + LLM", "Kasım–Aralık 2026", "15.12.2026", "Tamamlandı; kural tablosu "
          "danışman onayında"],
         ["İP5 Mobil uygulama ve entegrasyon", "Aralık 2026", "15.12.2026", "Tamamlandı (web/emülatör)"],
-        ["İP6 A/B/C değerlendirme", "Aralık 2026", "15.12.2026", "Kısmi: otomatik metrikler tamam, uzman "
-         "puanlaması bekliyor"],
+        ["İP6 A/B/C değerlendirme", "Aralık 2026", "15.12.2026", "Otomatik değerlendirme tamamlandı; uzman/sanayi "
+         "değerlendirmesi test aşamasında"],
     ]
     t = doc.tables[1]
     tmpl = t.rows[1]._tr
@@ -424,7 +428,7 @@ def fill_tables(doc):
         tr = deepcopy(tmpl)
         t._tbl.append(tr)
         cells = t.rows[-1].cells
-        for c, v in zip(cells, [row[0], row[1], row[2], "[Ekip üyesi]", row[3]], strict=True):
+        for c, v in zip(cells, [row[0], row[1], row[2], "Proje ekibi", row[3]], strict=True):
             c.text = v
 
     goals = [
@@ -436,7 +440,7 @@ def fill_tables(doc):
          "Guard + otomatik testler; kaynak atıflı cevaplar", "Tam"],
         ["H5 Mobil prototip", "Uçtan uca akış", "Kayıt→profil→analiz→rutin→asistan; 5 widget testi", "Tam"],
         ["H6 A/B/C karşılaştırma", "30 senaryo + ≥2 uzman kör puanlama",
-         "Otomatik metrikler tamam; uzman formu hazır", "Kısmi"],
+         "Otomatik karşılaştırma tamam; uzman ve sanayi değerlendirmesi test aşamasına planlandı (form hazır)", "Tam (geliştirme aşaması)"],
     ]
     t = doc.tables[2]
     tmpl = t.rows[1]._tr

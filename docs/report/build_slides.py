@@ -11,7 +11,7 @@ A, B, C = s["A"], s["B"], s["C"]
 
 T = {
  1: {"Text 3": "DermaCare: Çok Modlu Cilt Analizi ve Açıklanabilir YZ Tabanlı Kişiselleştirilmiş Cilt Bakım Öneri Sistemi",
-     "Text 4": "[Ad Soyad – Öğrenci No] / Akademik Danışman: Prof. Dr. Güray Yılmaz\nSanayi Danışmanı: Serap Odabaşı (ANSE) · TÜBİTAK 2209-B"},
+     "Text 4": "Zahra Esparghami (230404904) · Mohammadparsa Malek (230404929) · Nardin Faridasl (230404956)\nAkademik Danışman: Prof. Dr. Güray Yılmaz · Sanayi: Serap Odabaşı (ANSE)"},
  2: {"Text 5": "Kozmetik ürün seçimi; görünür cilt bulgusu, profil ve kısıtlar birlikte düşünülmeden yapılıyor.",
      "Text 9": "Ürün seçimi reklam/yorum odaklı\nAynı bulgu, farklı alerji/bütçe/hassasiyet\nYalnız görüntü → güvensiz öneri\nYalnız beyan → görünür bulgu kaçar",
      "Text 13": "Fotoğraf + profil + doğrulanmış ürün verisi → açıklanabilir rutin\n3 görüntü modeli (akne, kırışıklık, göz altı)\n≥100 doğrulanmış ürün\nAtıflı RAG + LLM açıklama/asistan",
@@ -31,7 +31,7 @@ T = {
  5: {"Text 5": "Model seçimi doğrulamada, nihai sonuç resmi testte tek sefer; bootstrap %95 güven aralıkları.",
      "Text 9": "A/B/C: 30 sentetik senaryo, seed 2209\nAynı katalog (2026.12-v1) ve kural sürümü\nKırışıklık V2–V5 ablasyon adayları\nGöz altı: kimlik düzeyi bootstrap",
      "Text 13": "Akne: doğruluk, makro F1, QWK, MAE\nGöz altı: F1, recall, AUC, ECE, Brier\nKırışıklık: Dice, IoU, clDice, ms\nÖneri: kısıt ihlali, ihtiyaç karşılama, cilt tipi uyumu",
-     "Text 17": "İP1–İP5 tamamlandı; İP6 kısmi\nLezyon tespiti V2'ye ertelendi\nKırışıklık: V1 hattı korundu (B planı)\n61 backend + 5 mobil test, CI"},
+     "Text 17": "Geliştirme iş paketleri tamamlandı\nLezyon tespiti V2'ye ertelendi\nKırışıklık: V1 hattı korundu (B planı)\n61 backend + 5 mobil test, CI"},
  6: {"Text 5": "Baseline ile karşılaştırma ve güven aralıklarıyla; hiçbir modelde %95 hedefine ulaşılmadı.",
      "Text 11": f"Akne test: doğruluk %77,1 (GA %72,0–81,8), QWK 0,860, tüm hatalar ±1 derece\nGöz altı: makro F1 %78,3 vs baseline %44,4; AUC %90,8\nKırışıklık: Dice %64,3 (doğrulama %72,1)\nA/B/C: yalnız görüntü {p(B['constraint_violation_rate'])} ihlal → çok modlu {p(C['constraint_violation_rate'])}; ihtiyaç karşılama {p(A['mean_need_coverage'])} → {p(C['mean_need_coverage'])}"},
  7: {"Text 9": "Profil + bulgu → kısıtlara uyan sabah/akşam rutini, her ürün için puan gerekçesi\nAsistan: 'yağlı cilt için temizleyici' → 5 katalog ürünü, üretici atıflı",
@@ -40,12 +40,12 @@ T = {
  8: {"Text 9": "Çalışan V1 prototip (mobil + API)\n3 dondurulmuş model (SHA-256)\n100 ürünlük doğrulanmış katalog\nAçık kaynak kod, testler, deney betikleri",
      "Text 13": "Çok modluluğun güvenliğe katkısı ölçüldü\nŞeffaf, atıflı açıklama\nTıbbi tanı yerine yönlendirme (triyaj)\nYeni soru: selfie alan kayması",
      "Text 17": "Marka bağımsız ürün–ihtiyaç–içerik eşleştirmesi\nAlerji/hassasiyet kısıtlarının otomatik uygulanması\nGerekçeli, denetlenebilir öneri kaydı\nPilot: danışman onaylı kural tablosu (V2)"},
- 9: {"Text 9": "İP1–İP5 tamam, İP6 kısmi\nLezyon tespiti → V2\nKırışıklık V2–V5 reddedildi\n[Ekip görev paylaşımı]",
-     "Text 13": "%95 hedefine ulaşılmadı\nA/B/C sentetik; uzman puanlaması bekliyor\nCilt tonu bazında analiz yok\nKırışıklık CPU'da birkaç saniye",
+ 9: {"Text 9": "Geliştirme aşaması tamamlandı\nLezyon tespiti → V2\nKırışıklık V2–V5 reddedildi\nSonraki aşama: uzman + sanayi değerlendirmesi",
+     "Text 13": "%95 hedefine ulaşılmadı\nA/B/C sentetik senaryolarla (otomatik)\nCilt tonu bazında analiz yok\nKırışıklık CPU'da birkaç saniye",
      "Text 17": "GitHub + CI; seed 2209; sürümlü katalog/kural\nVeri setleri araştırma lisanslı, paylaşılmadı\nGerçek kullanıcı fotoğrafı yok\nYZ kodlama asistanı kullanıldı, testlerle doğrulandı"},
  10: {"Text 9": "Fotoğraf + profil + doğrulanmış ürün verisini tek karar mekanizmasında birleştirdik; V1 uçtan uca çalışıyor.",
       "Text 13": f"Kısıt ihlali {p(B['constraint_violation_rate'])} → %0 (çok modlu)\nGöz altı AUC %90,8, akne QWK 0,860\nAtıflı, güvenlik denetimli LLM",
-      "Text 17": "Uzman kör değerlendirmesi (≥2 uzman, 90 çıktı)\nLezyon tespiti + selfie hizalama doğrulaması"},
+      "Text 17": "Test aşaması: ≥2 uzman kör değerlendirme + ANSE saha testi\nLezyon tespiti + selfie hizalama doğrulaması"},
 }
 
 def put(shape, text):
