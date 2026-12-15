@@ -4,6 +4,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../app/routes.dart';
 import '../../app/state.dart';
+import '../../app/theme.dart';
 import '../../widgets/common.dart';
 
 class CaptureScreen extends StatefulWidget {
@@ -51,17 +52,36 @@ class _CaptureScreenState extends State<CaptureScreen> {
               '• Kadrajda yalnızca siz olun',
         ),
         const SizedBox(height: 12),
-        AspectRatio(
-          aspectRatio: 3 / 4,
-          child: Container(
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.surfaceContainerHighest,
-              borderRadius: BorderRadius.circular(16),
+        Center(
+          child: SizedBox(
+            width: 260,
+            child: AspectRatio(
+              aspectRatio: 4 / 5,
+              child: Container(
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Palette.blush, Palette.lavender, Palette.mint],
+                  ),
+                  borderRadius: BorderRadius.circular(28),
+                ),
+                padding: const EdgeInsets.all(4),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(24),
+                  child: app.photo == null
+                      ? Container(
+                          color: Colors.white.withValues(alpha: 0.85),
+                          child: const Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                            Icon(Icons.face_retouching_natural, size: 72, color: Palette.sageDeep),
+                            SizedBox(height: 10),
+                            Text('Yüzün bu çerçevede olsun', style: TextStyle(color: Palette.inkSoft)),
+                          ]),
+                        )
+                      : Image.memory(app.photo!, fit: BoxFit.cover),
+                ),
+              ),
             ),
-            clipBehavior: Clip.antiAlias,
-            child: app.photo == null
-                ? const Center(child: Icon(Icons.face_retouching_natural, size: 96))
-                : Image.memory(app.photo!, fit: BoxFit.cover),
           ),
         ),
         const SizedBox(height: 12),
@@ -70,7 +90,7 @@ class _CaptureScreenState extends State<CaptureScreen> {
             child: OutlinedButton.icon(
               key: const Key('camera'),
               onPressed: () => _pick(ImageSource.camera),
-              icon: const Icon(Icons.photo_camera),
+              icon: const Icon(Icons.photo_camera_outlined),
               label: const Text('Kamera'),
             ),
           ),
@@ -79,7 +99,7 @@ class _CaptureScreenState extends State<CaptureScreen> {
             child: OutlinedButton.icon(
               key: const Key('gallery'),
               onPressed: () => _pick(ImageSource.gallery),
-              icon: const Icon(Icons.photo_library),
+              icon: const Icon(Icons.photo_library_outlined),
               label: const Text('Galeri'),
             ),
           ),

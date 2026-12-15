@@ -22,8 +22,8 @@ class ApiClient {
   // ---- account ---------------------------------------------------------------
 
   Future<void> register(String email, String password, String consentVersion) async {
-    final res = await _post('/api/v1/auth/register',
-        {'email': email, 'password': password, 'consent_version': consentVersion},
+    final res = await _post(
+        '/api/v1/auth/register', {'email': email, 'password': password, 'consent_version': consentVersion},
         expect: 201);
     token = res['access_token'] as String;
   }
@@ -67,28 +67,26 @@ class ApiClient {
   }
 
   /// Stored profile + optional stored analysis + current catalog version.
-  Future<RecommendationResult> recommend({String? analysisId}) async =>
-      RecommendationResult.fromJson(
-          await _post('/api/v1/recommendations', {if (analysisId != null) 'analysis_id': analysisId}));
+  Future<RecommendationResult> recommend({String? analysisId}) async => RecommendationResult.fromJson(
+      await _post('/api/v1/recommendations', {if (analysisId != null) 'analysis_id': analysisId}));
 
   Future<RecommendationResult> previewRecommendations(Map<String, dynamic> request) async =>
       RecommendationResult.fromJson(await _post('/api/v1/recommendations/preview', request));
 
   /// The engine result is sent back unchanged; the server only explains it.
   Future<Explanation> explain(RecommendationResult rec, {String language = 'tr'}) async =>
-      Explanation.fromJson(
-          await _post('/api/v1/explanations', {'recommendation': rec.raw, 'language': language}));
+      Explanation.fromJson(await _post('/api/v1/explanations', {'recommendation': rec.raw, 'language': language}));
 
-  Future<AssistantAnswer> ask(String question, {String language = 'tr'}) async => AssistantAnswer.fromJson(
-      await _post('/api/v1/assistant/ask', {'question': question, 'language': language}));
+  Future<AssistantAnswer> ask(String question, {String language = 'tr'}) async =>
+      AssistantAnswer.fromJson(await _post('/api/v1/assistant/ask', {'question': question, 'language': language}));
 
   // ---- helpers ---------------------------------------------------------------
 
   Uri _u(String path) => Uri.parse('$_base$path');
 
   Future<Map<String, dynamic>> _post(String path, Map<String, dynamic> body, {int expect = 200}) async {
-    final res = await _client.post(_u(path),
-        headers: {..._auth, 'content-type': 'application/json'}, body: jsonEncode(body));
+    final res =
+        await _client.post(_u(path), headers: {..._auth, 'content-type': 'application/json'}, body: jsonEncode(body));
     return _json(res, expect: expect);
   }
 

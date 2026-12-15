@@ -230,3 +230,16 @@ def test_components_endpoint_lists_kinds(client):
     kinds = {c["kind"] for c in j["components"]}
     assert kinds == {"trained_by_project", "pretrained", "rule_based", "external_api"}
     assert j["active"]["llm_provider"] == "disabled"
+
+
+def test_explanation_sources_exclude_products_outside_the_routine():
+    from app.services.llm.explain import _retrieve
+
+    r = _retriever()
+    text = "Cosmetic care for acne-prone skin with an unrelated product."
+    r.ingest(_doc("product:OTHER"), text, max_chars=120)
+    text = "Cosmetic care for acne-prone skin with the fixture serum."
+    r.ingest(_doc("product:FIXTURE-A"), text, max_chars=120)
+    docs = {h.chunk.doc.doc_id for h in _retrieve(_rec(), r)}
+    assert "product:OTHER" not in docs
+    assert "product:FIXTURE-A" in docs

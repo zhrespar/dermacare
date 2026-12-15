@@ -43,9 +43,8 @@ class _AuthScreenState extends State<AuthScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final valid = _email.text.contains('@') &&
-        _password.text.length >= (_register ? 10 : 1) &&
-        (!_register || _consent);
+    final valid =
+        _email.text.contains('@') && _password.text.length >= (_register ? 10 : 1) && (!_register || _consent);
     return PageScaffold(
       title: _register ? 'Hesap oluştur' : 'Giriş yap',
       action: valid ? _submit : null,

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
 import '../../app/state.dart';
+import '../../app/theme.dart';
 import '../../core/labels.dart' as l;
 import '../../core/models.dart';
 import '../../widgets/common.dart';
@@ -78,7 +79,12 @@ class _RoutineScreenState extends State<RoutineScreen> {
       children: [
         if (app.analysis?.isMock ?? false) const MockBanner(),
         Wrap(spacing: 6, runSpacing: 6, children: [
-          for (final n in r.needs) Chip(label: Text(l.label(l.needs, n))),
+          for (final n in r.needs)
+            Chip(
+              avatar: const Icon(Icons.auto_awesome, size: 16, color: Palette.sageDeep),
+              label: Text(l.label(l.needs, n)),
+              backgroundColor: Palette.mint,
+            ),
         ]),
         if (empty)
           InfoCard(
@@ -120,21 +126,102 @@ class _RoutineScreenState extends State<RoutineScreen> {
 
   Widget _routine(BuildContext context, String title, List<RoutineStep> steps, Map<String, RankedProduct> byId) {
     if (steps.isEmpty) return const SizedBox.shrink();
+    final morning = title == 'Sabah';
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      SectionTitle(title),
-      for (final s in steps)
-        Card(
-          child: ListTile(
-            leading: CircleAvatar(child: Text('${s.step}')),
-            title: Text('${byId[s.productId]?.brand ?? ''} ${byId[s.productId]?.name ?? s.productId}'),
-            subtitle: Text([
-              l.label(l.categories, s.category),
-              if (s.usageInstructions != null) s.usageInstructions!,
-            ].join(' · ')),
-            trailing: Text('${byId[s.productId]?.totalScore.round() ?? '-'}/100'),
+      Padding(
+        padding: const EdgeInsets.only(top: 22, bottom: 10),
+        child: Row(children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            decoration: BoxDecoration(
+              color: morning ? Palette.peach : Palette.lavender,
+              borderRadius: BorderRadius.circular(30),
+            ),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Icon(morning ? Icons.wb_sunny_outlined : Icons.nightlight_outlined, size: 18, color: Palette.ink),
+              const SizedBox(width: 8),
+              Text('$title rutini', style: Theme.of(context).textTheme.titleSmall),
+            ]),
           ),
-        ),
+          const SizedBox(width: 10),
+          Text('${steps.length} adım', style: Theme.of(context).textTheme.bodySmall),
+        ]),
+      ),
+      for (final s in steps) _StepCard(step: s, product: byId[s.productId]),
     ]);
+  }
+}
+
+const _catStyle = {
+  'cleanser': (Icons.water_drop_outlined, Palette.mint),
+  'treatment': (Icons.science_outlined, Palette.blush),
+  'serum': (Icons.opacity, Palette.lavender),
+  'eye': (Icons.visibility_outlined, Palette.peach),
+  'moisturizer': (Icons.spa_outlined, Palette.mint),
+  'sunscreen': (Icons.wb_sunny_outlined, Palette.peach),
+};
+
+class _StepCard extends StatelessWidget {
+  const _StepCard({required this.step, required this.product});
+  final RoutineStep step;
+  final RankedProduct? product;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final (icon, color) = _catStyle[step.category] ?? (Icons.circle_outlined, Palette.mint);
+    return Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Stack(clipBehavior: Clip.none, children: [
+            Container(
+              width: 50,
+              height: 50,
+              decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(16)),
+              child: Icon(icon, color: Palette.ink),
+            ),
+            Positioned(
+              right: -6,
+              top: -6,
+              child: CircleAvatar(
+                radius: 11,
+                backgroundColor: Palette.sageDeep,
+                child: Text('${step.step}', style: const TextStyle(fontSize: 11, color: Colors.white)),
+              ),
+            ),
+          ]),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                Expanded(
+                  child: Text(
+                    (product?.brand ?? '').toUpperCase(),
+                    style: t.labelSmall?.copyWith(color: Palette.inkSoft, letterSpacing: 0.8),
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(color: Palette.mint, borderRadius: BorderRadius.circular(20)),
+                  child: Text('${product?.totalScore.round() ?? '-'} puan',
+                      style: t.labelSmall?.copyWith(color: Palette.sageDeep, fontWeight: FontWeight.w600)),
+                ),
+              ]),
+              const SizedBox(height: 2),
+              Text(product?.name ?? step.productId, style: t.titleSmall),
+              const SizedBox(height: 4),
+              Text(l.label(l.categories, step.category), style: t.labelMedium?.copyWith(color: Palette.sageDeep)),
+              if (step.usageInstructions != null) ...[
+                const SizedBox(height: 4),
+                Text(step.usageInstructions!, style: t.bodySmall, maxLines: 3, overflow: TextOverflow.ellipsis),
+              ],
+            ]),
+          ),
+        ]),
+      ),
+    );
   }
 }
 

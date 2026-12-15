@@ -29,10 +29,12 @@ class _HistoryScreenState extends State<HistoryScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: const Text('Hesabımı sil'),
-        content: const Text('Profiliniz, analizleriniz ve önerileriniz kalıcı olarak silinecek. Bu işlem geri alınamaz.'),
+        content:
+            const Text('Profiliniz, analizleriniz ve önerileriniz kalıcı olarak silinecek. Bu işlem geri alınamaz.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Vazgeç')),
-          FilledButton(key: const Key('confirm-delete'), onPressed: () => Navigator.pop(c, true), child: const Text('Sil')),
+          FilledButton(
+              key: const Key('confirm-delete'), onPressed: () => Navigator.pop(c, true), child: const Text('Sil')),
         ],
       ),
     );

@@ -4,6 +4,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app/theme.dart';
+
 import '../../app/routes.dart';
 import '../../app/state.dart';
 import '../../core/labels.dart' as l;
@@ -63,40 +65,115 @@ class ResultsScreen extends StatelessWidget {
 
   List<Widget> _findings(BuildContext context, AnalysisResult a) {
     String pct(double v) => '%${(v * 100).round()}';
+    final small = Theme.of(context).textTheme.bodySmall;
     return [
-      if (a.acne != null) ...[
-        const SectionTitle('Akne'),
-        _Row('Şiddet seviyesi', l.label(l.severities, a.acne!.severity)),
-        _Row('Model güveni', pct(a.acne!.severityProbabilities.reduce((x, y) => x > y ? x : y))),
-        if (a.isMock || a.acne!.lesions.isNotEmpty) _Row('Lezyon sayısı', '${a.acne!.lesionCount}'),
-        if (!a.isMock && a.acne!.lesions.isEmpty)
-          Text('Bu model sürümü tüm yüzün akne seviyesini değerlendirir; lezyon konumu göstermez.',
-              style: Theme.of(context).textTheme.bodySmall),
-        for (final r in a.regions) _Row('  ${l.label(l.regions, r.region)}', '${r.lesionCount} lezyon'),
-      ],
-      if (a.wrinkleAreaRatio != null) ...[
-        const SectionTitle('Kırışıklık ve ince çizgiler'),
-        _Row('Etkilenen alan', pct(a.wrinkleAreaRatio!)),
-        if (a.wrinkleConfidence != null) _Row('Model güveni', pct(a.wrinkleConfidence!)),
-      ],
-      if (a.underEyePresent != null) ...[
-        const SectionTitle('Göz altı torbası'),
-        _Row('Sonuç', a.underEyePresent! ? 'Var' : 'Yok'),
-        if (a.underEyeProbability != null) _Row('Olasılık', pct(a.underEyeProbability!)),
-        Text(
-          'Bu bir yüz özelliği sınıflandırmasıdır; tıbbi bir değerlendirme değildir.',
-          style: Theme.of(context).textTheme.bodySmall,
+      const SizedBox(height: 8),
+      if (a.acne != null)
+        _FindingCard(
+          title: 'Akne',
+          icon: Icons.bubble_chart_outlined,
+          color: Palette.blush,
+          headline: l.label(l.severities, a.acne!.severity),
+          children: [
+            _Row('Model güveni', pct(a.acne!.severityProbabilities.reduce((x, y) => x > y ? x : y))),
+            if (a.isMock || a.acne!.lesions.isNotEmpty) _Row('Lezyon sayısı', '${a.acne!.lesionCount}'),
+            for (final r in a.regions) _Row('  ${l.label(l.regions, r.region)}', '${r.lesionCount} lezyon'),
+            if (!a.isMock && a.acne!.lesions.isEmpty)
+              Text('Tüm yüzün akne seviyesi değerlendirilir; lezyon konumu gösterilmez.', style: small),
+          ],
         ),
-      ],
-      if (!a.isMock && a.modelVersions.isNotEmpty) ...[
-        const SectionTitle('Kullanılan modeller'),
-        for (final e in a.modelVersions.entries)
-          Text('${e.key}: ${e.value}', style: Theme.of(context).textTheme.bodySmall),
-        const SizedBox(height: 4),
-        Text('Araştırma modelleri; telefon fotoğraflarında doğrulanmış performans iddia edilmez.',
-            style: Theme.of(context).textTheme.bodySmall),
-      ],
+      if (a.wrinkleAreaRatio != null)
+        _FindingCard(
+          title: 'Kırışıklık ve ince çizgiler',
+          icon: Icons.gesture,
+          color: Palette.lavender,
+          headline: '${pct(a.wrinkleAreaRatio!)} alan',
+          progress: (a.wrinkleAreaRatio! * 5).clamp(0.0, 1.0),
+          children: [
+            if (a.wrinkleConfidence != null) _Row('Model güveni', pct(a.wrinkleConfidence!)),
+          ],
+        ),
+      if (a.underEyePresent != null)
+        _FindingCard(
+          title: 'Göz altı torbası',
+          icon: Icons.visibility_outlined,
+          color: Palette.peach,
+          headline: a.underEyePresent! ? 'Belirgin' : 'Belirgin değil',
+          progress: a.underEyeProbability,
+          children: [
+            if (a.underEyeProbability != null) _Row('Olasılık', pct(a.underEyeProbability!)),
+            Text('Yüz özelliği sınıflandırmasıdır; tıbbi değerlendirme değildir.', style: small),
+          ],
+        ),
+      if (!a.isMock && a.modelVersions.isNotEmpty)
+        Theme(
+          data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+          child: ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            title: Text('Kullanılan modeller', style: Theme.of(context).textTheme.titleSmall),
+            children: [
+              for (final e in a.modelVersions.entries)
+                Align(alignment: Alignment.centerLeft, child: Text('${e.key}: ${e.value}', style: small)),
+              const SizedBox(height: 4),
+              Text('Araştırma modelleri; telefon fotoğraflarında doğrulanmış performans iddia edilmez.', style: small),
+            ],
+          ),
+        ),
     ];
+  }
+}
+
+class _FindingCard extends StatelessWidget {
+  const _FindingCard({
+    required this.title,
+    required this.icon,
+    required this.color,
+    required this.headline,
+    this.progress,
+    this.children = const [],
+  });
+  final String title, headline;
+  final IconData icon;
+  final Color color;
+  final double? progress;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    return Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(14)),
+              child: Icon(icon, color: Palette.ink),
+            ),
+            const SizedBox(width: 12),
+            Expanded(child: Text(title, style: t.titleSmall)),
+            Text(headline, style: t.titleMedium?.copyWith(color: Palette.sageDeep)),
+          ]),
+          if (progress != null) ...[
+            const SizedBox(height: 12),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: LinearProgressIndicator(
+                value: progress,
+                minHeight: 8,
+                backgroundColor: color.withValues(alpha: 0.45),
+                color: Palette.sageDeep,
+              ),
+            ),
+          ],
+          if (children.isNotEmpty) const SizedBox(height: 8),
+          ...children,
+        ]),
+      ),
+    );
   }
 }
 

@@ -36,9 +36,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     _init = true;
     final src = AppScope.of(context).profile;
     _p = Profile.fromJson(src.toJson());
-    _allergyMode = _p.allergies == null
-        ? _Allergy.unanswered
-        : (_p.allergies!.isEmpty ? _Allergy.none : _Allergy.some);
+    _allergyMode = _p.allergies == null ? _Allergy.unanswered : (_p.allergies!.isEmpty ? _Allergy.none : _Allergy.some);
     _allergies.text = (_p.allergies ?? []).join('; ');
     _avoid.text = _p.avoidIngredients.join('; ');
     _reactions.text = _p.pastReactionIngredients.join('; ');
@@ -134,9 +132,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
               label: Text(e.value),
               selected: _p.preferredCategories.contains(e.key),
               onSelected: (on) => setState(() {
-                _p.preferredCategories = on
-                    ? [..._p.preferredCategories, e.key]
-                    : _p.preferredCategories.where((g) => g != e.key).toList();
+                _p.preferredCategories =
+                    on ? [..._p.preferredCategories, e.key] : _p.preferredCategories.where((g) => g != e.key).toList();
               }),
             ),
         ]),

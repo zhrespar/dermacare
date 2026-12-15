@@ -42,6 +42,39 @@ def _ranked_index(rec: RecommendationResponse) -> dict[str, RankedProduct]:
     return {r.product_id: r for r in rec.morning + rec.evening}
 
 
+_TR_TERMS = {
+    "acne_care": "akne bakımı",
+    "wrinkle_care": "kırışıklık bakımı",
+    "under_eye_care": "göz altı bakımı",
+    "hydration": "nemlendirme",
+    "sun_protection": "güneş koruması",
+    "oily": "yağlı",
+    "dry": "kuru",
+    "combination": "karma",
+    "normal": "normal",
+}
+_TR_CATEGORY = {
+    "cleanser": "temizleyici",
+    "treatment": "bakım ürünü",
+    "serum": "serum",
+    "eye": "göz kremi",
+    "moisturizer": "nemlendirici",
+    "sunscreen": "güneş kremi",
+}
+
+
+def _tr_reason(reason: str) -> str:
+    """Turkish wording for the rule engine's reason strings (content unchanged)."""
+    for k, v in _TR_TERMS.items():
+        reason = re.sub(rf"\b{k}\b", v, reason)
+    reason = re.sub(r"^addresses: (.+)$", r"hedeflenen ihtiyaç: \1", reason)
+    reason = re.sub(r"^key ingredients: (.+)$", r"öne çıkan içerikler: \1", reason)
+    reason = re.sub(r"^suitable for (.+) skin$", r"\1 cilde uygun", reason)
+    return reason.replace("matches stated goal", "belirttiğiniz hedefe uygun").replace(
+        "preferred category", "tercih ettiğiniz ürün türü"
+    )
+
+
 def rule_template(rec: RecommendationResponse, language: str) -> str:
     idx = _ranked_index(rec)
     tr = language == "tr"
@@ -52,10 +85,11 @@ def rule_template(rec: RecommendationResponse, language: str) -> str:
     ):
         for s in steps:
             r = idx[s.product_id]
-            why = "; ".join(r.reasons) or ("kural eşleşmesi" if tr else "rule match")
-            lines.append(
-                f"{label} {s.step} ({s.category}): {r.brand} {r.name} — {why} [{r.total_score}/100]."
-            )
+            reasons = [_tr_reason(x) for x in r.reasons] if tr else r.reasons
+            why = "; ".join(reasons) or ("kural eşleşmesi" if tr else "rule match")
+            cat = _TR_CATEGORY.get(s.category, s.category) if tr else s.category
+            score = f"{r.total_score:g}".replace(".", ",") if tr else f"{r.total_score:g}"
+            lines.append(f"{label} {s.step} ({cat}): {r.brand} {r.name} — {why} [{score}/100].")
     if not lines:
         lines.append(
             "Doğrulanmış katalogda profilinize uygun ürün bulunamadı."
@@ -69,9 +103,22 @@ def rule_template(rec: RecommendationResponse, language: str) -> str:
 
 
 def _retrieve(rec: RecommendationResponse, retriever: Retriever) -> list[ScoredChunk]:
+    """Sources for the explanation: general need guidance plus the routine's own product sheets.
+
+    Product sheets of products the rule engine did NOT pick are dropped, so the LLM cannot
+    talk about (or appear to recommend) anything outside the authoritative routine.
+    """
+    idx = _ranked_index(rec)
+    picked = {s.product_id for s in (*rec.morning_routine, *rec.evening_routine)}
+    allowed = {f"product:{pid}" for pid in picked}
+    queries = [(NEED_QUERIES.get(n, n), {n}) for n in rec.needs]
+    queries += [(f"{idx[pid].brand} {idx[pid].name}", None) for pid in sorted(picked) if pid in idx]
     seen: dict[str, ScoredChunk] = {}
-    for need in rec.needs:
-        for h in retriever.retrieve(NEED_QUERIES.get(need, need), topics={need}):
+    for q, topics in queries:
+        for h in retriever.retrieve(q, topics=topics):
+            did = h.chunk.doc.doc_id
+            if did.startswith("product:") and did not in allowed:
+                continue
             if h.chunk.chunk_id not in seen or seen[h.chunk.chunk_id].score < h.score:
                 seen[h.chunk.chunk_id] = h
     return sorted(seen.values(), key=lambda h: (-h.score, h.chunk.chunk_id))[: retriever.top_k]

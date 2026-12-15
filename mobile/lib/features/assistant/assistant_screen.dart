@@ -103,7 +103,8 @@ class _AssistantScreenState extends State<AssistantScreen> {
                 ),
               ),
               const SizedBox(width: 8),
-              IconButton.filled(key: const Key('assistant-send'), onPressed: _busy ? null : _send, icon: const Icon(Icons.send)),
+              IconButton.filled(
+                  key: const Key('assistant-send'), onPressed: _busy ? null : _send, icon: const Icon(Icons.send)),
             ]),
           ),
         ]),
@@ -130,7 +131,8 @@ class _AnswerBubble extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(top: 8, right: 24),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: c.outline)),
+      decoration: BoxDecoration(
+          color: c.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: c.outline)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(badge, key: const Key('assistant-mode'), style: Theme.of(context).textTheme.labelSmall),
         const SizedBox(height: 6),
