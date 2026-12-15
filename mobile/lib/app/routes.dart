@@ -2,6 +2,7 @@
 class Routes {
   static const welcome = '/';
   static const auth = '/auth';
+  static const home = '/home';
   static const profile = '/profile';
   static const capture = '/capture';
   static const quality = '/quality';

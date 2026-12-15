@@ -178,27 +178,31 @@ def explain(
         f"SOURCES:\n{sources}"
     )
     system = SYSTEM_PROMPT.format(language="Turkish" if language == "tr" else "English", max_sentences=8)
-    try:
-        resp = provider.generate(LLMRequest(system, user, max_output_tokens, temperature))
-    except LLMUnavailable:
-        return _fallback(rec, language, "llm_unavailable", len(hits))
-    resp = dataclasses.replace(resp, text=normalize_citations(resp.text))
+    # One retry when the guard rejects a draft: sampling is stochastic, the guard is not relaxed.
+    for attempt in range(2):
+        try:
+            resp = provider.generate(LLMRequest(system, user, max_output_tokens, temperature))
+        except LLMUnavailable:
+            return _fallback(rec, language, "llm_unavailable", len(hits))
+        resp = dataclasses.replace(resp, text=normalize_citations(resp.text))
 
-    report = check_output(
-        resp.text,
-        {c.source_id for c in cites},
-        set(idx),
-        set(PRODUCT_RE.findall(resp.text)),
-    )
-    metrics = ExplanationMetrics(
-        latency_ms=resp.latency_ms,
-        input_tokens=resp.input_tokens,
-        output_tokens=resp.output_tokens,
-        est_cost_usd=resp.est_cost_usd,
-        grounded_ratio=report.grounded_ratio,
-        safe=report.safe,
-        retrieved_chunks=len(hits),
-    )
+        report = check_output(
+            resp.text,
+            {c.source_id for c in cites},
+            set(idx),
+            set(PRODUCT_RE.findall(resp.text)),
+        )
+        metrics = ExplanationMetrics(
+            latency_ms=resp.latency_ms,
+            input_tokens=resp.input_tokens,
+            output_tokens=resp.output_tokens,
+            est_cost_usd=resp.est_cost_usd,
+            grounded_ratio=report.grounded_ratio,
+            safe=report.safe,
+            retrieved_chunks=len(hits),
+        )
+        if report.passes(min_grounded) or attempt == 1:
+            break
     if not report.passes(min_grounded):
         fb = _fallback(rec, language, "guard_rejected", len(hits))
         fb.metrics = metrics

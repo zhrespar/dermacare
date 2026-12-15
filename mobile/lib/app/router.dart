@@ -5,6 +5,7 @@ import '../features/assistant/assistant_screen.dart';
 import '../features/auth/auth_screen.dart';
 import '../features/capture/capture_screen.dart';
 import '../features/history/history_screen.dart';
+import '../features/home/home_screen.dart';
 import '../features/products/products_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/results/results_screen.dart';
@@ -22,7 +23,11 @@ GoRouter buildRouter(AppState state) => GoRouter(
       },
       routes: [
         GoRoute(path: Routes.welcome, builder: (_, __) => const WelcomeScreen()),
-        GoRoute(path: Routes.auth, builder: (_, __) => const AuthScreen()),
+        GoRoute(
+          path: Routes.auth,
+          builder: (_, s) => AuthScreen(startWithLogin: s.uri.queryParameters['mode'] == 'login'),
+        ),
+        GoRoute(path: Routes.home, builder: (_, __) => const HomeShell()),
         GoRoute(path: Routes.profile, builder: (_, __) => const ProfileScreen()),
         GoRoute(path: Routes.capture, builder: (_, __) => const CaptureScreen()),
         GoRoute(path: Routes.quality, builder: (_, __) => const QualityCheckScreen()),

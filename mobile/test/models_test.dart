@@ -7,7 +7,10 @@ void main() {
       'id': 'x',
       'is_mock': true,
       'quality': {'status': 'accepted', 'reasons': []},
-      'triage': {'action': 'proceed', 'reasons': ['mock_backend']},
+      'triage': {
+        'action': 'proceed',
+        'reasons': ['mock_backend']
+      },
       'acne': {
         'lesion_count': 1,
         'lesions': [

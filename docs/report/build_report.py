@@ -255,7 +255,9 @@ SECTIONS = {
         "analiz, rutin oluşturma ve kaynaklı açıklama adımlarıyla çalıştırılmıştır. Test görüntüsü olarak GAN ile "
         "üretilmiş, gerçek bir kişiye ait olmayan bir yüz kullanılmış; görüntü depoya eklenmemiştir. Bu görüntüde "
         "akne 'hafif' (model güveni %98), kırışıklık alanı %3 ve göz altı torbası olasılığı %68 bulunmuş; kural "
-        "motoru doğrulanmış katalogdan sabah 6 adımlı ve akşam rutini üretmiştir. Bu tek görüntü sonucu bir "
+        "motoru doğrulanmış katalogdan sabah 6 adımlı ve akşam 5 adımlı rutin üretmiştir. Uygulama; alt gezinme "
+        "çubuklu (Ana sayfa, Rutinim, Asistan, Hesabım) bir ana sayfa, son analiz özeti, rutin ve profil kartları, "
+        "hızlı erişim menüsü, hesap/analiz geçmişi ve çıkış ekranlarıyla tam bir mobil uygulama akışına sahiptir. Bu tek görüntü sonucu bir "
         "doğruluk ölçümü değildir; telefon fotoğraflarında doğrulama test aşamasına bırakılmıştır. Test sırasında "
         "LLM açıklamasının rutin dışındaki katalog ürünlerine atıf yapabildiği görülmüş ve kaynak seçimi yalnızca "
         "kural motorunun seçtiği ürünlerle sınırlandırılmıştır. Model, birleşik "
@@ -392,7 +394,8 @@ FIGURES = {
         ("cv_results.png", "Şekil 2. Görüntü modellerinin baseline/aday ve test karşılaştırması."),
         ("acne_final_confusion_matrix.png", "Şekil 3. Akne V13 modelinin bağımsız test karışıklık matrisi (n=275)."),
         ("abc_comparison.png", "Şekil 4. A/B/C öneri karşılaştırması (30 sentetik senaryo)."),
-        ("sim_screens.jpg", "Şekil 5. iOS simülatöründe uçtan uca test: karşılama, analiz sonuçları ve sabah rutini "
+        ("sim2_screens.jpg", "Şekil 5. iOS simülatöründe uçtan uca test: karşılama, ana sayfa, analiz sonuçları, kaynaklı "
+         "açıklama ve asistan "
          "(GAN ile üretilmiş, gerçek bir kişiye ait olmayan test yüzü)."),
     ],
 }

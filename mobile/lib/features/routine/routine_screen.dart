@@ -250,7 +250,7 @@ class _ExplanationView extends StatelessWidget {
             style: Theme.of(context).textTheme.labelLarge,
           ),
           const SizedBox(height: 8),
-          Text(e.text, key: const Key('explanation-text')),
+          LlmText(e.text, key: const Key('explanation-text')),
           if (e.citations.isNotEmpty) ...[
             const SizedBox(height: 12),
             Text('Kaynaklar', style: Theme.of(context).textTheme.labelLarge),

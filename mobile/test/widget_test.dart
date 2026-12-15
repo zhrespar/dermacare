@@ -10,14 +10,17 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 // 1x1 PNG. Synthetic test image only — never a real face.
-final png = base64Decode(
-    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==');
+final png =
+    base64Decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==');
 
 const analysisJson = {
   'id': 'a1',
   'is_mock': true,
   'quality': {'status': 'accepted', 'reasons': []},
-  'triage': {'action': 'proceed', 'reasons': ['mock_backend']},
+  'triage': {
+    'action': 'proceed',
+    'reasons': ['mock_backend']
+  },
   'acne': {
     'lesion_count': 1,
     'lesions': [
@@ -58,7 +61,10 @@ const recommendationJson = {
   ],
   'skipped_for_compatibility': [],
   'excluded': [
-    {'product_id': 'P2', 'reasons': ['contains_blocked_ingredient:parfum']}
+    {
+      'product_id': 'P2',
+      'reasons': ['contains_blocked_ingredient:parfum']
+    }
   ],
   'pending_rules': [],
   'recommendation_id': 'r1',
@@ -68,8 +74,8 @@ const recommendationJson = {
 class FakeBackend {
   final calls = <String>[];
 
-  http.Response _j(Object body, [int status = 200]) => http.Response(jsonEncode(body), status,
-      headers: {'content-type': 'application/json; charset=utf-8'});
+  http.Response _j(Object body, [int status = 200]) =>
+      http.Response(jsonEncode(body), status, headers: {'content-type': 'application/json; charset=utf-8'});
 
   Future<http.Response> handle(http.Request r) async {
     final key = '${r.method} ${r.url.path}';
@@ -95,7 +101,14 @@ class FakeBackend {
           'disclaimer': 'd',
         }),
       'GET /api/v1/analyses' => _j([
-          {'id': 'a1', 'created_at': '2026-11-23T10:00:00Z', 'status': 'completed', 'is_mock': true, 'triage_action': 'proceed', 'model_versions': {}}
+          {
+            'id': 'a1',
+            'created_at': '2026-11-23T10:00:00Z',
+            'status': 'completed',
+            'is_mock': true,
+            'triage_action': 'proceed',
+            'model_versions': {}
+          }
         ]),
       'DELETE /api/v1/me' => http.Response('', 204),
       _ => _j({'detail': 'not_found'}, 404),
@@ -118,10 +131,13 @@ void main() {
     expect(find.text('DermaCare'), findsOneWidget);
     expect(find.textContaining('teşhisi koymaz'), findsOneWidget);
     expect(find.byKey(const Key('get-started')), findsOneWidget);
+    expect(find.byKey(const Key('have-account')), findsOneWidget);
   });
 
-  testWidgets('full journey: register, profile, photo, results, routine, explanation, history, delete',
-      (t) async {
+  testWidgets('full journey: register, profile, photo, results, routine, explanation, history, delete', (t) async {
+    t.view.physicalSize = const Size(1290, 2796);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
     final be = FakeBackend();
     await t.pumpWidget(DermaCareApp(api: ApiClient(client: MockClient(be.handle), baseUrl: 'http://x')));
 
@@ -157,9 +173,15 @@ void main() {
     expect(find.text('Kaçındığınız içerik: parfum'), findsOneWidget);
 
     await tapAndSettle(t, find.byKey(const Key('next')));
-    expect(find.text('Geçmiş'), findsOneWidget);
+    expect(find.byKey(const Key('dashboard')), findsOneWidget);
+    expect(find.text('Son analizin'), findsOneWidget);
+    expect(find.text('Akşam'), findsOneWidget); // routine summary on the dashboard
+
+    await tapAndSettle(t, find.text('Hesabım').last);
+    expect(find.text('fixture@example.com'), findsOneWidget);
     expect(find.textContaining('deneme verisi'), findsOneWidget);
 
+    await t.scrollUntilVisible(find.byKey(const Key('delete-account')), 200, scrollable: find.byType(Scrollable).last);
     await tapAndSettle(t, find.byKey(const Key('delete-account')));
     await tapAndSettle(t, find.byKey(const Key('confirm-delete')));
     expect(find.byKey(const Key('get-started')), findsOneWidget);

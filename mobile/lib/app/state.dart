@@ -11,6 +11,13 @@ class AppState extends ChangeNotifier {
 
   final ApiClient api;
   Profile profile = Profile();
+  String? email;
+
+  /// True right after registration: profile → capture is the guided first run.
+  bool onboarding = false;
+
+  /// Bottom-navigation tab of the home shell (0 home, 1 routine, 2 assistant, 3 account).
+  int tab = 0;
   Uint8List? photo;
   String photoName = 'face.jpg';
   AnalysisResult? analysis;
@@ -33,6 +40,9 @@ class AppState extends ChangeNotifier {
   void signOut() {
     api.token = null;
     profile = Profile();
+    email = null;
+    onboarding = false;
+    tab = 0;
     photo = null;
     analysis = null;
     recommendation = null;

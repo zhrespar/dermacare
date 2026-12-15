@@ -54,7 +54,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     return PageScaffold(
-      title: 'Geçmiş',
+      title: 'Hesabım',
       action: () {
         app.photo = null;
         app.analysis = null;
@@ -66,6 +66,16 @@ class _HistoryScreenState extends State<HistoryScreen> {
       actionLabel: 'Yeni analiz',
       actionKey: const Key('new-analysis'),
       children: [
+        Card(
+          margin: const EdgeInsets.only(bottom: 4),
+          child: ListTile(
+            leading: const CircleAvatar(
+                backgroundColor: Palette.pink, child: Icon(Symbols.person_rounded, color: Palette.pinkDeep)),
+            title: Text(app.email ?? 'Hesabım'),
+            subtitle: const Text('Verilerin yalnızca senin hesabında saklanır'),
+          ),
+        ),
+        const SectionTitle('Analiz geçmişi'),
         FutureBuilder<List<AnalysisSummary>>(
           future: _items,
           builder: (context, snap) {
@@ -99,6 +109,16 @@ class _HistoryScreenState extends State<HistoryScreen> {
           onPressed: () => context.push(Routes.profile),
           icon: const Icon(Symbols.person_edit_rounded),
           label: const Text('Profilimi düzenle'),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          key: const Key('sign-out'),
+          onPressed: () {
+            app.signOut();
+            context.go(Routes.welcome);
+          },
+          icon: const Icon(Symbols.logout_rounded),
+          label: const Text('Çıkış yap'),
         ),
         const SizedBox(height: 8),
         TextButton(
