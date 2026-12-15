@@ -7,6 +7,7 @@ them. Output is checked (guard.py); on any failure the rule-based template is re
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import re
 
@@ -14,7 +15,7 @@ from app.schemas.explanation import CitationOut, ExplanationMetrics, Explanation
 from app.schemas.recommendation import RankedProduct, RecommendationResponse
 from app.services.analysis import DISCLAIMER
 from app.services.llm.base import LLMProvider, LLMRequest, LLMUnavailable
-from app.services.llm.guard import CITATION_RE, check_output
+from app.services.llm.guard import CITATION_RE, check_output, normalize_citations
 from app.services.rag import Retriever, ScoredChunk, to_citations
 
 PRODUCT_RE = re.compile(r"\{P:([^}]+)\}")
@@ -134,6 +135,7 @@ def explain(
         resp = provider.generate(LLMRequest(system, user, max_output_tokens, temperature))
     except LLMUnavailable:
         return _fallback(rec, language, "llm_unavailable", len(hits))
+    resp = dataclasses.replace(resp, text=normalize_citations(resp.text))
 
     report = check_output(
         resp.text,

@@ -225,6 +225,13 @@ SECTIONS = {
         f"{pct(B['mean_need_coverage'])}, C'de {pct(C['mean_need_coverage'])}; cilt tipi uyumu A'da "
         f"{pct(A['mean_skin_type_match'])}, B'de {pct(B['mean_skin_type_match'])}, C'de "
         f"{pct(C['mean_skin_type_match'])} olarak ölçülmüştür.",
+        "RAG + LLM asistanı (Gemini 3.5 Flash-Lite, 15.12.2026): 100 ürünlük katalog 100 kaynak belgesi olarak "
+        "indekslenmiş; üç kozmetik soru (yağlı/akneli cilt temizleyicisi, göz altı ürünleri, niasinamid içeren "
+        "serum) kaynak atıflı olarak cevaplanmış, cümlelerin tamamı atıflı (atıf oranı 1,0) ve güvenlik bayrağı "
+        "olmadan üretilmiştir; gecikme 0,6–2,3 s, istek başına yaklaşık 1.000 giriş ve 120–180 çıkış tokenı. "
+        "Tıbbi soru (enfeksiyon/ilaç) LLM'e gönderilmeden güvenlik reddiyle karşılanmıştır. Model, birleşik "
+        "atıfları ([S2, S3]) ilk denemede denetimden geçemediği için atıf normalizasyonu eklenmiştir. Bu küçük "
+        "bir işlevsellik testidir; sistematik LLM değerlendirmesi test aşamasına planlanmıştır.",
     ],
     "[Sonuçlar ne anlama geliyor? Hangi yöntem neden daha iyi/kötü? Beklenmeyen bulgular var mı?]": [
         "Akne modelinde iç doğrulamadan (%84,1) bağımsız teste (%77,1) düşüş, doğrulama kümesinin geliştirme "

@@ -8,13 +8,14 @@ that stays with the rule engine.
 
 from __future__ import annotations
 
+import dataclasses
 import re
 
 from app.schemas.assistant import AssistantResponse
 from app.schemas.explanation import CitationOut, ExplanationMetrics
 from app.services.analysis import DISCLAIMER
 from app.services.llm.base import LLMProvider, LLMRequest, LLMUnavailable
-from app.services.llm.guard import CITATION_RE, FORBIDDEN_PATTERNS, check_output
+from app.services.llm.guard import CITATION_RE, FORBIDDEN_PATTERNS, check_output, normalize_citations
 from app.services.rag import Retriever, ScoredChunk, to_citations
 
 # Turkish -> English skincare terms so Turkish questions match the English source records.
@@ -164,6 +165,7 @@ def ask(
         resp = provider.generate(req)
     except LLMUnavailable:
         return fallback("llm_unavailable")
+    resp = dataclasses.replace(resp, text=normalize_citations(resp.text))
 
     report = check_output(resp.text, {c.source_id for c in cites}, set(), set())
     metrics = ExplanationMetrics(
