@@ -149,7 +149,14 @@ class _RoutineScreenState extends State<RoutineScreen> {
         ]),
       ),
       if (steps.any((s) => s.priority != null)) _PriorityStrip(steps: steps, byId: byId),
-      for (final s in steps) _StepCard(step: s, product: byId[s.productId]),
+      for (var i = 0; i < steps.length; i++)
+        _TimelineStep(
+          step: steps[i],
+          product: byId[steps[i].productId],
+          first: i == 0,
+          last: i == steps.length - 1,
+          morning: morning,
+        ),
     ]);
   }
 }
@@ -238,6 +245,89 @@ class _PriorityStrip extends StatelessWidget {
   }
 }
 
+const _action = {
+  'cleanser': 'Yüzünü yıka ve temizle',
+  'treatment': 'Bakım ürününü uygula',
+  'serum': 'Serumu uygula',
+  'eye': 'Göz çevresine sür',
+  'moisturizer': 'Nemlendir',
+  'sunscreen': 'Güneşten koru',
+};
+
+/// One step of the routine drawn as a timeline: glowing numbered node + gradient rail + product card.
+class _TimelineStep extends StatelessWidget {
+  const _TimelineStep({
+    required this.step,
+    required this.product,
+    required this.first,
+    required this.last,
+    required this.morning,
+  });
+  final RoutineStep step;
+  final RankedProduct? product;
+  final bool first, last, morning;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final (icon, color) = _catStyle[step.category] ?? (Symbols.health_and_beauty_rounded, Palette.pink);
+    final glow = step.priority != null ? Palette.pinkDeep : (morning ? Palette.butterDeep : Palette.blueDeep);
+    final rail = LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: morning ? const [Palette.butter, Palette.pink] : const [Palette.babyBlue, Palette.pink],
+    );
+    return IntrinsicHeight(
+      child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        SizedBox(
+          width: 46,
+          child: Stack(alignment: Alignment.topCenter, children: [
+            Positioned(
+              top: first ? 18 : 0,
+              bottom: last ? null : 0,
+              height: last ? 18 : null,
+              child: Container(
+                  width: 4, decoration: BoxDecoration(gradient: rail, borderRadius: BorderRadius.circular(4))),
+            ),
+            Container(
+              margin: const EdgeInsets.only(top: 4),
+              width: 34,
+              height: 34,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.white,
+                border: Border.all(color: glow, width: 2.5),
+                boxShadow: [
+                  BoxShadow(color: glow.withValues(alpha: 0.55), blurRadius: 14, spreadRadius: 1),
+                  BoxShadow(color: color.withValues(alpha: 0.9), blurRadius: 4),
+                ],
+              ),
+              child: Text('${step.step}', style: TextStyle(fontWeight: FontWeight.w800, color: glow, fontSize: 15)),
+            ),
+          ]),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 9, bottom: 6),
+              child: Row(children: [
+                Icon(icon, size: 18, color: glow),
+                const SizedBox(width: 6),
+                Text(_action[step.category] ?? l.label(l.categories, step.category),
+                    style: t.titleSmall?.copyWith(color: Palette.ink)),
+              ]),
+            ),
+            _StepCard(step: step, product: product),
+            const SizedBox(height: 6),
+          ]),
+        ),
+      ]),
+    );
+  }
+}
+
 class _StepCard extends StatelessWidget {
   const _StepCard({required this.step, required this.product});
   final RoutineStep step;
@@ -269,15 +359,6 @@ class _StepCard extends StatelessWidget {
                       fit: BoxFit.contain,
                       errorBuilder: (_, __, ___) => Icon(icon, color: Palette.ink, size: 26),
                     ),
-            ),
-            Positioned(
-              right: -6,
-              top: -6,
-              child: CircleAvatar(
-                radius: 11,
-                backgroundColor: Palette.pinkDeep,
-                child: Text('${step.step}', style: const TextStyle(fontSize: 11, color: Colors.white)),
-              ),
             ),
           ]),
           const SizedBox(width: 14),

@@ -1,4 +1,3 @@
-
 from app.services.analysis import regions as rg
 
 

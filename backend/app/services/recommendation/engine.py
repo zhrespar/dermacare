@@ -54,7 +54,11 @@ def derive_needs(req: RecommendationRequest) -> list[str]:
     if f:
         if f.acne_severity is not None:
             needs.append("acne_care")
-        if f.wrinkle_area_ratio is not None and f.wrinkle_area_ratio > 0:
+        wr_score = f.scores.get("wrinkles") if f.scores else None
+        if wr_score is not None:
+            if wr_score >= WRINKLE_NEED_MIN_SCORE:  # "low" band (0-24) is not a care need
+                needs.append("wrinkle_care")
+        elif f.wrinkle_area_ratio is not None and f.wrinkle_area_ratio > 0:
             needs.append("wrinkle_care")
         if f.under_eye_present:
             needs.append("under_eye_care")
@@ -68,6 +72,7 @@ def derive_needs(req: RecommendationRequest) -> list[str]:
 # Importance of each need for THIS user (0-100). Image needs use the shared finding score;
 # stated goals without an image finding get a fixed weight; daily SPF is always relevant.
 GOAL_WEIGHT, SUN_WEIGHT = 45.0, 35.0
+WRINKLE_NEED_MIN_SCORE = 25  # PROVISIONAL: start of the shared 'medium' band
 _IMAGES = Path(__file__).resolve().parents[2] / "data" / "product_images.json"
 
 
@@ -191,7 +196,8 @@ def recommend(req: RecommendationRequest, catalog: list[ProductIn]) -> Recommend
                 breakdown=bd,
                 reasons=why,
                 matched_needs=matched,
-                key_ingredient_hits=hits_ing,
+                # rule-matched actives first; else the product's own verified key ingredients
+                key_ingredient_hits=hits_ing or list(prod.key_ingredients)[:3],
             )
         )
 
