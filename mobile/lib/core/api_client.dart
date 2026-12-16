@@ -77,8 +77,12 @@ class ApiClient {
   Future<Explanation> explain(RecommendationResult rec, {String language = 'tr'}) async =>
       Explanation.fromJson(await _post('/api/v1/explanations', {'recommendation': rec.raw, 'language': language}));
 
-  Future<AssistantAnswer> ask(String question, {String language = 'tr'}) async =>
-      AssistantAnswer.fromJson(await _post('/api/v1/assistant/ask', {'question': question, 'language': language}));
+  Future<AssistantAnswer> ask(String question, {String language = 'tr', List<String> history = const []}) async =>
+      AssistantAnswer.fromJson(await _post('/api/v1/assistant/ask', {
+        'question': question,
+        'language': language,
+        if (history.isNotEmpty) 'history': history.length > 3 ? history.sublist(history.length - 3) : history,
+      }));
 
   // ---- helpers ---------------------------------------------------------------
 

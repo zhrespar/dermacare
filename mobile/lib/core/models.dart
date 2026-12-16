@@ -211,7 +211,11 @@ class AssistantAnswer {
         answer = j['answer'] as String,
         citations = (j['citations'] as List).map((e) => Citation.fromJson(e as Map<String, dynamic>)).toList(),
         provider = j['provider'] as String,
-        fallbackReason = j['fallback_reason'] as String?;
+        fallbackReason = j['fallback_reason'] as String?,
+        actions = _strs(j['actions']);
+
+  /// complete_profile | start_analysis | build_routine: screens the app should offer next.
+  final List<String> actions;
 
   /// llm_grounded | retrieval_only | safety_refusal
   final String mode;

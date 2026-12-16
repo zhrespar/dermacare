@@ -111,7 +111,7 @@ class _RoutineScreenState extends State<RoutineScreen> {
             child: Text(_explaining ? 'Hazırlanıyor…' : 'Açıklamayı göster'),
           )
         else
-          _ExplanationView(app.explanation!),
+          _ExplanationView(app.explanation!, morning: r.morningRoutine, evening: r.eveningRoutine, byId: byId),
       ],
     );
   }
@@ -411,39 +411,190 @@ class _StepCard extends StatelessWidget {
   }
 }
 
+/// "Neden bu ürünler?": one collapsible card per routine step (Sabah 1, Sabah 2 …).
+/// Each card shows the rule-engine reason; LLM sentences that mention that product are attached
+/// to it, the remaining sentences go into a short "Genel özet" card. Sources stay folded.
 class _ExplanationView extends StatelessWidget {
-  const _ExplanationView(this.e);
+  const _ExplanationView(this.e, {required this.morning, required this.evening, required this.byId});
   final Explanation e;
+  final List<RoutineStep> morning, evening;
+  final Map<String, RankedProduct> byId;
+
+  static final _cite = RegExp(r'\s*\[S\d+(?:,\s*S\d+)*\]');
+
+  List<String> _sentences() => e.text
+      .replaceAll('**', '')
+      .split(RegExp(r'(?<=[.!?])\s+|\n+'))
+      .map((x) => x.replaceAll(_cite, '').replaceAll(RegExp(r'^[-•*]\s*'), '').trim())
+      .where((x) => x.length > 3)
+      .toList();
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(
-            e.mode == 'llm_grounded' ? 'Kaynaklara dayalı açıklama' : 'Kural tabanlı açıklama',
-            style: Theme.of(context).textTheme.labelLarge,
+    final sents = _sentences();
+    final used = <String>{};
+    List<String> about(RankedProduct? p) {
+      if (p == null) return const [];
+      // match on the product's own name (brand alone is shared by several products)
+      final key = p.name.split(' ').take(3).join(' ').toLowerCase();
+      final hit = sents.where((x) => x.toLowerCase().contains(key)).toList();
+      used.addAll(hit);
+      return hit;
+    }
+
+    final cards = <Widget>[
+      for (final (label, steps, tone) in [('Sabah', morning, Palette.butter), ('Akşam', evening, Palette.babyBlue)])
+        for (final s in steps)
+          _WhyTile(
+            title: '$label ${s.step}',
+            step: s,
+            product: byId[s.productId],
+            extra: about(byId[s.productId]),
+            tone: tone,
           ),
-          const SizedBox(height: 8),
-          LlmText(e.text, key: const Key('explanation-text')),
-          if (e.citations.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            Text('Kaynaklar', style: Theme.of(context).textTheme.labelLarge),
+    ];
+    final general = sents.where((x) => !used.contains(x)).take(4).toList();
+    return Column(key: const Key('explanation-text'), crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(
+        e.mode == 'llm_grounded'
+            ? 'Bir adıma dokun, o ürünü neden seçtiğimizi gör.'
+            : 'Bir adıma dokun, gerekçesini gör (kural tabanlı açıklama).',
+        style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Palette.inkSoft),
+      ),
+      const SizedBox(height: 10),
+      ...cards,
+      if (general.isNotEmpty)
+        _Fold(
+          icon: Symbols.auto_awesome_rounded,
+          title: 'Genel özet',
+          tone: Palette.pinkSoft,
+          children: [for (final g in general) _Bullet(g)],
+        ),
+      if (e.citations.isNotEmpty)
+        _Fold(
+          icon: Symbols.menu_book_rounded,
+          title: 'Kaynaklar (${e.citations.length})',
+          tone: Palette.matcha,
+          children: [
             for (final c in e.citations)
               Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: SelectableText('[${c.sourceId}] ${c.title} — ${c.publisher}\n${c.sourceUrl}'),
+                padding: const EdgeInsets.only(bottom: 6),
+                child: SelectableText('[${c.sourceId}] ${c.title} — ${c.publisher}\n${c.sourceUrl}',
+                    style: Theme.of(context).textTheme.bodySmall),
               ),
-          ] else
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Text(
-                'Bu açıklama kuralların gerekçelerinden oluşturuldu; dış kaynak kullanılmadı.',
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-            ),
+          ],
+        ),
+    ]);
+  }
+}
+
+class _Bullet extends StatelessWidget {
+  const _Bullet(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Padding(
+            padding: EdgeInsets.only(top: 7, right: 8),
+            child: Icon(Icons.circle, size: 7, color: Palette.pinkDeep),
+          ),
+          Expanded(child: Text(text, style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.4))),
         ]),
+      );
+}
+
+class _Fold extends StatelessWidget {
+  const _Fold({required this.icon, required this.title, required this.tone, required this.children});
+  final IconData icon;
+  final String title;
+  final Color tone;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => Card(
+        margin: const EdgeInsets.only(bottom: 10),
+        clipBehavior: Clip.antiAlias,
+        child: Theme(
+          data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+          child: ExpansionTile(
+            leading: Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(color: tone, borderRadius: BorderRadius.circular(12)),
+              child: Icon(icon, size: 20, color: Palette.ink),
+            ),
+            title: Text(title, style: Theme.of(context).textTheme.titleSmall),
+            childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            expandedCrossAxisAlignment: CrossAxisAlignment.start,
+            children: children,
+          ),
+        ),
+      );
+}
+
+class _WhyTile extends StatelessWidget {
+  const _WhyTile(
+      {required this.title, required this.step, required this.product, required this.extra, required this.tone});
+  final String title;
+  final RoutineStep step;
+  final RankedProduct? product;
+  final List<String> extra;
+  final Color tone;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final (icon, _) = _catStyle[step.category] ?? (Symbols.health_and_beauty_rounded, Palette.pink);
+    return Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      clipBehavior: Clip.antiAlias,
+      child: Theme(
+        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+        child: ExpansionTile(
+          leading: Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(color: tone, borderRadius: BorderRadius.circular(12)),
+            child: Icon(icon, size: 21, color: Palette.ink),
+          ),
+          title: Row(children: [
+            Text(title, style: t.labelLarge?.copyWith(color: Palette.pinkDeep)),
+            if (step.priority != null) ...[
+              const SizedBox(width: 6),
+              const Icon(Symbols.star_rounded, size: 16, color: Palette.butterDeep, fill: 1),
+            ],
+          ]),
+          subtitle: Text('${product?.brand ?? ''} ${product?.name ?? ''}'.trim(),
+              style: t.titleSmall, maxLines: 2, overflow: TextOverflow.ellipsis),
+          childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+          expandedCrossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _Bullet(whyText(step, product)),
+            for (final x in extra.take(2)) _Bullet(x),
+            if (step.keyIngredients.isNotEmpty) ...[
+              const SizedBox(height: 2),
+              Wrap(spacing: 6, runSpacing: 6, children: [
+                for (final k in step.keyIngredients.take(3))
+                  Chip(
+                    label: Text(_ing(k)),
+                    visualDensity: VisualDensity.compact,
+                    backgroundColor: Palette.pinkSoft,
+                    side: BorderSide.none,
+                  ),
+              ]),
+            ],
+            if (step.usageInstructions != null) ...[
+              const SizedBox(height: 8),
+              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                const Icon(Symbols.touch_app_rounded, size: 18, color: Palette.inkSoft),
+                const SizedBox(width: 6),
+                Expanded(child: Text(step.usageInstructions!, style: t.bodyMedium?.copyWith(color: Palette.inkSoft))),
+              ]),
+            ],
+          ],
+        ),
       ),
     );
   }
