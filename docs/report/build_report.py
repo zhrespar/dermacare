@@ -282,7 +282,15 @@ SECTIONS = {
         "Serbest lisanslı birkaç stok portre ile yapılan işlevsel denemede kapı; aşağı bakan, yan dönük ve gözlüklü "
         "görüntüleri reddetmiş, cepheden çekilmiş görüntüleri kabul etmiştir. Bu görüntüler rapora ve depoya "
         "eklenmemiştir; bu deneme bir doğruluk ölçümü değildir. Ürün kartlarındaki görseller, 98 ürünün 67'sinde "
-        "doğrulanmış kaynak sayfasındaki üretici görselinden alınmış; diğerlerinde kategori simgesi kullanılmıştır.",
+        "doğrulanmış kaynak sayfasındaki üretici görselinden alınmış; diğerlerinde kategori simgesi kullanılmıştır. "
+        "Rutin, adım adım ilerleyen bir zaman çizelgesi olarak gösterilir (temizleme → bakım → serum → göz → "
+        "nemlendirme → güneş koruma); 'Neden bu ürünler?' bölümü her adım için açılır bir kutu sunar ve gerekçe, "
+        "ürünün doğrulanmış etken maddeleri ve kullanım talimatından oluşur. Düşük banttaki (0–24) kırışıklık skoru "
+        "artık bakım ihtiyacı sayılmaz. Asistan aynı sohbetteki önceki soruları, kullanıcının cilt profilini, son "
+        "analiz skorlarını ve mevcut rutinini bağlam olarak alır; 'bana hangisi uygun?' gibi takip sorularını "
+        "kaynaklardaki ürünler arasından profile göre yanıtlar, kaçınılan içerikleri önermez. Profil, analiz veya "
+        "rutin eksikse cevapla birlikte ilgili ekrana (profil formu, yüz analizi, rutin oluşturma) yönlendiren "
+        "düğmeler gösterilir. Kaynak dışı ürün uydurma ve tıbbi soru yasağı değişmemiştir.",
     ],
     "[Sonuçlar ne anlama geliyor? Hangi yöntem neden daha iyi/kötü? Beklenmeyen bulgular var mı?]": [
         "Akne modelinde iç doğrulamadan (%84,1) bağımsız teste (%77,1) düşüş, doğrulama kümesinin geliştirme "
@@ -418,8 +426,10 @@ FIGURES = {
          "açıklama ve asistan "
          "(GAN ile üretilmiş, gerçek bir kişiye ait olmayan test yüzü)."),
         ("sim3_screens.jpg", "Şekil 6. Güncel sürüm (16.12.2026): yüz içermeyen fotoğrafın kalite kapısında reddi, "
-         "ortak 0–100 skor ve bölgesel özet, öncelikli 3 ürün, ürün görseli ve kısa gerekçeli sabah rutini "
+         "ortak 0–100 skor ve bölgesel özet, öncelikli 3 ürün ve ürün görselli zaman çizelgesi biçiminde sabah rutini "
          "(yüz içeren fotoğraf alanı gizlilik için şekle alınmamıştır)."),
+        ("sim4_screens.jpg", "Şekil 7. Rutin adımı başına açılır gerekçe kutuları (etken madde ve kullanım) ve önceki soruyu "
+         "hatırlayıp kullanıcının cilt profiline göre kaynaklı cevap veren asistan."),
     ],
 }
 
