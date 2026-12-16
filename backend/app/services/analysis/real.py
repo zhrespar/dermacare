@@ -19,7 +19,7 @@ from __future__ import annotations
 import io
 import threading
 import uuid
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from app.schemas.analysis import (
@@ -156,6 +156,7 @@ def run_real_analysis(data: bytes, models_dir: str | Path) -> AnalysisResponse:
     from PIL import Image, ImageOps
 
     from ml.inference.undereye_inference import predict_batch
+    from ml.preprocessing.quality import DEFAULT_QUALITY_THRESHOLDS as DEFAULT_QUALITY
     from ml.preprocessing.quality import compute_metrics, decide_quality
 
     aid = str(uuid.uuid4())
@@ -192,7 +193,12 @@ def run_real_analysis(data: bytes, models_dir: str | Path) -> AnalysisResponse:
         box = (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1)
     bgr = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
     metrics = compute_metrics(bgr, box, 1 if box else 0)
-    rep = decide_quality(metrics)
+    sharp = rg.eye_sharpness(cls, cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY))
+    if sharp is not None:
+        # Whole-face Laplacian variance flags smooth (or made-up) skin as blurry; measure focus
+        # on the eye/brow area at a fixed scale instead.
+        metrics = replace(metrics, blur_score=sharp)
+    rep = decide_quality(metrics, rg.quality_thresholds() if sharp is not None else DEFAULT_QUALITY)
     reasons = list(rep.reasons)
     if box is not None and rep.status.value != "out_of_scope":
         # Proposal: eyes/under-eye visible, no hair/glasses occlusion, frontal pose, even light.

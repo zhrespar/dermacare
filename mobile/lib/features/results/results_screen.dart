@@ -24,7 +24,7 @@ class ResultsScreen extends StatelessWidget {
     if (a == null) {
       return PageScaffold(
         title: 'Sonuçlar',
-        action: () => context.go(Routes.capture),
+        action: () => context.push(Routes.capture),
         actionLabel: 'Fotoğraf çek',
         children: const [Text('Henüz analiz yok.')],
       );

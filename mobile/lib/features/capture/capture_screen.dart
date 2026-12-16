@@ -41,7 +41,12 @@ class _CaptureScreenState extends State<CaptureScreen> {
     final app = AppScope.of(context);
     return PageScaffold(
       title: 'Yüz fotoğrafı',
-      action: app.photo == null ? null : () => context.push(Routes.quality),
+      action: app.photo == null
+          ? null
+          : () {
+              app.setPhoto(app.photo!, app.photoName); // always re-run the check on this photo
+              context.push(Routes.quality);
+            },
       actionLabel: 'Analiz et',
       showDisabledAction: true,
       children: [

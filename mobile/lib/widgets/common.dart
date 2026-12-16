@@ -34,14 +34,24 @@ class PageScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(title), actions: [
-        IconButton(
-          key: const Key('open-assistant'),
-          tooltip: 'Asistana sor',
-          icon: const Icon(Symbols.chat_bubble_rounded, color: Palette.pinkDeep),
-          onPressed: () => context.push(Routes.assistant),
-        ),
-      ]),
+      appBar: AppBar(
+          title: Text(title),
+          leading: GoRouterState.of(context).matchedLocation == Routes.home
+              ? null
+              : IconButton(
+                  key: const Key('back'),
+                  tooltip: 'Geri',
+                  icon: const Icon(Symbols.arrow_back_ios_new_rounded),
+                  onPressed: () => context.canPop() ? context.pop() : context.go(Routes.home),
+                ),
+          actions: [
+            IconButton(
+              key: const Key('open-assistant'),
+              tooltip: 'Asistana sor',
+              icon: const Icon(Symbols.chat_bubble_rounded, color: Palette.pinkDeep),
+              onPressed: () => context.push(Routes.assistant),
+            ),
+          ]),
       body: SafeArea(
         child: ListView(padding: const EdgeInsets.fromLTRB(20, 12, 20, 24), children: children),
       ),

@@ -10,7 +10,7 @@ frozen before the final test).
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 
@@ -35,12 +35,53 @@ class UsabilityThresholds:
 
 DEFAULT_USABILITY = UsabilityThresholds()
 
+# Focus threshold for eye_sharpness(): sharp selfies measured 72-970, the same photos with a
+# 1.5 px Gaussian blur measured <= 13.
+EYE_SHARPNESS_MIN = 30.0
+
+
+def eye_sharpness(cls: np.ndarray, gray: np.ndarray, width: int = 400) -> float | None:
+    """Laplacian variance of the eye/brow area resized to a fixed width (scale independent)."""
+    import cv2
+
+    ys, xs = np.nonzero(np.isin(cls, (L_EYE, R_EYE, L_BROW, R_BROW)))
+    if len(xs) < 50:
+        return None
+    crop = gray[ys.min() : ys.max() + 1, xs.min() : xs.max() + 1]
+    h = max(1, round(width * crop.shape[0] / crop.shape[1]))
+    crop = cv2.resize(crop, (width, h), interpolation=cv2.INTER_AREA)
+    return float(cv2.Laplacian(crop, cv2.CV_64F).var())
+
+
+def quality_thresholds():
+    from ml.preprocessing.quality import DEFAULT_QUALITY_THRESHOLDS
+
+    return replace(DEFAULT_QUALITY_THRESHOLDS, min_blur=EYE_SHARPNESS_MIN, version="0.2.0-eye-focus")
+
 
 def _centre(mask: np.ndarray) -> tuple[float, float] | None:
     ys, xs = np.nonzero(mask)
     if len(xs) == 0:
         return None
     return float(xs.mean()), float(ys.mean())
+
+
+def _eye_centres(eyes: np.ndarray) -> tuple[tuple[float, float], tuple[float, float]] | None:
+    """Centres of the two eyes, split by position (image-left, image-right).
+
+    The parser's left/right eye labels are sometimes swapped or mixed on close-up selfies,
+    so pose is measured from all eye pixels clustered into two groups along x (1-D k-means).
+    """
+    ys, xs = np.nonzero(eyes)
+    if len(xs) < 2:
+        return None
+    a, b = float(xs.min()), float(xs.max())
+    for _ in range(10):
+        left = np.abs(xs - a) <= np.abs(xs - b)
+        if left.all() or not left.any():
+            return None
+        a, b = float(xs[left].mean()), float(xs[~left].mean())
+    return (a, float(ys[left].mean())), (b, float(ys[~left].mean()))
 
 
 def usability_issues(
@@ -68,8 +109,9 @@ def usability_issues(
         if hair + skin and hair / (hair + skin) > t.max_forehead_hair:
             reasons.append("hair_covers_face")
 
-    cl, cr, cn = _centre(le), _centre(re_), _centre(cls == NOSE)
-    if cl and cr and cn:
+    pair, cn = _eye_centres(le | re_), _centre(cls == NOSE)
+    if pair and cn:
+        cl, cr = pair
         dist = max(1.0, abs(cl[0] - cr[0]))
         if abs(cn[0] - (cl[0] + cr[0]) / 2) / dist > t.max_yaw:
             reasons.append("head_not_frontal")

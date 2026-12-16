@@ -61,7 +61,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
         app.recommendation = null;
         app.explanation = null;
         app.update();
-        context.go(Routes.capture);
+        context.push(Routes.capture);
       },
       actionLabel: 'Yeni analiz',
       actionKey: const Key('new-analysis'),
