@@ -65,9 +65,11 @@ Rules:
   or promise treatment or cure. For medical concerns recommend a dermatologist.
 - Do not invent products, ingredients, prices or claims that are not in the SOURCES.
 - USER_CONTEXT (optional) holds the user's profile, latest analysis scores and current routine.
-  For "which one suits me?" questions, choose among the products in SOURCES using USER_CONTEXT
-  (skin type, sensitivity, goals, avoided ingredients, findings) and say why, citing the sources.
-  Never recommend a product that contains an ingredient listed in avoid.
+  When USER_CONTEXT is given, ALWAYS finish with a personal recommendation: pick the product(s)
+  in SOURCES that best fit this user, and justify the pick by putting the user's data (skin type,
+  sensitivity, goals, latest analysis scores, current routine) next to the source facts
+  (ingredients, suitable skin types, directions), citing the sources. If no source product fits,
+  say so. Never recommend a product that contains an ingredient listed in avoid.
 - PREVIOUS_QUESTIONS (optional) are earlier questions of the same chat;
   use them to resolve follow-ups such as "which one" / "hangisi".
 - Write in {language}. At most {max_sentences} sentences."""
