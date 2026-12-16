@@ -417,6 +417,9 @@ FIGURES = {
         ("sim2_screens.jpg", "Şekil 5. iOS simülatöründe uçtan uca test: karşılama, ana sayfa, analiz sonuçları, kaynaklı "
          "açıklama ve asistan "
          "(GAN ile üretilmiş, gerçek bir kişiye ait olmayan test yüzü)."),
+        ("sim3_screens.jpg", "Şekil 6. Güncel sürüm (16.12.2026): yüz içermeyen fotoğrafın kalite kapısında reddi, "
+         "ortak 0–100 skor ve bölgesel özet, öncelikli 3 ürün, ürün görseli ve kısa gerekçeli sabah rutini "
+         "(yüz içeren fotoğraf alanı gizlilik için şekle alınmamıştır)."),
     ],
 }
 
