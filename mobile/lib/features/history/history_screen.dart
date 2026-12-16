@@ -50,6 +50,21 @@ class _HistoryScreenState extends State<HistoryScreen> {
     }
   }
 
+  Future<void> _open(String id) async {
+    final app = AppScope.of(context);
+    try {
+      final a = await app.api.analysisById(id);
+      app.photo = null; // photos are never stored
+      app.analysis = a;
+      app.recommendation = null;
+      app.explanation = null;
+      app.update();
+      if (mounted) context.push(Routes.results);
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(errorText(e))));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
@@ -61,7 +76,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
         app.recommendation = null;
         app.explanation = null;
         app.update();
-        context.go(Routes.capture);
+        context.push(Routes.capture);
       },
       actionLabel: 'Yeni analiz',
       actionKey: const Key('new-analysis'),
@@ -99,6 +114,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     ),
                     subtitle: Text(l.label(l.triageTitles, a.triageAction) + (a.isMock ? ' · deneme verisi' : '')),
                     trailing: const Icon(Symbols.chevron_right_rounded, color: Palette.inkSoft),
+                    onTap: () => _open(a.id),
                   ),
                 ),
             ]);

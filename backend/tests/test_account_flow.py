@@ -118,6 +118,10 @@ def test_analysis_stored_only_when_logged_in(db_client):
     r = c.post("/api/v1/analyses", files={"image": ("f.png", PNG, "image/png")}, headers=h)
     hist = c.get("/api/v1/analyses", headers=h).json()
     assert len(hist) == 1 and hist[0]["id"] == r.json()["id"] and hist[0]["is_mock"] is True
+    again = c.get(f"/api/v1/analyses/{hist[0]['id']}", headers=h)
+    assert again.status_code == 200 and again.json() == r.json()
+    other = _register(c, email="other@example.com")
+    assert c.get(f"/api/v1/analyses/{hist[0]['id']}", headers=other).status_code == 404
 
 
 def test_catalog_validation_rules():

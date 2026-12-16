@@ -58,6 +58,12 @@ class ApiClient {
     return AnalysisResult.fromJson(_json(res));
   }
 
+  /// A stored analysis of the signed-in user, as returned when it was made (without the photo).
+  Future<AnalysisResult> analysisById(String id) async {
+    final res = await _client.get(_u('/api/v1/analyses/$id'), headers: _auth);
+    return AnalysisResult.fromJson(_json(res));
+  }
+
   Future<List<AnalysisSummary>> history() async {
     final res = await _client.get(_u('/api/v1/analyses'), headers: _auth);
     if (res.statusCode != 200) throw ApiException(res.statusCode, res.body);

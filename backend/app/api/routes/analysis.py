@@ -9,6 +9,8 @@ from app.models import Analysis
 from app.schemas.account import AnalysisSummary
 from app.schemas.analysis import AnalysisResponse
 from app.services.analysis import AnalysisBackendUnavailable, run_analysis
+from app.services.analysis import regions as rg
+from app.services.analysis.mock import DISCLAIMER
 
 router = APIRouter(prefix="/analyses", tags=["analysis"])
 
@@ -32,21 +34,26 @@ async def create_analysis(image: UploadFile, db: DB, user: OptionalUser) -> Anal
     except AnalysisBackendUnavailable:
         raise HTTPException(status_code=503, detail="model_backend_not_available") from None
     if user is not None:
+        rid = uuid.uuid4()
+        res.id = str(rid)
         row = Analysis(
-            id=uuid.uuid4(),
+            id=rid,
             user_id=user.id,
             status=_STATUS[res.triage.action],
             is_mock=res.is_mock,
             acne=res.acne.model_dump() if res.acne else None,
             wrinkles=res.wrinkles.model_dump() if res.wrinkles else None,
             under_eye=res.under_eye.model_dump() if res.under_eye else None,
-            # finding scores ride along in the triage JSON column (no schema migration needed)
-            triage={**res.triage.model_dump(), "scores": {k: v.score for k, v in res.scores.items()}},
+            # finding scores and the full response (for reopening from history) ride along here
+            triage={
+                **res.triage.model_dump(),
+                "scores": {k: v.score for k, v in res.scores.items()},
+                "full": res.model_dump(mode="json"),
+            },
             model_versions=res.model_versions,
         )
         db.add(row)
         db.commit()
-        res.id = str(row.id)
     return res
 
 
@@ -66,3 +73,34 @@ def history(user: CurrentUser, db: DB) -> list[AnalysisSummary]:
         )
         for a in rows
     ]
+
+
+@router.get("/{analysis_id}", response_model=AnalysisResponse)
+def get_analysis(analysis_id: str, user: CurrentUser, db: DB) -> AnalysisResponse:
+    """Reopen a stored analysis (only the owner). Older rows without the full JSON are rebuilt."""
+    try:
+        aid = uuid.UUID(analysis_id)
+    except ValueError:
+        raise HTTPException(status_code=404, detail="analysis_not_found") from None
+    a = db.get(Analysis, aid)
+    if a is None or a.user_id != user.id:
+        raise HTTPException(status_code=404, detail="analysis_not_found")
+    t = dict(a.triage or {})
+    if "full" in t:
+        return AnalysisResponse.model_validate({**t["full"], "id": str(a.id)})
+    scores = t.pop("scores", {}) or {}
+    action = t.get("action", "proceed")
+    return AnalysisResponse.model_validate(
+        {
+            "id": str(a.id),
+            "is_mock": a.is_mock,
+            "quality": {"status": "retake" if action == "retake" else "accepted", "reasons": []},
+            "triage": {"action": action, "reasons": t.get("reasons", [])},
+            "acne": a.acne,
+            "wrinkles": a.wrinkles,
+            "under_eye": a.under_eye,
+            "scores": {k: {"score": int(v), "level": rg.level(int(v))} for k, v in scores.items()},
+            "model_versions": a.model_versions or {},
+            "disclaimer": DISCLAIMER,
+        }
+    )
