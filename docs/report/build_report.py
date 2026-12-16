@@ -125,7 +125,21 @@ SECTIONS = {
     "[Mümkünse bir mimari diyagramı veya işlem akışı ekleyiniz.]": [
         "Sistem mimarisi Şekil 1'de verilmiştir. Mobil istemci Flutter ile, sunucu FastAPI (Python) ile, veri "
         "katmanı PostgreSQL + pgvector ile geliştirilmiştir. Görüntü önce biçim kontrolünden, ardından SegFormer "
-        "yüz ayrıştırma ve OpenCV ölçümleriyle (bulanıklık, parlaklık, yüz alanı) kalite kontrolünden geçer.",
+        "yüz ayrıştırma ve OpenCV ölçümleriyle (bulanıklık, parlaklık, yüz alanı) kalite kontrolünden geçer. "
+        "Kullanılabilirlik kapısı, ayrıştırma haritasından gözlerin ve göz altının görünürlüğünü, gözlüğü, alnı "
+        "örten saçı, başın yatay dönüşünü ve yana eğikliğini, yüz derisinin parlaklığını ve sol/sağ ışık farkını "
+        "ölçer; herhangi biri eşiği aşarsa modeller hiç çalıştırılmaz ve kullanıcıdan gerekçesiyle yeniden çekim "
+        "istenir. Eşikler geçicidir ve yalnızca birkaç örnek görüntüyle ayarlanmıştır.",
+        "Bölgesel analiz ve ortak skor: yüz ayrıştırma haritasından alın, burun, sol/sağ yanak, çene ve iki göz "
+        "altı bölgesi çıkarılır. Her bölge için kırışıklık maskesinin kapladığı deri oranı ve akne modelinin "
+        "uzamsal dikkatinin yüz içindeki payı raporlanır (lezyon dedektörü bulunmadığından akne için bölgesel "
+        "lezyon sayısı verilmez). Üç bulgu tek bir 0–100 ölçeğiyle gösterilir: akne = 12,5 + 25·E (E: ACNE04 "
+        "beklenen derece), kırışıklık = min(100, alan oranı / 0,08 · 100), göz altı = kalibre olasılık · 100; "
+        "seviye bantları tüm modellerde aynıdır (0–24 düşük, 25–49 orta, 50–74 yüksek, 75–100 çok yüksek). Bu "
+        "skor bir doğruluk veya model güveni ölçüsü değil, bulgunun büyüklüğünü ifade eder ve eşikleri geçicidir. "
+        "Öneri motoru, her rutinde bu skorlar ve kullanıcı hedefleriyle ağırlıklandırılmış en önemli 3 adımı "
+        "işaretler; her ürün için hedeflenen ihtiyaç, ilgili etken madde ve cilt tipi uyumundan oluşan kısa bir "
+        "gerekçe gösterilir. LLM açıklaması ve RAG yalnızca bu skor ve sıralamayı aktarır, değiştiremez.",
         "Modeller: (i) Akne – V13 Global-Local ConvNeXt-Tiny (28,5 M parametre), 224×224 giriş, ImageNet "
         "normalizasyonu; alternatif olarak çapraz entropili ConvNeXt-Tiny (CE) karşılaştırılmıştır. (ii) Göz altı "
         "– ConvNeXt-Tiny (27,8 M parametre), ikili çıktı + Platt kalibrasyonu p = σ(0,842·z − 0,586), karar eşiği "
@@ -254,7 +268,7 @@ SECTIONS = {
         "bağlanarak kayıt/giriş, cilt profili, galeriden fotoğraf seçimi, kalite kontrolü, üç görüntü modeliyle "
         "analiz, rutin oluşturma ve kaynaklı açıklama adımlarıyla çalıştırılmıştır. Test görüntüsü olarak GAN ile "
         "üretilmiş, gerçek bir kişiye ait olmayan bir yüz kullanılmış; görüntü depoya eklenmemiştir. Bu görüntüde "
-        "akne 'hafif' (model güveni %98), kırışıklık alanı %3 ve göz altı torbası olasılığı %68 bulunmuş; kural "
+        "akne 'hafif', kırışıklık alanı %3 ve göz altı torbası olasılığı %68 bulunmuş; kural "
         "motoru doğrulanmış katalogdan sabah 6 adımlı ve akşam 5 adımlı rutin üretmiştir. Uygulama; alt gezinme "
         "çubuklu (Ana sayfa, Rutinim, Asistan, Hesabım) bir ana sayfa, son analiz özeti, rutin ve profil kartları, "
         "hızlı erişim menüsü, hesap/analiz geçmişi ve çıkış ekranlarıyla tam bir mobil uygulama akışına sahiptir. Bu tek görüntü sonucu bir "
@@ -263,6 +277,12 @@ SECTIONS = {
         "kural motorunun seçtiği ürünlerle sınırlandırılmıştır. Model, birleşik "
         "atıfları ([S2, S3]) ilk denemede denetimden geçemediği için atıf normalizasyonu eklenmiştir. Bu küçük "
         "bir işlevsellik testidir; daha geniş LLM değerlendirmesi test aşamasına planlanmıştır.",
+        "Güncelleme (16.12.2026): kırışıklık U-Net'inin Apple MPS (GPU) üzerinde çalıştırılmasıyla tam analiz "
+        "süresi yerel makinede CPU'daki 40–60 saniyeden yaklaşık 2,5–3 saniyeye inmiş, maskeler değişmemiştir. "
+        "Serbest lisanslı birkaç stok portre ile yapılan işlevsel denemede kapı; aşağı bakan, yan dönük ve gözlüklü "
+        "görüntüleri reddetmiş, cepheden çekilmiş görüntüleri kabul etmiştir. Bu görüntüler rapora ve depoya "
+        "eklenmemiştir; bu deneme bir doğruluk ölçümü değildir. Ürün kartlarındaki görseller, 98 ürünün 67'sinde "
+        "doğrulanmış kaynak sayfasındaki üretici görselinden alınmış; diğerlerinde kategori simgesi kullanılmıştır.",
     ],
     "[Sonuçlar ne anlama geliyor? Hangi yöntem neden daha iyi/kötü? Beklenmeyen bulgular var mı?]": [
         "Akne modelinde iç doğrulamadan (%84,1) bağımsız teste (%77,1) düşüş, doğrulama kümesinin geliştirme "

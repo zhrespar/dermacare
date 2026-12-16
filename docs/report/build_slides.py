@@ -35,7 +35,7 @@ T = {
  6: {"Text 5": "Baseline ile karşılaştırma ve güven aralıklarıyla; hiçbir modelde %95 hedefine ulaşılmadı.",
      "Text 11": f"Akne test: doğruluk %77,1 (GA %72,0–81,8), QWK 0,860, tüm hatalar ±1 derece\nGöz altı: makro F1 %78,3 vs baseline %44,4; AUC %90,8\nKırışıklık: Dice %64,3 (doğrulama %72,1)\nA/B/C: yalnız görüntü {p(B['constraint_violation_rate'])} ihlal → çok modlu {p(C['constraint_violation_rate'])}; ihtiyaç karşılama {p(A['mean_need_coverage'])} → {p(C['mean_need_coverage'])}"},
  7: {"Text 5": "Demo: iOS simülatöründe gerçek modeller, 100 ürünlük katalog ve Gemini ile uçtan uca test (15.12.2026).",
-     "Text 9": "Profil + bulgu → kısıtlara uyan sabah/akşam rutini, her ürün için puan gerekçesi\nAsistan: 'yağlı cilt için temizleyici' → 5 katalog ürünü, üretici atıflı",
+     "Text 9": "Bölgesel analiz + ortak 0–100 skor; sıkı fotoğraf kapısı\nHer rutinde öncelikli 3 ürün, ürün görseli ve kısa gerekçe\nAsistan: 'yağlı cilt için temizleyici' → 5 katalog ürünü, üretici atıflı",
      "Text 13": "Akne 'Severe' sınıfı: recall %58,1 (az örnek)\nKırışıklık: ince çizgiler, val→test −7,8 puan\nSelfie ön işleme araştırma hizalamasıyla birebir değil → uyarı gösterilir",
      "Text 17": "iOS: ana sayfa · kaynaklı açıklama (Gemini)"},
  8: {"Text 9": "Çalışan V1 prototip (mobil + API)\n3 dondurulmuş model (SHA-256)\n100 ürünlük doğrulanmış katalog\nAçık kaynak kod, testler, deney betikleri",
