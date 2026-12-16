@@ -5,7 +5,6 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../app/routes.dart';
 import '../../app/state.dart';
 import '../../app/theme.dart';
-import '../../core/config.dart';
 import '../../core/labels.dart' as l;
 import '../assistant/assistant_screen.dart';
 import '../history/history_screen.dart';
@@ -122,12 +121,6 @@ class _Dashboard extends StatelessWidget {
           const _QuickActions(),
           const SizedBox(height: 22),
           const _TipCard(),
-          const SizedBox(height: 16),
-          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Icon(Symbols.shield_with_heart_rounded, size: 18, color: Palette.pinkDeep),
-            const SizedBox(width: 8),
-            Expanded(child: Text(disclaimer, style: text.bodySmall)),
-          ]),
         ],
       ),
     );

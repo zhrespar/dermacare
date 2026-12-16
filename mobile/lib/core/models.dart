@@ -52,6 +52,11 @@ class AnalysisResult {
         acne = j['acne'] == null ? null : AcneFinding.fromJson(j['acne'] as Map<String, dynamic>),
         wrinkleAreaRatio = j['wrinkles'] == null ? null : _d((j['wrinkles'] as Map)['affected_area_ratio']),
         underEyePresent = j['under_eye'] == null ? null : (j['under_eye'] as Map)['present'] as bool,
+        scores = ((j['scores'] as Map?) ?? const {})
+            .map((k, v) => MapEntry(k as String, FindingScore.fromJson(v as Map<String, dynamic>))),
+        regionDetails = (j['region_details'] as List? ?? const [])
+            .map((e) => RegionDetail.fromJson(e as Map<String, dynamic>))
+            .toList(),
         modelVersions = ((j['model_versions'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, '$v')),
         disclaimer = j['disclaimer'] as String;
   final String id;
@@ -60,12 +65,37 @@ class AnalysisResult {
   final String qualityStatus;
   final List<String> qualityReasons;
   final List<RegionCount> regions;
+
+  /// Shared 0-100 scale for acne / wrinkles / under_eye (same level bands for every model).
+  final Map<String, FindingScore> scores;
+  final List<RegionDetail> regionDetails;
   final double? wrinkleConfidence, underEyeProbability;
   final Triage triage;
   final AcneFinding? acne;
   final double? wrinkleAreaRatio;
   final bool? underEyePresent;
   final String disclaimer;
+}
+
+class FindingScore {
+  FindingScore.fromJson(Map<String, dynamic> j)
+      : score = j['score'] as int,
+        level = j['level'] as String;
+  final int score;
+
+  /// low | medium | high | very_high
+  final String level;
+}
+
+class RegionDetail {
+  RegionDetail.fromJson(Map<String, dynamic> j)
+      : region = j['region'] as String,
+        box = (j['box'] as List).map(_d).toList(),
+        acneFocus = j['acne_focus'] == null ? null : _d(j['acne_focus']),
+        wrinkleRatio = j['wrinkle_ratio'] == null ? null : _d(j['wrinkle_ratio']);
+  final String region;
+  final List<double> box;
+  final double? acneFocus, wrinkleRatio;
 }
 
 class RegionCount {
@@ -81,11 +111,20 @@ class RoutineStep {
       : step = j['step'] as int,
         category = j['category'] as String,
         productId = j['product_id'] as String,
-        usageInstructions = j['usage_instructions'] as String?;
+        usageInstructions = j['usage_instructions'] as String?,
+        priority = j['priority'] as int?,
+        focus = _strs(j['focus']),
+        keyIngredients = _strs(j['key_ingredients']),
+        imageUrl = j['image_url'] as String?;
   final int step;
   final String category;
   final String productId;
   final String? usageInstructions;
+
+  /// 1-3 for the three most important steps for this user; null otherwise.
+  final int? priority;
+  final List<String> focus, keyIngredients;
+  final String? imageUrl;
 }
 
 class RankedProduct {
@@ -172,7 +211,11 @@ class AssistantAnswer {
         answer = j['answer'] as String,
         citations = (j['citations'] as List).map((e) => Citation.fromJson(e as Map<String, dynamic>)).toList(),
         provider = j['provider'] as String,
-        fallbackReason = j['fallback_reason'] as String?;
+        fallbackReason = j['fallback_reason'] as String?,
+        actions = _strs(j['actions']);
+
+  /// complete_profile | start_analysis | build_routine: screens the app should offer next.
+  final List<String> actions;
 
   /// llm_grounded | retrieval_only | safety_refusal
   final String mode;

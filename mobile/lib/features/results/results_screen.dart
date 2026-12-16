@@ -38,55 +38,58 @@ class ResultsScreen extends StatelessWidget {
           refer ? 'Ana sayfaya dön' : (action == 'proceed' ? 'Rutinimi oluştur' : 'Profile göre rutin oluştur'),
       children: [
         if (a.isMock) const MockBanner(),
-        InfoCard(
-          title: l.label(l.triageTitles, action),
-          body: [
-            l.label(l.triageTexts, action),
-            for (final r in a.triage.reasons)
-              if (l.triageReasons.containsKey(r)) '• ${l.triageReasons[r]}',
-          ].join('\n'),
-          tone: switch (action) {
-            'proceed' => InfoTone.good,
-            'refer_dermatologist' => InfoTone.stop,
-            _ => InfoTone.warn,
-          },
-        ),
+        if (action != 'proceed')
+          InfoCard(
+            title: l.label(l.triageTitles, action),
+            body: [
+              l.label(l.triageTexts, action),
+              for (final r in a.triage.reasons)
+                if (l.triageReasons.containsKey(r)) '• ${l.triageReasons[r]}',
+            ].join('\n'),
+            tone: refer ? InfoTone.stop : InfoTone.warn,
+          ),
         if (!refer && app.photo != null) ...[
           const SizedBox(height: 8),
           Center(
             child: SizedBox(
-              width: 220,
-              child: _PhotoWithBoxes(bytes: app.photo!, boxes: a.acne?.lesions ?? const []),
+              width: 230,
+              child: _PhotoWithBoxes(bytes: app.photo!, regions: a.regionDetails),
             ),
           ),
-          if ((a.acne?.lesions ?? const []).isNotEmpty) ...[
-            const SizedBox(height: 4),
-            Text('Kutular, tespit edilen akne lezyonlarını gösterir.', style: Theme.of(context).textTheme.bodySmall),
-          ],
         ],
         if (!refer) ..._findings(context, a),
-        const Disclaimer(),
       ],
     );
   }
 
   List<Widget> _findings(BuildContext context, AnalysisResult a) {
-    String pct(double v) => '%${(v * 100).round()}';
     final small = Theme.of(context).textTheme.bodySmall;
+    FindingScore? sc(String k) => a.scores[k];
+    String pct(double v) => '%${(v * 100).round()}';
+    final face = a.regionDetails.where((r) => !r.region.startsWith('under_eye')).toList();
+    final acneTop = [...face.where((r) => r.acneFocus != null)]..sort((x, y) => y.acneFocus!.compareTo(x.acneFocus!));
+    final wrTop = [...a.regionDetails.where((r) => (r.wrinkleRatio ?? 0) > 0)]
+      ..sort((x, y) => y.wrinkleRatio!.compareTo(x.wrinkleRatio!));
+    final ue = a.regionDetails.where((r) => r.region.startsWith('under_eye')).toList();
     return [
-      const SizedBox(height: 8),
+      const SizedBox(height: 12),
+      Text(
+          'Skorlar 0–100 arasıdır ve üç bulgu için aynı ölçeği kullanır: '
+          '0–24 Düşük · 25–49 Orta · 50–74 Yüksek · 75–100 Çok yüksek.',
+          style: small),
+      const SizedBox(height: 10),
       if (a.acne != null)
         _FindingCard(
           title: 'Akne',
           icon: Symbols.dermatology_rounded,
           color: Palette.pink,
-          headline: l.label(l.severities, a.acne!.severity),
+          score: sc('acne'),
+          fallback: l.label(l.severities, a.acne!.severity),
           children: [
-            _Row('Model güveni', pct(a.acne!.severityProbabilities.reduce((x, y) => x > y ? x : y))),
-            if (a.isMock || a.acne!.lesions.isNotEmpty) _Row('Lezyon sayısı', '${a.acne!.lesionCount}'),
-            for (final r in a.regions) _Row('  ${l.label(l.regions, r.region)}', '${r.lesionCount} lezyon'),
-            if (!a.isMock && a.acne!.lesions.isEmpty)
-              Text('Tüm yüzün akne seviyesi değerlendirilir; lezyon konumu gösterilmez.', style: small),
+            if (acneTop.isNotEmpty) ...[
+              Text('En yoğun bölgeler', style: Theme.of(context).textTheme.labelLarge),
+              for (final r in acneTop.take(3)) _Bar(l.label(l.regions, r.region), r.acneFocus!),
+            ],
           ],
         ),
       if (a.wrinkleAreaRatio != null)
@@ -94,10 +97,15 @@ class ResultsScreen extends StatelessWidget {
           title: 'Kırışıklık ve ince çizgiler',
           icon: Symbols.airwave_rounded,
           color: Palette.babyBlue,
-          headline: '${pct(a.wrinkleAreaRatio!)} alan',
-          progress: (a.wrinkleAreaRatio! * 5).clamp(0.0, 1.0),
+          score: sc('wrinkles'),
+          fallback: pct(a.wrinkleAreaRatio!),
           children: [
-            if (a.wrinkleConfidence != null) _Row('Model güveni', pct(a.wrinkleConfidence!)),
+            if (wrTop.isNotEmpty) ...[
+              Text('Çizgilerin görüldüğü bölgeler', style: Theme.of(context).textTheme.labelLarge),
+              for (final r in wrTop.take(3))
+                _Bar(l.label(l.regions, r.region), (r.wrinkleRatio! / 0.15).clamp(0.0, 1.0),
+                    trailing: '${pct(r.wrinkleRatio!)} alan'),
+            ],
           ],
         ),
       if (a.underEyePresent != null)
@@ -105,28 +113,83 @@ class ResultsScreen extends StatelessWidget {
           title: 'Göz altı torbası',
           icon: Symbols.eye_tracking_rounded,
           color: Palette.butter,
-          headline: a.underEyePresent! ? 'Belirgin' : 'Belirgin değil',
-          progress: a.underEyeProbability,
+          score: sc('under_eye'),
+          fallback: a.underEyePresent! ? 'Var' : 'Yok',
           children: [
-            if (a.underEyeProbability != null) _Row('Olasılık', pct(a.underEyeProbability!)),
-            Text('Yüz özelliği sınıflandırmasıdır; tıbbi değerlendirme değildir.', style: small),
+            if (ue.isNotEmpty)
+              Text('Değerlendirilen bölge: ${ue.map((r) => l.label(l.regions, r.region)).join(' ve ')}', style: small),
           ],
         ),
-      if (!a.isMock && a.modelVersions.isNotEmpty)
-        Theme(
-          data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-          child: ExpansionTile(
-            tilePadding: EdgeInsets.zero,
-            title: Text('Kullanılan modeller', style: Theme.of(context).textTheme.titleSmall),
-            children: [
-              for (final e in a.modelVersions.entries)
-                Align(alignment: Alignment.centerLeft, child: Text('${e.key}: ${e.value}', style: small)),
-              const SizedBox(height: 4),
-              Text('Araştırma modelleri; telefon fotoğraflarında doğrulanmış performans iddia edilmez.', style: small),
-            ],
+      if (a.regionDetails.isNotEmpty) ...[
+        const SectionTitle('Bölgesel özet'),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(children: [
+              const _RegionRow('Bölge', 'Akne', 'Çizgi', header: true),
+              for (final r in a.regionDetails)
+                _RegionRow(
+                  l.label(l.regions, r.region),
+                  r.acneFocus == null ? '—' : pct(r.acneFocus!),
+                  r.wrinkleRatio == null ? '—' : pct(r.wrinkleRatio!),
+                ),
+              const SizedBox(height: 6),
+              Text('Akne: akne modelinin dikkatinin bölgelere dağılımı. Çizgi: bölgedeki cildin çizgi kaplı oranı.',
+                  style: small),
+            ]),
           ),
         ),
+      ],
     ];
+  }
+}
+
+class _Bar extends StatelessWidget {
+  const _Bar(this.label, this.value, {this.trailing});
+  final String label;
+  final double value;
+  final String? trailing;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(top: 6),
+        child: Row(children: [
+          SizedBox(width: 92, child: Text(label)),
+          Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: LinearProgressIndicator(
+                  value: value.clamp(0.0, 1.0),
+                  minHeight: 7,
+                  backgroundColor: Palette.pinkSoft,
+                  color: Palette.pinkDeep),
+            ),
+          ),
+          const SizedBox(width: 8),
+          SizedBox(
+              width: 64,
+              child: Text(trailing ?? '%${(value * 100).round()}',
+                  textAlign: TextAlign.end, style: const TextStyle(fontWeight: FontWeight.w600))),
+        ]),
+      );
+}
+
+class _RegionRow extends StatelessWidget {
+  const _RegionRow(this.a, this.b, this.c, {this.header = false});
+  final String a, b, c;
+  final bool header;
+
+  @override
+  Widget build(BuildContext context) {
+    final st = header ? Theme.of(context).textTheme.labelLarge : null;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 3),
+      child: Row(children: [
+        Expanded(flex: 3, child: Text(a, style: st)),
+        Expanded(flex: 2, child: Text(b, style: st, textAlign: TextAlign.end)),
+        Expanded(flex: 2, child: Text(c, style: st, textAlign: TextAlign.end)),
+      ]),
+    );
   }
 }
 
@@ -135,14 +198,14 @@ class _FindingCard extends StatelessWidget {
     required this.title,
     required this.icon,
     required this.color,
-    required this.headline,
-    this.progress,
+    required this.score,
+    required this.fallback,
     this.children = const [],
   });
-  final String title, headline;
+  final String title, fallback;
+  final FindingScore? score;
   final IconData icon;
   final Color color;
-  final double? progress;
   final List<Widget> children;
 
   @override
@@ -161,15 +224,25 @@ class _FindingCard extends StatelessWidget {
               child: Icon(icon, color: Palette.ink, size: 26),
             ),
             const SizedBox(width: 12),
-            Expanded(child: Text(title, style: t.titleSmall)),
-            Text(headline, style: t.titleMedium?.copyWith(color: Palette.pinkDeep)),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(title, style: t.titleSmall),
+                Text(score == null ? fallback : l.label(l.levels, score!.level),
+                    style: t.bodyMedium?.copyWith(color: Palette.pinkDeep, fontWeight: FontWeight.w600)),
+              ]),
+            ),
+            if (score != null)
+              Text.rich(TextSpan(children: [
+                TextSpan(text: '${score!.score}', style: t.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
+                TextSpan(text: ' /100', style: t.bodySmall),
+              ])),
           ]),
-          if (progress != null) ...[
+          if (score != null) ...[
             const SizedBox(height: 12),
             ClipRRect(
               borderRadius: BorderRadius.circular(8),
               child: LinearProgressIndicator(
-                value: progress,
+                value: score!.score / 100,
                 minHeight: 8,
                 backgroundColor: color.withValues(alpha: 0.45),
                 color: Palette.pinkDeep,
@@ -184,22 +257,11 @@ class _FindingCard extends StatelessWidget {
   }
 }
 
-class _Row extends StatelessWidget {
-  const _Row(this.k, this.v);
-  final String k, v;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 3),
-        child: Row(children: [Expanded(child: Text(k)), Text(v, style: const TextStyle(fontWeight: FontWeight.w600))]),
-      );
-}
-
 /// Draws normalized lesion boxes over the photo at its real aspect ratio.
 class _PhotoWithBoxes extends StatelessWidget {
-  const _PhotoWithBoxes({required this.bytes, required this.boxes});
+  const _PhotoWithBoxes({required this.bytes, required this.regions});
   final Uint8List bytes;
-  final List<LesionBox> boxes;
+  final List<RegionDetail> regions;
 
   Future<Size> _size() async {
     final codec = await ui.instantiateImageCodec(bytes);
@@ -219,7 +281,7 @@ class _PhotoWithBoxes extends StatelessWidget {
             aspectRatio: ratio,
             child: Stack(fit: StackFit.expand, children: [
               Image.memory(bytes, fit: BoxFit.fill),
-              CustomPaint(painter: _BoxPainter(boxes, Theme.of(context).colorScheme.error)),
+              CustomPaint(painter: _RegionPainter(regions)),
             ]),
           ),
         );
@@ -228,22 +290,27 @@ class _PhotoWithBoxes extends StatelessWidget {
   }
 }
 
-class _BoxPainter extends CustomPainter {
-  _BoxPainter(this.boxes, this.color);
-  final List<LesionBox> boxes;
-  final Color color;
+/// Outlines each facial region; fill strength follows its acne focus / wrinkle coverage.
+class _RegionPainter extends CustomPainter {
+  _RegionPainter(this.regions);
+  final List<RegionDetail> regions;
 
   @override
   void paint(Canvas canvas, Size s) {
-    final p = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
-    for (final b in boxes) {
-      canvas.drawRect(Rect.fromLTRB(b.xMin * s.width, b.yMin * s.height, b.xMax * s.width, b.yMax * s.height), p);
+    for (final r in regions) {
+      final v = ((r.acneFocus ?? 0) * 1.6 + (r.wrinkleRatio ?? 0) * 4).clamp(0.0, 1.0);
+      final rect = Rect.fromLTRB(r.box[0] * s.width, r.box[1] * s.height, r.box[2] * s.width, r.box[3] * s.height);
+      final rr = RRect.fromRectAndRadius(rect, const Radius.circular(8));
+      canvas.drawRRect(rr, Paint()..color = Palette.pinkDeep.withValues(alpha: 0.08 + 0.32 * v));
+      canvas.drawRRect(
+          rr,
+          Paint()
+            ..color = Colors.white.withValues(alpha: 0.85)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.5);
     }
   }
 
   @override
-  bool shouldRepaint(_BoxPainter old) => old.boxes != boxes;
+  bool shouldRepaint(_RegionPainter old) => old.regions != regions;
 }

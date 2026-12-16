@@ -159,15 +159,13 @@ void main() {
 
     await tapAndSettle(t, find.byKey(const Key('next')));
     expect(find.byKey(const Key('mock-banner')), findsOneWidget);
-    expect(find.text('Analiz tamamlandı'), findsOneWidget);
-    await t.scrollUntilVisible(find.text('  Sağ yanak'), 200);
-    expect(find.text('  Sağ yanak'), findsOneWidget);
+    expect(find.text('Akne'), findsOneWidget);
 
     await tapAndSettle(t, find.byKey(const Key('next')));
     expect(find.text('FIXTURE'), findsWidgets); // brand line of the routine step card
     await tapAndSettle(t, find.byKey(const Key('explain')));
     expect(find.byKey(const Key('explanation-text')), findsOneWidget);
-    expect(find.textContaining('dış kaynak kullanılmadı'), findsOneWidget);
+    expect(find.textContaining('kural tabanlı açıklama'), findsOneWidget);
 
     await tapAndSettle(t, find.byKey(const Key('next')));
     expect(find.text('Kaçındığınız içerik: parfum'), findsOneWidget);

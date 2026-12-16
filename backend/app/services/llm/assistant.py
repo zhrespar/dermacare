@@ -64,10 +64,53 @@ Rules:
 - Cosmetic information only: never diagnose, name diseases, mention prescription drugs,
   or promise treatment or cure. For medical concerns recommend a dermatologist.
 - Do not invent products, ingredients, prices or claims that are not in the SOURCES.
-- USER_CONTEXT (optional) describes the user's profile and analysis; use it only to tailor wording.
+- USER_CONTEXT (optional) holds the user's profile, latest analysis scores and current routine.
+  For "which one suits me?" questions, choose among the products in SOURCES using USER_CONTEXT
+  (skin type, sensitivity, goals, avoided ingredients, findings) and say why, citing the sources.
+  Never recommend a product that contains an ingredient listed in avoid.
+- PREVIOUS_QUESTIONS (optional) are earlier questions of the same chat;
+  use them to resolve follow-ups such as "which one" / "hangisi".
 - Write in {language}. At most {max_sentences} sentences."""
 
 _MEDICAL_RE = re.compile("|".join(FORBIDDEN_PATTERNS) + r"|\bilaç|\bkanser|\bkanama|\benfeksiyon", re.I)
+
+
+_PERSONAL_RE = re.compile(
+    r"\bbana\b|\bbenim\b|\bbenim için|cildim|cildime|uygun|hangisi|rutinim|\bme\b|\bmy\b|suit", re.I
+)
+_ROUTINE_RE = re.compile(r"rutin|routine|sabah|akşam|morning|evening", re.I)
+
+
+@dataclasses.dataclass
+class UserState:
+    """What the app knows about the signed-in user (None = not available)."""
+
+    profile: str | None = None
+    analysis: str | None = None
+    routine: list[str] = dataclasses.field(default_factory=list)
+
+    def context(self) -> str | None:
+        parts = [
+            f"profile: {self.profile}" if self.profile else "profile: not filled",
+            f"latest analysis: {self.analysis}" if self.analysis else "latest analysis: none",
+        ]
+        if self.routine:
+            parts.append("current routine: " + "; ".join(self.routine))
+        return " | ".join(parts)
+
+
+def next_actions(question: str, state: UserState | None) -> list[str]:
+    """Which screens to offer so a personal question can be answered better."""
+    if state is None or not _PERSONAL_RE.search(question) and not _ROUTINE_RE.search(question):
+        return []
+    acts = []
+    if not state.profile:
+        acts.append("complete_profile")
+    if not state.analysis:
+        acts.append("start_analysis")
+    if _ROUTINE_RE.search(question) and not state.routine:
+        acts.append("build_routine")
+    return acts
 
 
 def expand_query(q: str) -> str:
@@ -85,11 +128,21 @@ def _fallback_text(hits: list[ScoredChunk], cites, language: str, reason: str) -
             if tr
             else "This question needs a medical assessment. Please consult a dermatologist."
         )
+    if reason == "profile_missing":
+        return (
+            "Sana özel bir seçim yapabilmem için önce cilt profilini (cilt tipi, hassasiyet, kaçındığın "
+            "içerikler, hedeflerin) doldurman gerekiyor. Mümkünse bir yüz analizi de yap; böylece "
+            "modellerimizin bulgularına göre birlikte değerlendirebiliriz."
+            if tr
+            else "To pick for you I first need your skin profile; an analysis helps too."
+        )
     if not hits:
         return (
-            "Doğrulanmış kaynaklarda bu soruya uygun bilgi bulunamadı."
+            "Bu soruyu doğrulanmış ürün kaynaklarımızla eşleştiremedim. Soruyu bir içerik, ürün tipi "
+            "veya cilt ihtiyacıyla (ör. 'yağlı cilt için temizleyici', 'niasinamid içeren serum') "
+            "yeniden sorabilirsin."
             if tr
-            else "No verified source matched this question."
+            else "No verified source matched; try naming an ingredient or product type."
         )
     head = "İlgili doğrulanmış kaynaklar:" if tr else "Relevant verified sources:"
     lines = [head]
@@ -108,8 +161,14 @@ def ask(
     max_output_tokens: int = 600,
     temperature: float = 0.2,
     min_grounded: float = 0.6,
+    history: list[str] | None = None,
+    state: UserState | None = None,
 ) -> AssistantResponse:
     question = question.strip()
+    history = [h.strip() for h in (history or []) if h.strip()][-3:]
+    actions = next_actions(question, state)
+    if state is not None and user_context is None:
+        user_context = state.context()
 
     def out(mode, text, cites, reason, metrics, prov="none", model="none"):
         return AssistantResponse(
@@ -121,6 +180,7 @@ def ask(
             fallback_reason=reason,
             metrics=metrics,
             disclaimer=DISCLAIMER,
+            actions=actions,
         )
 
     if _MEDICAL_RE.search(question):
@@ -132,7 +192,20 @@ def ask(
             ExplanationMetrics(),
         )
 
-    hits = retriever.retrieve(expand_query(question))
+    personal = bool(_PERSONAL_RE.search(question))
+    if personal and state is not None and not state.profile and not history:
+        return out(
+            "retrieval_only",
+            _fallback_text([], [], language, "profile_missing"),
+            [],
+            "profile_missing",
+            ExplanationMetrics(),
+        )
+    # follow-ups ("hangisi bana uygun?") inherit the topic of the previous questions
+    query = " ".join([*history, question])
+    if personal and state is not None and state.routine and _ROUTINE_RE.search(question):
+        query += " " + " ".join(state.routine)
+    hits = retriever.retrieve(expand_query(query))
     cites = to_citations(hits)
     base = ExplanationMetrics(retrieved_chunks=len(hits))
 
@@ -156,6 +229,8 @@ def ask(
         f"[{c.source_id}] {c.title} ({c.publisher}): {h.chunk.text}" for c, h in zip(cites, hits, strict=True)
     )
     user = f"QUESTION: {question}\n"
+    if history:
+        user += "PREVIOUS_QUESTIONS: " + " / ".join(history) + "\n"
     if user_context:
         user += f"USER_CONTEXT: {user_context[:1500]}\n"
     user += f"SOURCES:\n{sources}"

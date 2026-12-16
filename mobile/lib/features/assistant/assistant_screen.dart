@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../app/state.dart';
 import '../../core/models.dart';
+import '../../app/routes.dart';
 import '../../app/theme.dart';
 import '../../widgets/common.dart';
 
@@ -42,7 +44,11 @@ class _AssistantScreenState extends State<AssistantScreen> {
       _ctrl.clear();
     });
     try {
-      turn.answer = await AppScope.of(context).api.ask(q);
+      final prev = [
+        for (final t in _turns)
+          if (t != turn && t.answer != null) t.question
+      ];
+      turn.answer = await AppScope.of(context).api.ask(q, history: prev);
     } catch (e) {
       turn.error = e;
     }
@@ -65,8 +71,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
             child: ListView(padding: const EdgeInsets.fromLTRB(20, 12, 20, 12), children: [
               const InfoCard(
                 title: 'Kaynaklı cevaplar',
-                body: 'Asistan yalnızca doğrulanmış ürün kaynaklarından cevap verir ve kaynak gösterir. '
-                    'Tıbbi tanı veya tedavi önerisi vermez.',
+                body: 'Cevaplar yalnızca doğrulanmış ürün kaynaklarına dayanır ve kaynak gösterilir.',
               ),
               if (_turns.isEmpty) ...[
                 const SectionTitle('Örnek sorular'),
@@ -130,6 +135,12 @@ class _AssistantScreenState extends State<AssistantScreen> {
   }
 }
 
+const _actions = {
+  'complete_profile': ('Cilt profilini doldur', Symbols.face_retouching_natural_rounded, Routes.profile),
+  'start_analysis': ('Yüz analizi yap', Symbols.photo_camera_rounded, Routes.capture),
+  'build_routine': ('Rutinimi oluştur', Symbols.clear_day_rounded, Routes.routine),
+};
+
 class _AnswerBubble extends StatelessWidget {
   const _AnswerBubble({required this.turn});
   final _Turn turn;
@@ -171,12 +182,36 @@ class _AnswerBubble extends StatelessWidget {
         ]),
         const SizedBox(height: 6),
         LlmText(a.answer, key: const Key('assistant-answer')),
-        if (a.citations.isNotEmpty) ...[
-          const SizedBox(height: 8),
-          for (final s in a.citations)
-            Text('[${s.sourceId}] ${s.title} — ${s.publisher}\n${s.sourceUrl}',
-                style: Theme.of(context).textTheme.bodySmall),
+        if (a.actions.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            for (final act in a.actions)
+              if (_actions[act] case (final label, final icon, final route))
+                FilledButton.tonalIcon(
+                  key: Key('assistant-action-$act'),
+                  onPressed: () => context.push(route),
+                  icon: Icon(icon, size: 18),
+                  label: Text(label),
+                ),
+          ]),
         ],
+        if (a.citations.isNotEmpty)
+          Theme(
+            data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+            child: ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              dense: true,
+              title: Text('Kaynaklar (${a.citations.length})', style: Theme.of(context).textTheme.labelLarge),
+              children: [
+                for (final s in a.citations)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text('[${s.sourceId}] ${s.title} — ${s.publisher}',
+                        style: Theme.of(context).textTheme.bodySmall),
+                  ),
+              ],
+            ),
+          ),
       ]),
     );
   }
